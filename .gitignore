@@ -1,0 +1,8 @@
+# Ignore VS Code settings
+.vscode/
+
+# Ignore object files
+*.o
+
+# Ignore Zone.Identifier and similar files
+*Zone.Identifier
