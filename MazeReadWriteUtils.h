@@ -5,7 +5,6 @@
 #include <vector>
 #include "mcpp/mcpp.h"
 
-// Prompts the player to type "done" and sets basePoint
 bool ReadBasePoint(mcpp::Coordinate& start) {
     std::string input = "";
     bool success = true;
@@ -30,7 +29,6 @@ bool ReadBasePoint(mcpp::Coordinate& start) {
     return success;
 }
 
-// Reads and validates maze dimensions
 bool readLengthWidth(int& xlength, int& zlength) {
     bool success = true;
 
@@ -52,7 +50,6 @@ bool readLengthWidth(int& xlength, int& zlength) {
     return success;
 }
 
-// Reads maze layout from terminal
 bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
     int xlength = 0;
     int zlength = 0;
@@ -95,7 +92,6 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
     return success;
 }
 
-// Prints the maze to the terminal
 void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**Printing Maze Structure**" << std::endl;
     for (int z = 0; z < static_cast<int>(maze.size()); z++) {
@@ -107,7 +103,6 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**End Printing Maze**" << std::endl << std::endl;
 }
 
-// Builds the maze in Minecraft using ACACIA_WOOD_PLANK and BLUE_CARPET
 void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint) {
     mcpp::MinecraftConnection mc;
     const int wallHeight = 3;
@@ -115,7 +110,6 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
     int width = static_cast<int>(maze[0].size());
     int length = static_cast<int>(maze.size());
 
-    // Build maze walls
     for (int z = 0; z < length; z++) {
         for (int x = 0; x < width; x++) {
             if (maze[z][x] == 'x') {
@@ -127,15 +121,12 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
         }
     }
 
-    // Mark the exit with BLUE_CARPET
     int exitX = width - 2;
-    int exitZ = length - 2;2
+    int exitZ = length - 2;
     if (maze[exitZ][exitX] == '.') {
         mcpp::Coordinate exitPos(basePoint.x + exitX, basePoint.y, basePoint.z + exitZ);
         mc.setBlock(exitPos, mcpp::Blocks::BLUE_CARPET);
     }
 }
 
-#endif
-
-
+#endif // MAZE_READ_WRITE_UTILS_H
