@@ -6,3 +6,5 @@
 
 # Ignore Zone.Identifier and similar files
 *Zone.Identifier
+mazeRunner
+mazeRunner.o
