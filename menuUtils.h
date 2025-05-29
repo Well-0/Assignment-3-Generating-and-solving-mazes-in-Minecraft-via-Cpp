@@ -44,7 +44,7 @@ void printTeamInfo(void){
     std::cout << "Team members:" << std::endl;
 
     std::cout << "\t [1] Bashir Rahmah (s4094267@student.rmit.edu.au)" << std::endl;
-    std::cout << "\t [2] Saad Ahmed Mohammed (s4096321@student.rmit.edu.au))" << std::endl;
+    std::cout << "\t [2] Saad Ahmed Mohammed (s4096321@student.rmit.edu.au)" << std::endl;
     std::cout << "\t [3] Darian Albuquerque (s4087853@student.rmit.edu.au)" << std::endl;
 
     std::cout << std::endl;
