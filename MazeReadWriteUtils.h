@@ -47,19 +47,18 @@ bool readLengthWidth(int& xlength, int& zlength) {
     return success;
 }
 
-<<<<<<< HEAD
-<<<<<<< Updated upstream
+
 // Reads maze layout from terminal
-=======
->>>>>>> 09442157a4e4e688195c20ba21ac6da7e39a912a
+
+
 bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
     int xlength = 0;
     int zlength = 0;
-=======
+
 // Recursive Division Algorithm
 void divideMaze(std::vector<std::vector<char>>& maze, int xStart, int zStart, int width, int height) {
     if (width <= 2 || height <= 2) return;
->>>>>>> Stashed changes
+
 
     bool horizontal = (width < height) ? true : (width > height ? false : rand() % 2);
     if (horizontal) {
