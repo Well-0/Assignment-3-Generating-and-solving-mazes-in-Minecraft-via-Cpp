@@ -50,7 +50,7 @@ bool readLengthWidth(int& xlength, int& zlength) {
     return success;
 }
 
-bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
+bool readMaze(std::vector<std::vector<char> >& maze, mcpp::Coordinate& basePoint) {
     int xlength = 0;
     int zlength = 0;
 
@@ -92,7 +92,7 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
     return success;
 }
 
-void printMaze(const std::vector<std::vector<char>>& maze) {
+void printMaze(const std::vector<std::vector<char> >& maze) {
     std::cout << "**Printing Maze Structure**" << std::endl;
     for (int z = 0; z < static_cast<int>(maze.size()); z++) {
         for (int x = 0; x < static_cast<int>(maze[0].size()); x++) {
@@ -103,7 +103,7 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**End Printing Maze**" << std::endl << std::endl;
 }
 
-void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint) {
+void buildMazeInMinecraft(const std::vector<std::vector<char> >& maze, const mcpp::Coordinate& basePoint) {
     mcpp::MinecraftConnection mc;
     const int wallHeight = 3;
 
