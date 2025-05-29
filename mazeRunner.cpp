@@ -20,25 +20,22 @@ enum States {
 
 int main(int argc, char** argv) {
 
-    bool mode = NORMAL_MODE;
     States curState = ST_Main;
-
     std::vector<std::vector<char>> mazeStructure;
     mcpp::Coordinate basePoint(0, 0, 0);
     bool mazeReady = false;
 
     try {
-        // Read the mode
+        // Optional: check for test mode
         if (argc > 1) {
             if (argc > 2) {
                 throw std::invalid_argument("Can only read one command line argument, you entered more");
             }
             std::string input(argv[1]);
-            if (input == "-testmode") {
-                mode = TESTING_MODE;
-            } else {
+            if (input != "-testmode") {
                 throw std::invalid_argument("Enter argument `-testmode` if you need to operate in testing mode");
             }
+            // NOTE: We don't actually do anything with test mode yet
         }
     } catch (std::invalid_argument& e) {
         std::cout << "Invalid argument: " << e.what() << std::endl;
