@@ -1,14 +1,41 @@
-1
-1
-done
-7 9
-xxxxx.x
-x.....x
-x.xxx.x
-x.x...x
-xxx.xxx
-x.....x
-x.xxxxx
-x.....x
-xxxxxxx
-5
+1                          // Main Menu: Select "Create a Maze"
+1                          // Create a Maze Menu: Select "Read Maze from terminal"
+done                       // Simulated user types "done" to set the base point
+7 9                        // Maze dimensions (valid odd numbers: width 7, height 9)
+xxxxx.x                   // Row 1 of maze (valid)
+x.....x                   // Row 2
+x.xxx.x                   // Row 3
+x.x...x                   // Row 4
+xxx.xxx                   // Row 5
+x.....x                   // Row 6
+x.xxxxx                   // Row 7
+x.....x                   // Row 8
+xxxxxxx                   // Row 9
+5                          // Main Menu: Select "Exit"
+
+
+// Test 2
+
+1                          // Main Menu: Select "Create a Maze"
+1                          // Create a Maze Menu: Select "Read Maze from terminal"
+done                       // Simulated user types "done" to set the base point
+6 8                        // Invalid maze dimensions (even numbers should fail)
+5                          // Main Menu: Select "Exit"
+
+
+// Test 3
+
+1                          // Main Menu: Select "Create a Maze"
+1                          // Create a Maze Menu: Select "Read Maze from terminal"
+done                       // Simulated user types "done" to set the base point
+7 9                        // Maze dimensions (valid)
+xxxxx#x                    // Invalid character '#' in maze row 1
+x.....x                   // Row 2
+x.xxx.x                   // Row 3
+x.x...x                   // Row 4
+xxx.xxx                   // Row 5
+x.....x                   // Row 6
+x.xxxxx                   // Row 7
+x.....x                   // Row 8
+xxxxxxx                   // Row 9
+5                         // Main Menu: Select "Exit"
