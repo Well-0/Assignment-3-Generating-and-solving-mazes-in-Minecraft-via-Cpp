@@ -1,7 +1,6 @@
 #include <iostream>
 #include <exception>
 #include <memory>
-
 #include <mcpp/mcpp.h>
 
 #include "menuUtils.h"
@@ -19,14 +18,12 @@ enum States {
 };
 
 int main(int argc, char** argv) {
-
     States curState = ST_Main;
     std::vector<std::vector<char>> mazeStructure;
     mcpp::Coordinate basePoint(0, 0, 0);
     bool mazeReady = false;
 
     try {
-        // Optional: check for test mode
         if (argc > 1) {
             if (argc > 2) {
                 throw std::invalid_argument("Can only read one command line argument, you entered more");
@@ -35,7 +32,6 @@ int main(int argc, char** argv) {
             if (input != "-testmode") {
                 throw std::invalid_argument("Enter argument `-testmode` if you need to operate in testing mode");
             }
-            // NOTE: We don't actually do anything with test mode yet
         }
     } catch (std::invalid_argument& e) {
         std::cout << "Invalid argument: " << e.what() << std::endl;
@@ -45,9 +41,7 @@ int main(int argc, char** argv) {
 
     printStartText();
 
-    // State machine for menu
     while (curState != ST_Exit) {
-
         if (curState == ST_Main) {
             printMainMenu();
             int menuItem = 0;
@@ -73,7 +67,6 @@ int main(int argc, char** argv) {
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
-
         } else if (curState == ST_GetMaze) {
             printGenerateMazeMenu();
             int menuItem = 0;
@@ -98,15 +91,12 @@ int main(int argc, char** argv) {
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
-
         } else if (curState == ST_SolveMaze) {
             printSolveMazeMenu();
             int menuItem = 0;
             std::cin >> menuItem;
 
-            if (menuItem == 1) {
-                std::cout << "TODO: Not implemented yet." << std::endl;
-            } else if (menuItem == 2) {
+            if (menuItem == 1 || menuItem == 2) {
                 std::cout << "TODO: Not implemented yet." << std::endl;
             } else if (menuItem == 3) {
                 curState = ST_Main;
@@ -115,7 +105,6 @@ int main(int argc, char** argv) {
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
-
         } else if (curState == ST_Creators) {
             printTeamInfo();
             curState = ST_Main;
