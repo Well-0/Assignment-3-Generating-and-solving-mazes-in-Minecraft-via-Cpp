@@ -1,6 +1,11 @@
 # COSC_Assignment3
 COSC2804 - C++ Programming Studio - RMIT university
 
+# Running the code
+Team, to run, please use the following command:
+`make clean && make all && ./mazeRunner`
+This will clean the old build artifacts to ensure we don't have an accidental case of failing to compile, then running the old version, and working off that. This happened to one member. So lets use this as an all in one 'run' command.
+
 ## Task Allocation
 - Team member 1: <John Doe, s123456>
 - Team member 2: <Jane Doe, s123456>
