@@ -105,7 +105,7 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
             mcpp::Coordinate ground(basePoint.x + c, basePoint.y - 1, basePoint.z + r);
-            mc.setBlock(ground, mcpp::Blocks::GRASS_BLOCK);
+            mc.setBlock(ground, mcpp::Blocks::GRASS);
         }
     }
 
