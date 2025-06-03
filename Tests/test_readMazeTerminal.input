@@ -1,3 +1,6 @@
+// Test Case 1: Valid maze structure is entered
+
+-----
 1                          // Main Menu: Select "Create a Maze"
 1                          // Create a Maze Menu: Select "Read Maze from terminal"
 done                       // Simulated user types "done" to set the base point
@@ -13,29 +16,47 @@ x.....x                   // Row 8
 xxxxxxx                   // Row 9
 5                          // Main Menu: Select "Exit"
 
+// Test Case 2: Invalid maze dimensions (even numbers should fail)
 
-// Test 2
+-----
 
-1                          // Main Menu: Select "Create a Maze"
-1                          // Create a Maze Menu: Select "Read Maze from terminal"
-done                       // Simulated user types "done" to set the base point
-6 8                        // Invalid maze dimensions (even numbers should fail)
-5                          // Main Menu: Select "Exit"
+1
+1
+done
+6 8                        // Even dimensions (invalid)
+5
 
+// Test Case 3: Invalid character in maze structure (e.g., '#' instead of 'x' or '.')
+-----
 
-// Test 3
+1
+1
+done
+7 9
+xxxxx#x                   // Invalid character '#' in row 1
+x.....x
+x.xxx.x
+x.x...x
+xxx.xxx
+x.....x
+x.xxxxx
+x.....x
+xxxxxxx
+5
 
-1                          // Main Menu: Select "Create a Maze"
-1                          // Create a Maze Menu: Select "Read Maze from terminal"
-done                       // Simulated user types "done" to set the base point
-7 9                        // Maze dimensions (valid)
-xxxxx#x                    // Invalid character '#' in maze row 1
-x.....x                   // Row 2
-x.xxx.x                   // Row 3
-x.x...x                   // Row 4
-xxx.xxx                   // Row 5
-x.....x                   // Row 6
-x.xxxxx                   // Row 7
-x.....x                   // Row 8
-xxxxxxx                   // Row 9
-5                         // Main Menu: Select "Exit"
+// Test Case 4: Zero or negative dimensions, triggers input validation error
+-----
+1
+1
+done
+0 0                        // Invalid dimensions: zero values
+5
+
+// Test Case 5: Base point input fails (e.g., user types incorrect word instead of "done")
+
+-----
+
+1
+1
+diner                      // Mistyped input instead of "done"
+5

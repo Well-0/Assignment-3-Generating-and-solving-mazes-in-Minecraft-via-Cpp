@@ -2,13 +2,14 @@
 
 - `test_readMazeTerminal`: Testing reading maze from terminal, normal case. Read a 7 by 5 maze from terminal.
 
-
 # Team Member 1 - Test Case Documentation
-**Name of the file:** Saad_TeamMember1_Tests
+**Name of the file:** Saad_TeamMember1_Tests  
 **Task:** Read maze from terminal and build maze in Minecraft.
 
 ## Overview
 This test suite validates the functionality implemented by Team Member 1. It focuses on reading a maze from the terminal, validating input, handling edge cases, and ensuring that the maze is correctly parsed before building it in Minecraft.
+
+---
 
 ## Test Case 1: Valid Maze Input
 **Purpose:**  
@@ -44,5 +45,27 @@ To confirm that any character outside of `'x'` and `'.'` causes a read error and
 
 ---
 
+## Test Case 4: Zero or Negative Dimensions
+**Purpose:**  
+To ensure the program correctly rejects maze dimensions that are zero or negative.
+
+**Assumptions:**  
+- Dimensions must be positive integers.
+- Input like `0 0` should trigger a validation error and stop maze input.
+
+---
+
+## Test Case 5: Base Point Input Fails
+**Purpose:**  
+To test how the program handles an incorrect base point setup, such as mistyped input.
+
+**Assumptions:**  
+- The user must type `"done"` to successfully register the base point.
+- Any other input (e.g., `diner`) should cause an error and stop further processing.
+
+---
+
 ## Notes
 - All test cases simulate realistic user interaction through standard input.
+- Test input is recorded in: `test_readMazeTerminal.input`
+- Expected outputs are demonstrated in: `Saad_TeamMember1_TestOutput.txt`

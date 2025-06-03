@@ -1,4 +1,5 @@
-//Team Member 1- Saad Mohammed
+//Team Member 1 - Saad Mohammed
+
 // Test Case 1: Valid maze structure is entered
 
 Welcome to MineCraft MazeRunner!
@@ -25,7 +26,7 @@ Enter the length and width of maze:
 Enter the maze structure: 
 Maze read successfully
 **Printing Maze Structure**
-xxxxx.x
+xxxxxxx
 x.....x
 x.xxx.x
 x.x...x
@@ -80,11 +81,9 @@ Input Error: Enter a number between 1 and 3 ....
 4) Show Team Information
 5) Exit
 
-Enter Menu item to continue: 
-
 The End!
 
-//Test Case 3: Invalid character in maze structure (e.g., '#' instead of 'x' or '.'), causes character count error
+// Test Case 3: Invalid character in maze structure (e.g., '#' instead of 'x' or '.'), causes character count error
 
 Welcome to MineCraft MazeRunner!
 --------------------------------
@@ -118,6 +117,71 @@ Error Reading Maze. Try again.
 4) Show Team Information
 5) Exit
 
+The End!
+
+// Test Case 4: Zero or negative dimensions, triggers input validation error
+
+Welcome to MineCraft MazeRunner!
+--------------------------------
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
 Enter Menu item to continue: 
+
+------------- CREATE A MAZE -------------
+1) Read Maze from terminal
+2) Generate Random Maze
+3) Back
+
+Enter Menu item to continue: 
+In Minecraft, navigate to where you need the maze
+to be built and type - done: 
+Enter the length and width of maze: 
+Length and width arguments are not correct!
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+The End!
+
+// Test Case 5: Base point input fails (e.g., user types incorrect word instead of "done")
+
+Welcome to MineCraft MazeRunner!
+--------------------------------
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+Enter Menu item to continue: 
+
+------------- CREATE A MAZE -------------
+1) Read Maze from terminal
+2) Generate Random Maze
+3) Back
+
+Enter Menu item to continue: 
+In Minecraft, navigate to where you need the maze
+to be built and type - done: 
+Basepoint is not correct.
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
 
 The End!
