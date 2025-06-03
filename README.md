@@ -6,6 +6,11 @@ Team, to run, please use the following command:
 `make clean && make all && ./mazeRunner`
 This will clean the old build artifacts to ensure we don't have an accidental case of failing to compile, then running the old version, and working off that. This happened to one member. So lets use this as an all in one 'run' command.
 
+# Starting the Minecraft server
+`export JAVA_HOME=$(/usr/libexec/java_home -v 17)`
+`./start.command`
+This is because we need to set the correct java version in the env for it to work.
+
 ## Task Allocation
 - Team member 1: <John Doe, s123456>
 - Team member 2: <Jane Doe, s123456>
