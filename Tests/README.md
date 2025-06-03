@@ -4,7 +4,7 @@
 
 
 # Team Member 1 - Test Case Documentation
-**Name:** Saad Mohammed  
+**Name of the file:** Saad_TeamMember1_Tests
 **Task:** Read maze from terminal and build maze in Minecraft.
 
 ## Overview
