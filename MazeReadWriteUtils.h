@@ -103,9 +103,6 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**End Printing Maze**" << std::endl << std::endl;
 }
 
-
-void divison
-
 void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint) {
     mcpp::MinecraftConnection mc;
     const int wallHeight = 3;
