@@ -1,3 +1,4 @@
+
 #ifndef MAZE_READ_WRITE_UTILS_H
 #define MAZE_READ_WRITE_UTILS_H
 
@@ -5,38 +6,32 @@
 #include <vector>
 #include "mcpp/mcpp.h"
 
-// Print the maze to the console
-void printMaze(const std::vector<std::vector<char>>& maze) {
-    std::cout << "**Printing Maze Structure**" << std::endl;
-    for (const auto& row : maze) {
-        for (char cell : row) {
-            std::cout << cell;
-        }
-        std::cout << std::endl;
-    }
-    std::cout << "**End Printing Maze**" << std::endl << std::endl;
-}
-
-// Read the maze from the terminal and validate input
-bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
-    int xlength = 0, zlength = 0;
-
+bool ReadBasePoint(mcpp::Coordinate& start) {
     std::string input;
     mcpp::MinecraftConnection mc;
 
     std::cout << "In Minecraft, navigate to where you need the maze" << std::endl;
     std::cout << "to be built and type - done: " << std::endl;
+
     std::cin >> input;
-    std::cin.ignore(1000, '\n'); // Clear leftover buffer
 
     if (input != "done") {
         std::cout << "Invalid input! You must type 'done' exactly." << std::endl;
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
         return false;
     }
 
-    basePoint = mc.getPlayerPosition() + mcpp::Coordinate(1, 0, 1);
+    start = mc.getPlayerPosition() + mcpp::Coordinate(1, 0, 1);
+    return true;
+}
 
+bool readLengthWidth(int& xlength, int& zlength) {
     std::cout << "Enter the length and width of maze: " << std::endl;
+
+    std::cin.clear();
+    std::cin.ignore(1000, '\n');
+
     std::cin >> xlength >> zlength;
 
     if (std::cin.fail() || xlength <= 0 || zlength <= 0) {
@@ -51,7 +46,17 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
         return false;
     }
 
+    return true;
+}
+
+bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
+    int xlength = 0, zlength = 0;
+
+    if (!ReadBasePoint(basePoint)) return false;
+    if (!readLengthWidth(xlength, zlength)) return false;
+
     std::cout << "Enter the maze structure: " << std::endl;
+
     maze.resize(zlength);
     int charsRead = 0;
     char readC;
@@ -80,7 +85,17 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
     return true;
 }
 
-// Build the maze in Minecraft
+void printMaze(const std::vector<std::vector<char>>& maze) {
+    std::cout << "**Printing Maze Structure**" << std::endl;
+    for (const auto& row : maze) {
+        for (char cell : row) {
+            std::cout << cell;
+        }
+        std::cout << std::endl;
+    }
+    std::cout << "**End Printing Maze**" << std::endl << std::endl;
+}
+
 void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint) {
     mcpp::MinecraftConnection mc;
     const int wallHeight = 3;
