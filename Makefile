@@ -5,7 +5,7 @@ all: mazeRunner
 clean:
 	rm -f mazeRunner  *.o
 
-mazeRunner: mazeRunner.o  
+mazeRunner: mazeRunner.o mazeSolver.o menuUtils.o MazeReadWriteUtils.o
 	g++ -Wall -Werror -std=c++17 -g -O -o $@ $^ -lmcpp
 
 
