@@ -1,14 +1,15 @@
 .default: all
 
-all: mazeRunner  
+all: build_dir mazeRunner
+
+build_dir:
+	mkdir -p build
 
 clean:
-	rm -f mazeRunner  *.o
+	rm -rf build
 
-mazeRunner: mazeRunner.o mazeSolver.o menuUtils.o MazeReadWriteUtils.o
-	g++ -Wall -Werror -std=c++17 -g -O -o $@ $^ -lmcpp
+mazeRunner: build/mazeRunner.o build/mazeSolver.o build/menuUtils.o build/MazeReadWriteUtils.o
+	g++ -Wall -Werror -std=c++17 -g -O -o build/$@ $^ -lmcpp
 
-
-
-%.o: %.cpp
-	g++ -Wall -Werror -std=c++17 -g -O -c $^
+build/%.o: %.cpp
+	g++ -Wall -Werror -std=c++17 -g -O -c $< -o $@

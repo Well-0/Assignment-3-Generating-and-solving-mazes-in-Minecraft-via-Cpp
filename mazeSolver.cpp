@@ -13,9 +13,9 @@
 */
 
  
-#include "menuUtils.h"
-#include "MazeReadWriteUtils.h"
-#include "mazeSolver.h"
+#include "./headers/menuUtils.h"
+#include "./headers/MazeReadWriteUtils.h"
+#include "./headers/mazeSolver.h"
  
 #include <iostream>
 #include <vector>

@@ -1,11 +1,10 @@
 #include <iostream>
 #include <exception>
-#include <memory>
 #include <mcpp/mcpp.h>
 
-#include "menuUtils.h"
-#include "MazeReadWriteUtils.h"
-#include "mazeSolver.h"
+#include "./headers/menuUtils.h"
+#include "./headers/MazeReadWriteUtils.h"
+#include "./headers/mazeSolver.h"
 
 #define NORMAL_MODE 0
 #define TESTING_MODE 1

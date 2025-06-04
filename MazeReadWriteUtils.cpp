@@ -1,4 +1,4 @@
-#include "MazeReadWriteUtils.h"
+#include "./headers/MazeReadWriteUtils.h"
 #include <iostream>
 
 bool ReadBasePoint(mcpp::Coordinate& start) {
