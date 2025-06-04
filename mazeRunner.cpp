@@ -17,6 +17,9 @@ enum States {
     ST_Creators,
     ST_Exit
 };
+void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
+    // Prototype
+}
 
 int main(int argc, char** argv) {
     States curState = ST_Main;
@@ -100,6 +103,9 @@ int main(int argc, char** argv) {
             if (menuItem == 1 || menuItem == 2) {
                 if (mazeReady) {
                     if (menuItem == 1) {
+                        manualSolveMaze(mazeStructure, basePoint);
+                        std::cout << "Manual solving mode activated." << std::endl;
+
                          
                     } else if (menuItem == 2) {
                           std::cout << "TODO: Not implemented yet." << std::endl;
@@ -115,6 +121,7 @@ int main(int argc, char** argv) {
                 } else {
                     std::cout << "You must first read or generate a maze before solving it." << std::endl;
                 }
+            }
                 
             } else if (menuItem == 3) {
                 curState = ST_Main;
@@ -132,3 +139,4 @@ int main(int argc, char** argv) {
     printExitMassage();
     return EXIT_SUCCESS;
 }
+

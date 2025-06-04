@@ -1,12 +1,14 @@
 .default: all
 
-all: mazeRunner
+all: mazeRunner  
 
 clean:
-	rm -f mazeRunner *.o
+	rm -f mazeRunner  *.o
 
-mazeRunner: mazeRunner.o
+mazeRunner: mazeRunner.o  
 	g++ -Wall -Werror -std=c++17 -g -O -o $@ $^ -lmcpp
+
+
 
 %.o: %.cpp
 	g++ -Wall -Werror -std=c++17 -g -O -c $^

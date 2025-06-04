@@ -15,6 +15,8 @@
  
 #include "menuUtils.h"
 #include "MazeReadWriteUtils.h"
+#include "mazeSolver.h"
+ 
 #include <iostream>
 #include <vector>
 #include <queue>
