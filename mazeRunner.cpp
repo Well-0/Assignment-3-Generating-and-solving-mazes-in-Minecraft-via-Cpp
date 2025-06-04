@@ -18,6 +18,7 @@ enum States {
     ST_Exit
 };
  
+
 int main(int argc, char** argv) {
     States curState = ST_Main;
     std::vector<std::vector<char>> mazeStructure;
