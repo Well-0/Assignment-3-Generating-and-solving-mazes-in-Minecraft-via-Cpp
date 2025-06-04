@@ -27,7 +27,7 @@ bool ReadBasePoint(mcpp::Coordinate& start) {
 
 // Read dimensions (rows and columns) for maze input
 bool readLengthWidth(int& numRows, int& numCols) {
-    std::cout << "Enter the number of rows and columns (both odd): " << std::endl;
+    std::cout << "Enter the lenght and width of the maze (both odd): " << std::endl;
 
     std::cin >> numRows >> numCols;
 
