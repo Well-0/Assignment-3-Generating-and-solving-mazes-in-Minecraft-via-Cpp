@@ -5,6 +5,7 @@
 #include "./headers/menuUtils.h"
 #include "./headers/MazeReadWriteUtils.h"
 #include "./headers/mazeSolver.h"
+#include "./headers/MazeGenerator.h"
 
 #define NORMAL_MODE 0
 #define TESTING_MODE 1
@@ -84,8 +85,20 @@ int main(int argc, char** argv) {
                     std::cout << "Error Reading Maze. Try again." << std::endl;
                 }
             } else if (menuItem == 2) {
-                // TODO: here bashir will be responsibe for implementning a random maze generation algo
-                std::cout << "TODO: Not implemented yet." << std::endl;
+              // TODO: here bashir will be responsibe for implementning a random
+              // maze generation algo
+              // first set the base point using ReadBasePoint
+              // this is stupid because we shouldn't be reading the base point here.
+                if (!ReadBasePoint(basePoint)) {
+                    std::cout << "Failed to set base point. Try again." << std::endl;
+                    continue;
+                }
+                // Generate maze with static seed
+                mazeStructure = createRandomMazeGrid(42);  // Using 42 as a static seed
+                mazeReady = true;
+                std::cout << "Generated new maze:" << std::endl;
+                printMaze(mazeStructure);
+                curState = ST_Main;
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {
