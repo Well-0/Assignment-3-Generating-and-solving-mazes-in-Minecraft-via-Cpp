@@ -5,6 +5,7 @@
 
 #include "menuUtils.h"
 #include "MazeReadWriteUtils.h"
+#include "mazeSolver.h"
 
 #define NORMAL_MODE 0
 #define TESTING_MODE 1
@@ -97,7 +98,24 @@ int main(int argc, char** argv) {
             std::cin >> menuItem;
 
             if (menuItem == 1 || menuItem == 2) {
-                std::cout << "TODO: Not implemented yet." << std::endl;
+                if (mazeReady) {
+                    if (menuItem == 1) {
+                         
+                    } else if (menuItem == 2) {
+                          std::cout << "TODO: Not implemented yet." << std::endl;
+                        //std::vector<std::vector<char>> solution;
+                       /*  bool solved = solveMaze(mazeStructure, solution);
+                        if (solved) {
+                            std::cout << "Maze solved successfully!" << std::endl;
+                            printMaze(solution);
+                        } else {
+                            std::cout << "The maze is unsolvable." << std::endl;
+                        }
+                    }*/
+                } else {
+                    std::cout << "You must first read or generate a maze before solving it." << std::endl;
+                }
+                
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {
