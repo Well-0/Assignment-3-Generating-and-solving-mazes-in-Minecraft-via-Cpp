@@ -17,10 +17,7 @@ enum States {
     ST_Creators,
     ST_Exit
 };
-void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
-    // Prototype
-}
-
+ 
 int main(int argc, char** argv) {
     States curState = ST_Main;
     std::vector<std::vector<char>> mazeStructure;
