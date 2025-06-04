@@ -85,6 +85,7 @@ int main(int argc, char** argv) {
                     std::cout << "Error Reading Maze. Try again." << std::endl;
                 }
             } else if (menuItem == 2) {
+                // TODO: here bashir will be responsibe for implementning a random maze generation algo
                 std::cout << "TODO: Not implemented yet." << std::endl;
             } else if (menuItem == 3) {
                 curState = ST_Main;
