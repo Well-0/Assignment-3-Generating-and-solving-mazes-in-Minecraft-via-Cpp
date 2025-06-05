@@ -22,5 +22,4 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
 //Clear the maze in Minecraft
 void clearMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint);
 
-
 #endif // MAZE_READ_WRITE_UTILS_H
