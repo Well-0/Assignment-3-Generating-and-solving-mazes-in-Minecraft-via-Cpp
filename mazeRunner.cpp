@@ -63,6 +63,9 @@ int main(int argc, char** argv) {
             } else if (menuItem == 4) {
                 curState = ST_Creators;
             } else if (menuItem == 5) {
+                if (mazeReady) {
+                    clearMazeInMinecraft(mazeStructure, basePoint);
+                }
                 curState = ST_Exit;
             } else {
                 std::cout << "Input Error: Enter a number between 1 and 5 ...." << std::endl;
@@ -150,4 +153,3 @@ int main(int argc, char** argv) {
     printExitMassage();
     return EXIT_SUCCESS;
 }
-

@@ -120,3 +120,28 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
         mc.setBlock(exitPos, mcpp::Blocks::BLUE_CARPET);
     }
 } 
+
+//Clear Land
+void clearMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint) {
+    mcpp::MinecraftConnection mc;
+    const int wallHeight = 3;
+
+    int rows = maze.size();
+    int cols = maze[0].size();
+
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
+            // Clear 3-block-tall maze structure
+            for (int h = 0; h < wallHeight; ++h) {
+                mcpp::Coordinate pos(basePoint.x + c, basePoint.y + h, basePoint.z + r);
+                mc.setBlock(pos, mcpp::Blocks::AIR);
+            }
+
+            // Restore the ground block
+            mcpp::Coordinate ground(basePoint.x + c, basePoint.y - 1, basePoint.z + r);
+            mc.setBlock(ground, mcpp::Blocks::GRASS);
+        }
+    }
+
+    std::cout << "Minecraft maze cleared." << std::endl;
+}

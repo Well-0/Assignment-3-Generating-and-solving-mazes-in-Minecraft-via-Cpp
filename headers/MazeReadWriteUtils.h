@@ -19,4 +19,8 @@ void printMaze(const std::vector<std::vector<char>>& maze);
 // Build the maze in Minecraft
 void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint);
 
+//Clear the maze in Minecraft
+void clearMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint);
+
+
 #endif // MAZE_READ_WRITE_UTILS_H
