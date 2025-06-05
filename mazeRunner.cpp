@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <exception>
 #include <mcpp/mcpp.h>
@@ -17,7 +18,6 @@ enum States {
     ST_Creators,
     ST_Exit
 };
- 
 
 int main(int argc, char** argv) {
     States curState = ST_Main;
@@ -65,7 +65,6 @@ int main(int argc, char** argv) {
             } else if (menuItem == 5) {
                 curState = ST_Exit;
             } else {
-                std::cout << "Input Error: Enter a number between 1 and 5 ...." << std::endl;
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
@@ -82,19 +81,16 @@ int main(int argc, char** argv) {
                     mazeReady = true;
                     curState = ST_Main;
                 } else {
+                    std::cin.clear();
+                    std::cin.ignore(1000, '\n');
                     std::cout << "Error Reading Maze. Try again." << std::endl;
                 }
             } else if (menuItem == 2) {
-              // TODO: here bashir will be responsibe for implementning a random
-              // maze generation algo
-              // first set the base point using ReadBasePoint
-              // this is stupid because we shouldn't be reading the base point here.
                 if (!ReadBasePoint(basePoint)) {
                     std::cout << "Failed to set base point. Try again." << std::endl;
                     continue;
                 }
-                // Generate maze with static seed
-                mazeStructure = createRandomMazeGrid(42);  // Using 42 as a static seed
+                mazeStructure = createRandomMazeGrid(42);  // Static seed
                 mazeReady = true;
                 std::cout << "Generated new maze:" << std::endl;
                 printMaze(mazeStructure);
@@ -102,7 +98,6 @@ int main(int argc, char** argv) {
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {
-                std::cout << "Input Error: Enter a number between 1 and 3 ...." << std::endl;
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
@@ -116,28 +111,15 @@ int main(int argc, char** argv) {
                     if (menuItem == 1) {
                         manualSolveMaze(mazeStructure, basePoint);
                         std::cout << "Manual solving mode activated." << std::endl;
-
-                         
                     } else if (menuItem == 2) {
-                          std::cout << "TODO: Not implemented yet." << std::endl;
-                        //std::vector<std::vector<char>> solution;
-                       /*  bool solved = solveMaze(mazeStructure, solution);
-                        if (solved) {
-                            std::cout << "Maze solved successfully!" << std::endl;
-                            printMaze(solution);
-                        } else {
-                            std::cout << "The maze is unsolvable." << std::endl;
-                        }
-                    }*/
+                        std::cout << "TODO: Not implemented yet." << std::endl;
+                    }
                 } else {
                     std::cout << "You must first read or generate a maze before solving it." << std::endl;
                 }
-            }
-                
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {
-                std::cout << "Error: input a valid number between 1 and 3...." << std::endl;
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
@@ -150,4 +132,3 @@ int main(int argc, char** argv) {
     printExitMassage();
     return EXIT_SUCCESS;
 }
-
