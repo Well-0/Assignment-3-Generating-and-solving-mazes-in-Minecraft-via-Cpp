@@ -65,7 +65,6 @@ int main(int argc, char** argv) {
             } else if (menuItem == 5) {
                 curState = ST_Exit;
             } else {
-                std::cout << "Input Error: Enter a number between 1 and 5 ...." << std::endl;
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
@@ -102,7 +101,6 @@ int main(int argc, char** argv) {
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {
-                std::cout << "Input Error: Enter a number between 1 and 3 ...." << std::endl;
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
@@ -137,7 +135,6 @@ int main(int argc, char** argv) {
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {
-                std::cout << "Error: input a valid number between 1 and 3...." << std::endl;
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
             }
