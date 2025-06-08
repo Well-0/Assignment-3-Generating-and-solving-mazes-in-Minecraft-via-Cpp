@@ -39,7 +39,7 @@ bool ReadBasePoint(mcpp::Coordinate& start) {
 bool readLengthWidth(int& numRows, int& numCols) {
     bool valid = false;
 
-    std::cout << "Enter the length and width of the maze (both odd): " << std::endl;
+    std::cout << "Enter the length and width of the maze (both odd and greater than 0): " << std::endl;
     std::cin >> numRows >> numCols;
 
     if (!std::cin.fail() && numRows > 0 && numCols > 0) {
@@ -57,36 +57,36 @@ bool readLengthWidth(int& numRows, int& numCols) {
     return valid;
 }
 
-// Validates the maze for a single entrance 
+// Validates the maze for a single entrance and full reachability
 bool validateMaze(const std::vector<std::vector<char>>& maze) {
-    size_t rows = maze.size();
-    size_t cols = maze[0].size();
+    int rows = maze.size();
+    int cols = maze[0].size();
     int entranceCount = 0;
     int entranceRow = -1;
     int entranceCol = -1;
 
-    // Check borders for entrance; makes sure maze is correct
-    for (size_t i = 0; i < rows; ++i) {
+    // Check borders for entrance
+    for (int i = 0; i < rows; ++i) {
         if (maze[i][0] == PATH_CHAR) {
-            entranceRow = static_cast<int>(i);
+            entranceRow = i;
             entranceCol = 0;
             entranceCount++;
         }
         if (maze[i][cols - 1] == PATH_CHAR) {
-            entranceRow = static_cast<int>(i);
-            entranceCol = static_cast<int>(cols - 1);
+            entranceRow = i;
+            entranceCol = cols - 1;
             entranceCount++;
         }
     }
-    for (size_t j = 1; j < cols - 1; ++j) {
+    for (int j = 1; j < cols - 1; ++j) {
         if (maze[0][j] == PATH_CHAR) {
             entranceRow = 0;
-            entranceCol = static_cast<int>(j);
+            entranceCol = j;
             entranceCount++;
         }
         if (maze[rows - 1][j] == PATH_CHAR) {
-            entranceRow = static_cast<int>(rows - 1);
-            entranceCol = static_cast<int>(j);
+            entranceRow = rows - 1;
+            entranceCol = j;
             entranceCount++;
         }
     }
@@ -106,16 +106,14 @@ bool validateMaze(const std::vector<std::vector<char>>& maze) {
     int dc[] = {0, 0, -1, 1};
 
     while (!q.empty()) {
-        std::pair<int, int> current = q.front();
+        auto [r, c] = q.front();
         q.pop();
-        int r = current.first;
-        int c = current.second;
 
         for (int d = 0; d < 4; ++d) {
             int nr = r + dr[d];
             int nc = c + dc[d];
-            if (nr >= 0 && static_cast<size_t>(nr) < rows &&
-                nc >= 0 && static_cast<size_t>(nc) < cols &&
+
+            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols &&
                 maze[nr][nc] == PATH_CHAR && !visited[nr][nc]) {
                 visited[nr][nc] = true;
                 q.push({nr, nc});
@@ -123,8 +121,9 @@ bool validateMaze(const std::vector<std::vector<char>>& maze) {
         }
     }
 
-    for (size_t r = 0; r < rows; ++r) {
-        for (size_t c = 0; c < cols; ++c) {
+    // Check if any path was unreachable
+    for (std::size_t r = 0; r < maze.size(); ++r) {
+        for (std::size_t c = 0; c < maze[r].size(); ++c) {
             if (maze[r][c] == PATH_CHAR && !visited[r][c]) {
                 return false;
             }
@@ -136,17 +135,17 @@ bool validateMaze(const std::vector<std::vector<char>>& maze) {
 
 // Fix entrance issue by inserting a valid entrance
 void fixMaze(std::vector<std::vector<char>>& maze) {
-    size_t rows = maze.size();
-    size_t cols = maze[0].size();
+    int rows = maze.size();
+    int cols = maze[0].size();
 
-    for (size_t i = 1; i < rows - 1; ++i) {
+    for (int i = 1; i < rows - 1; ++i) {
         if (maze[i][0] == WALL_CHAR) {
             maze[i][0] = PATH_CHAR;
             return;
         }
     }
 
-    for (size_t j = 1; j < cols - 1; ++j) {
+    for (int j = 1; j < cols - 1; ++j) {
         if (maze[0][j] == WALL_CHAR) {
             maze[0][j] = PATH_CHAR;
             return;
@@ -154,7 +153,7 @@ void fixMaze(std::vector<std::vector<char>>& maze) {
     }
 }
 
-// Function to read maze structure from the user input
+// Function to read maze structure from user input
 bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
     int rows = 0, cols = 0;
     bool result = false;
@@ -166,9 +165,9 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
 
         std::cout << "Enter the maze structure (" << rows << " rows of " << cols << " characters):" << std::endl;
 
-        for (int i = 0; i < rows; ++i) {
+        for (std::size_t i = 0; i < maze.size(); ++i) {
             maze[i].resize(cols);
-            for (int j = 0; j < cols; ++j) {
+            for (std::size_t j = 0; j < maze[i].size(); ++j) {
                 std::cin >> ch;
                 if (ch != WALL_CHAR && ch != PATH_CHAR) {
                     std::cout << "Invalid character found in maze input." << std::endl;
@@ -206,8 +205,8 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
 // Prints the maze to terminal
 void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**Printing Maze Structure**" << std::endl;
-    for (size_t i = 0; i < maze.size(); ++i) {
-        for (size_t j = 0; j < maze[i].size(); ++j) {
+    for (std::size_t i = 0; i < maze.size(); ++i) {
+        for (std::size_t j = 0; j < maze[i].size(); ++j) {
             std::cout << maze[i][j];
         }
         std::cout << std::endl;
@@ -220,14 +219,12 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze,
                           const mcpp::Coordinate& basePoint,
                           std::vector<ModifiedBlock>& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
-    size_t rows = maze.size();
-    size_t cols = maze[0].size();
+    int rows = maze.size();
+    int cols = maze[0].size();
 
-    for (size_t r = 0; r < rows; ++r) {
-        for (size_t c = 0; c < cols; ++c) {
-            mcpp::Coordinate ground(basePoint.x + static_cast<int>(c),
-                                    basePoint.y - GROUND_OFFSET,
-                                    basePoint.z + static_cast<int>(r));
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
+            mcpp::Coordinate ground(basePoint.x + c, basePoint.y - GROUND_OFFSET, basePoint.z + r);
             mcpp::BlockType oldGround = mc.getBlock(ground);
             modifiedBlocks.push_back({ground, oldGround});
             mc.setBlock(ground, mcpp::Blocks::GRASS);
@@ -235,9 +232,7 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze,
 
             if (maze[r][c] == WALL_CHAR) {
                 for (int h = 0; h < WALL_HEIGHT; ++h) {
-                    mcpp::Coordinate pos(basePoint.x + static_cast<int>(c),
-                                         basePoint.y + h,
-                                         basePoint.z + static_cast<int>(r));
+                    mcpp::Coordinate pos(basePoint.x + c, basePoint.y + h, basePoint.z + r);
                     mcpp::BlockType original = mc.getBlock(pos);
                     modifiedBlocks.push_back({pos, original});
                     mc.setBlock(pos, mcpp::Blocks::ACACIA_WOOD_PLANK);
@@ -248,12 +243,10 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze,
     }
 
     // Place exit marker
-    int exitRow = static_cast<int>(rows - 2);
-    int exitCol = static_cast<int>(cols - 2);
+    int exitRow = rows - 2;
+    int exitCol = cols - 2;
     if (maze[exitRow][exitCol] == PATH_CHAR) {
-        mcpp::Coordinate exitPos(basePoint.x + exitCol,
-                                 basePoint.y,
-                                 basePoint.z + exitRow);
+        mcpp::Coordinate exitPos(basePoint.x + exitCol, basePoint.y, basePoint.z + exitRow);
         mcpp::BlockType oldExit = mc.getBlock(exitPos);
         modifiedBlocks.push_back({exitPos, oldExit});
         mc.setBlock(exitPos, mcpp::Blocks::BLUE_CARPET);
@@ -265,7 +258,7 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze,
 void clearMazeInMinecraft(std::vector<ModifiedBlock>& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
 
-    for (size_t i = 0; i < modifiedBlocks.size(); ++i) {
+    for (std::size_t i = 0; i < modifiedBlocks.size(); ++i) {
         mc.setBlock(modifiedBlocks[i].pos, modifiedBlocks[i].original);
     }
 

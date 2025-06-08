@@ -12,7 +12,6 @@
 
 // Limits
 #define ARG_LIMIT 2
-#define MAZE_MIN_DIM 5
 
 // Fixed testing teleport coordinates
 #define TEST_COORD_X 4848
@@ -32,35 +31,41 @@ int main(int argc, char** argv) {
     std::vector<std::vector<char>> mazeStructure;
     mcpp::Coordinate basePoint(0, 0, 0);
     bool mazeReady = false;
-    // Track modified blocks
+    // Tracks the modified blocks
     std::vector<ModifiedBlock> modifiedBlocks; 
     int mode = NORMAL_MODE;
 
     try {
-        if (argc == 2) {
-            std::string input(argv[1]);
-            if (input == "-testmode") {
-                mode = TESTING_MODE;
-            } else {
-                std::cout << "Enter argument `-testmode` if you need to operate in testing mode" << std::endl;
+        if (argc > 1) {
+            if (argc > ARG_LIMIT) {
+                throw std::invalid_argument("Can only read one command line argument, you entered more");
             }
-        } else if (argc > ARG_LIMIT) {
-            std::cout << "Can only read one command line argument, you entered more" << std::endl;
+            std::string input(argv[1]);
+            if (input != "-testmode") {
+                throw std::invalid_argument("Enter argument `-testmode` if you need to operate in testing mode");
+            }
+            // we default to normal mode unless the testmode arg has been passed, and is def valid.
+            mode = TESTING_MODE;
         }
-    } catch (...) {
-        std::cout << "Unexpected error occurred while processing arguments." << std::endl;
+    } catch (std::invalid_argument& e) {
+        std::cout << "Invalid argument: " << e.what() << std::endl;
+    } catch (std::exception& e) {
+        std::cout << e.what() << std::endl;
     }
 
     // Teleport player to test coordinates when in testing mode
     if (mode == TESTING_MODE) {
         try {
             mcpp::MinecraftConnection mc;
-            mcpp::Coordinate testPosition(TEST_COORD_X, TEST_COORD_Y, TEST_COORD_Z);
+            mcpp::Coordinate testPosition(TEST_COORD_X, TEST_COORD_Y, TEST_COORD_Z); 
             mc.setPlayerTilePosition(testPosition);
-            std::cout << "[TESTMODE]: Player teleported to coordinates (" 
-                      << testPosition.x << ", " << testPosition.y << ", " 
-                      << testPosition.z << ")" << std::endl;
+            // print the coordinates for sanity.
+            std::cout << "[TESTMODE]: Player teleported to coordinates (" << testPosition.x << ", " << testPosition.y << ", " << testPosition.z << ")" << std::endl;
         } catch (std::exception& e) {
+            // originally was gonna crash the program here but assignment docs seem
+            // to suggest that fatal crashes aren't allowed, and logging is
+            // better. Although I'd reasonably think that something like this
+            // failing is a critical error and should crash. -- bashir
             std::cout << "[TESTMODE]: Failed to teleport player: " << e.what() << std::endl;
         }
     }
@@ -78,7 +83,7 @@ int main(int argc, char** argv) {
                 curState = ST_GetMaze;
             } else if (menuItem == 2) {
                 if (mazeReady) {
-                    buildMazeInMinecraft(mazeStructure, basePoint, modifiedBlocks);
+                    buildMazeInMinecraft(mazeStructure, basePoint, modifiedBlocks); // updated
                     std::cout << "Maze built successfully in Minecraft." << std::endl;
                 } else {
                     std::cout << "You must first read or generate a maze before building it." << std::endl;
@@ -89,7 +94,7 @@ int main(int argc, char** argv) {
                 curState = ST_Creators;
             } else if (menuItem == 5) {
                 if (mazeReady) {
-                    clearMazeInMinecraft(modifiedBlocks);
+                    clearMazeInMinecraft(modifiedBlocks); // updated
                 }
                 curState = ST_Exit;
                 exitFlag = true;
@@ -117,17 +122,19 @@ int main(int argc, char** argv) {
             } else if (menuItem == 2) {
                 // Set the base point using ReadBasePoint
                 // TODO: one thing to note is that the error handling likely
-                // wont work as expected becasue we need to reprint the menu and
+                // won't work as expected because we need to reprint the menu and
                 // listen for input again.
                 if (!ReadBasePoint(basePoint)) {
                     std::cout << "Failed to set base point. Try again." << std::endl;
                 } else {
+                    // Get maze dimensions from user
                     int width = 0, height = 0;
                     std::cout << "Enter the length and width of maze:" << std::endl;
                     std::cin >> width >> height;
 
-                    if (width < MAZE_MIN_DIM || height < MAZE_MIN_DIM) {
-                        std::cout << "Maze dimensions must be at least 5x5. Try again." << std::endl;
+                    // Validate input: Must be positive odd numbers
+                    if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
+                        std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
                     } else {
                         mazeStructure = createRandomMazeGrid(width, height, mode);
                         mazeReady = true;
@@ -136,6 +143,7 @@ int main(int argc, char** argv) {
                         curState = ST_Main;
                     }
                 }
+
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {
@@ -154,18 +162,16 @@ int main(int argc, char** argv) {
                     if (menuItem == 1) {
                         manualSolveMaze(mazeStructure, basePoint);
                         std::cout << "Manual solving mode activated." << std::endl;
-                    } else {
+                    } else if (menuItem == 2) {
                         std::cout << "TODO: Not implemented yet." << std::endl;
-                        /*
-                        std::vector<std::vector<char>> solution;
-                        bool solved = solveMaze(mazeStructure, solution);
+                        //std::vector<std::vector<char>> solution;
+                        /* bool solved = solveMaze(mazeStructure, solution);
                         if (solved) {
                             std::cout << "Maze solved successfully!" << std::endl;
                             printMaze(solution);
                         } else {
                             std::cout << "The maze is unsolvable." << std::endl;
-                        }
-                        */
+                        } */
                     }
                 } else {
                     std::cout << "You must first read or generate a maze before solving it." << std::endl;
