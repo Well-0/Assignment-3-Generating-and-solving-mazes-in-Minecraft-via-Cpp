@@ -1,8 +1,9 @@
 #ifndef MAZE_READ_WRITE_UTILS_H
 #define MAZE_READ_WRITE_UTILS_H
 
+#include "mcpp/coordinate.h"
+#include "mcpp/block.h"
 #include <vector>
-#include "mcpp/mcpp.h"
 
 // Struct to track modified blocks in Minecraft
 struct ModifiedBlock {

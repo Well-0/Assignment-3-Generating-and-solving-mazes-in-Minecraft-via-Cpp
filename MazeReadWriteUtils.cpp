@@ -1,4 +1,5 @@
 #include "./headers/MazeReadWriteUtils.h"
+#include "mcpp/mcpp.h"
 #include <iostream>
 #include <thread> // Added for delay
 #include <chrono> // Added for delay
