@@ -1,8 +1,8 @@
 #include "./headers/MazeReadWriteUtils.h"
 #include "mcpp/mcpp.h"
 #include <iostream>
-#include <thread> // Added for delay
-#include <chrono> // Added for delay
+#include <thread> 
+#include <chrono> 
 
 bool ReadBasePoint(mcpp::Coordinate& start) {
     std::string input;
@@ -43,6 +43,7 @@ bool readLengthWidth(int& numRows, int& numCols) {
     return true;
 }
 
+// Function to read maze structure from user input
 bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
     int rows = 0, cols = 0;
 
@@ -55,6 +56,7 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
     char readC;
     int charsRead = 0;
 
+    // Read each character and build the 2D maze structure
     for (int r = 0; r < rows; ++r) {
         maze[r].resize(cols);
         for (int c = 0; c < cols; ++c) {
@@ -88,6 +90,7 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**End Printing Maze**" << std::endl << std::endl;
 }
 
+//Builds maze using the ACACIA WOOD PLANKS
 void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint, std::vector<ModifiedBlock>& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
     const int wallHeight = 3;
@@ -102,21 +105,21 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
             mcpp::BlockType oldGround = mc.getBlock(ground);
             modifiedBlocks.push_back({ground, oldGround});
             mc.setBlock(ground, mcpp::Blocks::GRASS);
-            std::this_thread::sleep_for(std::chrono::milliseconds(50)); // delay
-
+            std::this_thread::sleep_for(std::chrono::milliseconds(50)); 
+            
             if (maze[r][c] == 'x') {
                 for (int h = 0; h < wallHeight; ++h) {
                     mcpp::Coordinate pos(basePoint.x + c, basePoint.y + h, basePoint.z + r);
                     mcpp::BlockType original = mc.getBlock(pos);
                     modifiedBlocks.push_back({pos, original});
                     mc.setBlock(pos, mcpp::Blocks::ACACIA_WOOD_PLANK);
-                    std::this_thread::sleep_for(std::chrono::milliseconds(50)); // delay
+                    std::this_thread::sleep_for(std::chrono::milliseconds(50)); 
                 }
             }
         }
     }
 
-    // Mark exit
+    // Marks the exit of the maze, places the blue carpet down
     int exitRow = rows - 2;
     int exitCol = cols - 2;
     if (maze[exitRow][exitCol] == '.') {
@@ -124,11 +127,11 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
         mcpp::BlockType oldExit = mc.getBlock(exitPos);
         modifiedBlocks.push_back({exitPos, oldExit});
         mc.setBlock(exitPos, mcpp::Blocks::BLUE_CARPET);
-        std::this_thread::sleep_for(std::chrono::milliseconds(50)); // delay
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
 }
 
-//Clear Land
+//Clears the built maze
 void clearMazeInMinecraft(std::vector<ModifiedBlock>& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
 
