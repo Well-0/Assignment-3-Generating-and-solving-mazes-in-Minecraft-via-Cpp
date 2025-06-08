@@ -25,6 +25,7 @@ int main(int argc, char** argv) {
     mcpp::Coordinate basePoint(0, 0, 0);
     bool mazeReady = false;
     std::vector<ModifiedBlock> modifiedBlocks; // Track modified blocks
+    int mode = NORMAL_MODE;
 
     try {
         if (argc > 1) {
@@ -35,11 +36,30 @@ int main(int argc, char** argv) {
             if (input != "-testmode") {
                 throw std::invalid_argument("Enter argument `-testmode` if you need to operate in testing mode");
             }
+            // we default to normal mode unless the testmode arg has been passed, and is def valid.
+            mode = TESTING_MODE;
         }
     } catch (std::invalid_argument& e) {
         std::cout << "Invalid argument: " << e.what() << std::endl;
     } catch (std::exception& e) {
         std::cout << e.what() << std::endl;
+    }
+
+    // Teleport player to test coordinates when in testing mode
+    if (mode == TESTING_MODE) {
+        try {
+            mcpp::MinecraftConnection mc;
+            mcpp::Coordinate testPosition(4848, 71, 4369); // this is a *magic* number provided in the assignment docs
+            mc.setPlayerTilePosition(testPosition);
+            // print the coordinates for sanity.
+            std::cout << "[TESTMODE]: Player teleported to coordinates (" << testPosition.x << ", " << testPosition.y << ", " << testPosition.z << ")" << std::endl;
+        } catch (std::exception &e) {
+            // originaly was gonna crash the program here but assigment docs seem
+            // to suggest that fatal crashes aren't allowed, and logging is
+            // better. Although i'd reasonably think that something like this
+            // failing is a critical error and should crash. -- bashir
+            std::cout << "[TESTMODE]: Failed to teleport player: " << e.what() << std::endl;
+        }
     }
 
     printStartText();
