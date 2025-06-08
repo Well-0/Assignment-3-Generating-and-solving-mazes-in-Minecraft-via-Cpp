@@ -115,6 +115,10 @@ int main(int argc, char** argv) {
                     std::cout << "Error Reading Maze. Try again." << std::endl;
                 }
             } else if (menuItem == 2) {
+                // Set the base point using ReadBasePoint
+                // TODO: one thing to note is that the error handling likely
+                // wont work as expected becasue we need to reprint the menu and
+                // listen for input again.
                 if (!ReadBasePoint(basePoint)) {
                     std::cout << "Failed to set base point. Try again." << std::endl;
                 } else {
