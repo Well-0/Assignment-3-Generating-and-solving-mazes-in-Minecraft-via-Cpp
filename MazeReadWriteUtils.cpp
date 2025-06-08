@@ -1,5 +1,7 @@
 #include "./headers/MazeReadWriteUtils.h"
 #include <iostream>
+#include <thread> // Added for delay
+#include <chrono> // Added for delay
 
 bool ReadBasePoint(mcpp::Coordinate& start) {
     std::string input;
@@ -99,6 +101,7 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
             mcpp::BlockType oldGround = mc.getBlock(ground);
             modifiedBlocks.push_back({ground, oldGround});
             mc.setBlock(ground, mcpp::Blocks::GRASS);
+            std::this_thread::sleep_for(std::chrono::milliseconds(50)); // delay
 
             if (maze[r][c] == 'x') {
                 for (int h = 0; h < wallHeight; ++h) {
@@ -106,6 +109,7 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
                     mcpp::BlockType original = mc.getBlock(pos);
                     modifiedBlocks.push_back({pos, original});
                     mc.setBlock(pos, mcpp::Blocks::ACACIA_WOOD_PLANK);
+                    std::this_thread::sleep_for(std::chrono::milliseconds(50)); // delay
                 }
             }
         }
@@ -119,6 +123,7 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
         mcpp::BlockType oldExit = mc.getBlock(exitPos);
         modifiedBlocks.push_back({exitPos, oldExit});
         mc.setBlock(exitPos, mcpp::Blocks::BLUE_CARPET);
+        std::this_thread::sleep_for(std::chrono::milliseconds(50)); // delay
     }
 }
 
@@ -133,3 +138,4 @@ void clearMazeInMinecraft(std::vector<ModifiedBlock>& modifiedBlocks) {
     modifiedBlocks.clear();
     std::cout << "Minecraft maze cleared." << std::endl;
 }
+
