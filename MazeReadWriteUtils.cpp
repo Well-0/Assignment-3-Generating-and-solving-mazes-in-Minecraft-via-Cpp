@@ -3,6 +3,7 @@
 #include <iostream>
 #include <thread> 
 #include <chrono> 
+#include <queue>
 
 bool ReadBasePoint(mcpp::Coordinate& start) {
     std::string input;
@@ -43,6 +44,77 @@ bool readLengthWidth(int& numRows, int& numCols) {
     return true;
 }
 
+// Validates the maze 
+bool validateMaze(const std::vector<std::vector<char>>& maze) {
+    int rows = maze.size();
+    int cols = maze[0].size();
+    int entranceCount = 0;
+    std::pair<int, int> entrance;
+
+    for (int i = 0; i < rows; ++i) {
+        if (maze[i][0] == '.') { entranceCount++; entrance = {i, 0}; }
+        if (maze[i][cols - 1] == '.') { entranceCount++; entrance = {i, cols - 1}; }
+    }
+    for (int j = 1; j < cols - 1; ++j) {
+        if (maze[0][j] == '.') { entranceCount++; entrance = {0, j}; }
+        if (maze[rows - 1][j] == '.') { entranceCount++; entrance = {rows - 1, j}; }
+    }
+
+    if (entranceCount != 1) return false;
+
+    std::vector<std::vector<bool>> visited(rows, std::vector<bool>(cols, false));
+    std::queue<std::pair<int, int>> q;
+    q.push(entrance);
+    visited[entrance.first][entrance.second] = true;
+
+    int dr[] = {-1, 1, 0, 0};
+    int dc[] = {0, 0, -1, 1};
+
+    while (!q.empty()) {
+        auto current = q.front(); q.pop();
+        int r = current.first;
+        int c = current.second;
+
+        for (int d = 0; d < 4; ++d) {
+            int nr = r + dr[d], nc = c + dc[d];
+            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols &&
+                maze[nr][nc] == '.' && !visited[nr][nc]) {
+                visited[nr][nc] = true;
+                q.push({nr, nc});
+            }
+        }
+    }
+
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
+            if (maze[r][c] == '.' && !visited[r][c]) return false;
+        }
+    }
+
+    return true;
+}
+
+// Fix minimal entrance issue (auto-fix)
+void fixMaze(std::vector<std::vector<char>>& maze) {
+    int rows = maze.size();
+    int cols = maze[0].size();
+
+    for (int i = 1; i < rows - 1; ++i) {
+        if (maze[i][0] == '.') return;
+        if (maze[i][0] == 'x') {
+            maze[i][0] = '.';
+            return;
+        }
+    }
+    for (int j = 1; j < cols - 1; ++j) {
+        if (maze[0][j] == '.') return;
+        if (maze[0][j] == 'x') {
+            maze[0][j] = '.';
+            return;
+        }
+    }
+}
+
 // Function to read maze structure from user input
 bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
     int rows = 0, cols = 0;
@@ -74,6 +146,19 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
         std::cout << "Structure not correct - only read " << charsRead
                   << " characters instead of " << rows * cols << std::endl;
         return false;
+    }
+
+    if (!validateMaze(maze)) {
+        char response;
+        std::cout << "Errors detected. Would you like to automatically fix them? (y/n) ";
+        std::cin >> response;
+
+        if (response == 'y' || response == 'Y') {
+            fixMaze(maze);
+        } else {
+            std::cout << "Errors detected. Please try again." << std::endl;
+            return false;
+        }
     }
 
     return true;
@@ -142,4 +227,3 @@ void clearMazeInMinecraft(std::vector<ModifiedBlock>& modifiedBlocks) {
     modifiedBlocks.clear();
     std::cout << "Minecraft maze cleared." << std::endl;
 }
-
