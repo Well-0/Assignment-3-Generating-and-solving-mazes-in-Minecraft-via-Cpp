@@ -1,4 +1,6 @@
 #include "headers/MazeGenerator.h"
+#include <cstdlib>
+#include <ctime>
 
 std::vector<std::vector<char> > createRandomMazeGrid(int seed) {
     // First define the maze using 1s and 0s (1 for wall, 0 for path)
