@@ -24,6 +24,7 @@ int main(int argc, char** argv) {
     std::vector<std::vector<char>> mazeStructure;
     mcpp::Coordinate basePoint(0, 0, 0);
     bool mazeReady = false;
+    std::vector<ModifiedBlock> modifiedBlocks; // Track modified blocks
 
     try {
         if (argc > 1) {
@@ -53,7 +54,7 @@ int main(int argc, char** argv) {
                 curState = ST_GetMaze;
             } else if (menuItem == 2) {
                 if (mazeReady) {
-                    buildMazeInMinecraft(mazeStructure, basePoint);
+                    buildMazeInMinecraft(mazeStructure, basePoint, modifiedBlocks); // updated
                     std::cout << "Maze built successfully in Minecraft." << std::endl;
                 } else {
                     std::cout << "You must first read or generate a maze before building it." << std::endl;
@@ -64,7 +65,7 @@ int main(int argc, char** argv) {
                 curState = ST_Creators;
             } else if (menuItem == 5) {
                 if (mazeReady) {
-                    clearMazeInMinecraft(mazeStructure, basePoint);
+                    clearMazeInMinecraft(modifiedBlocks); // updated
                 }
                 curState = ST_Exit;
             } else {

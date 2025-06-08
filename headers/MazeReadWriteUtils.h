@@ -4,6 +4,12 @@
 #include <vector>
 #include "mcpp/mcpp.h"
 
+// Struct to track modified blocks in Minecraft
+struct ModifiedBlock {
+    mcpp::Coordinate pos;
+    mcpp::BlockType original;
+};
+
 // Prompts user to type 'done' in Minecraft to set the base point
 bool ReadBasePoint(mcpp::Coordinate& start);
 
@@ -17,9 +23,9 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
 void printMaze(const std::vector<std::vector<char>>& maze);
 
 // Build the maze in Minecraft
-void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint);
+void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint, std::vector<ModifiedBlock>& modifiedBlocks);
 
 //Clear the maze in Minecraft
-void clearMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint);
+void clearMazeInMinecraft(std::vector<ModifiedBlock>& modifiedBlocks);
 
 #endif // MAZE_READ_WRITE_UTILS_H

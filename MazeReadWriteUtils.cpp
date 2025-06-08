@@ -85,7 +85,7 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**End Printing Maze**" << std::endl << std::endl;
 }
 
-void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint) {
+void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint, std::vector<ModifiedBlock>& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
     const int wallHeight = 3;
 
@@ -96,16 +96,15 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
             mcpp::Coordinate ground(basePoint.x + c, basePoint.y - 1, basePoint.z + r);
+            mcpp::BlockType oldGround = mc.getBlock(ground);
+            modifiedBlocks.push_back({ground, oldGround});
             mc.setBlock(ground, mcpp::Blocks::GRASS);
-        }
-    }
 
-    // Build the maze walls
-    for (int r = 0; r < rows; ++r) {
-        for (int c = 0; c < cols; ++c) {
             if (maze[r][c] == 'x') {
                 for (int h = 0; h < wallHeight; ++h) {
                     mcpp::Coordinate pos(basePoint.x + c, basePoint.y + h, basePoint.z + r);
+                    mcpp::BlockType original = mc.getBlock(pos);
+                    modifiedBlocks.push_back({pos, original});
                     mc.setBlock(pos, mcpp::Blocks::ACACIA_WOOD_PLANK);
                 }
             }
@@ -117,31 +116,20 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp
     int exitCol = cols - 2;
     if (maze[exitRow][exitCol] == '.') {
         mcpp::Coordinate exitPos(basePoint.x + exitCol, basePoint.y, basePoint.z + exitRow);
+        mcpp::BlockType oldExit = mc.getBlock(exitPos);
+        modifiedBlocks.push_back({exitPos, oldExit});
         mc.setBlock(exitPos, mcpp::Blocks::BLUE_CARPET);
     }
-} 
+}
 
 //Clear Land
-void clearMazeInMinecraft(const std::vector<std::vector<char>>& maze, const mcpp::Coordinate& basePoint) {
+void clearMazeInMinecraft(std::vector<ModifiedBlock>& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
-    const int wallHeight = 3;
 
-    int rows = maze.size();
-    int cols = maze[0].size();
-
-    for (int r = 0; r < rows; ++r) {
-        for (int c = 0; c < cols; ++c) {
-            // Clear 3-block-tall maze structure
-            for (int h = 0; h < wallHeight; ++h) {
-                mcpp::Coordinate pos(basePoint.x + c, basePoint.y + h, basePoint.z + r);
-                mc.setBlock(pos, mcpp::Blocks::AIR);
-            }
-
-            // Restore the ground block
-            mcpp::Coordinate ground(basePoint.x + c, basePoint.y - 1, basePoint.z + r);
-            mc.setBlock(ground, mcpp::Blocks::GRASS);
-        }
+    for (const ModifiedBlock& block : modifiedBlocks) {
+        mc.setBlock(block.pos, block.original);
     }
 
+    modifiedBlocks.clear();
     std::cout << "Minecraft maze cleared." << std::endl;
 }
