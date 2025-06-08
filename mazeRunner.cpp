@@ -109,16 +109,27 @@ int main(int argc, char** argv) {
                     std::cout << "Error Reading Maze. Try again." << std::endl;
                 }
             } else if (menuItem == 2) {
-              // TODO: here bashir will be responsibe for implementning a random
-              // maze generation algo
-              // first set the base point using ReadBasePoint
-              // this is stupid because we shouldn't be reading the base point here.
+                // Set the base point using ReadBasePoint
+                // TODO: one thing to note is that the error handling likely
+                // wont work as expected becasue we need to reprint the menu and
+                // listen for input again.
                 if (!ReadBasePoint(basePoint)) {
                     std::cout << "Failed to set base point. Try again." << std::endl;
+                    continue; // we also arent allowed to use continuye etc here
+                }
+                
+                // Get maze dimensions from user
+                int width, height;
+                std::cout << "Enter the length and width of maze:" << std::endl;
+                std::cin >> width >> height;
+                
+                // Validate input
+                if (width < 5 || height < 5) {
+                    std::cout << "Maze dimensions must be at least 5x5. Try again." << std::endl;
                     continue;
                 }
-                // Generate maze with static seed
-                mazeStructure = createRandomMazeGrid(42);  // Using 42 as a static seed
+                
+                mazeStructure = createRandomMazeGrid(width, height, mode);
                 mazeReady = true;
                 std::cout << "Generated new maze:" << std::endl;
                 printMaze(mazeStructure);
