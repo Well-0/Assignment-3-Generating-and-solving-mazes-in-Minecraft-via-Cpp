@@ -94,7 +94,7 @@ bool validateMaze(const std::vector<std::vector<char>>& maze) {
     return true;
 }
 
-// Fix minimal entrance issue (auto-fix)
+// Fix entrance issue.
 void fixMaze(std::vector<std::vector<char>>& maze) {
     int rows = maze.size();
     int cols = maze[0].size();
