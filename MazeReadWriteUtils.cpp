@@ -218,9 +218,9 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
 void buildMazeInMinecraft(
     const std::vector<std::vector<char>>& maze,
     const mcpp::Coordinate& basePoint,
-    std::vector<ModifiedBlock>& modifiedBlocks
+    ModifiedBlockArray& modifiedBlocks
 ) 
-    {
+{
     mcpp::MinecraftConnection mc;
     int rows = maze.size();
     int cols = maze[0].size();
@@ -228,10 +228,10 @@ void buildMazeInMinecraft(
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
 
-        //Saad need to add
-        // Place a dirt block below each maze cell to flatten the ground
-        // TODO: One thing  is that only a single layer is placed underneath right now
-        // If you want thicker support, you need to loop and add more layers of dirt blocks going downward.
+            //Saad need to add
+            // Place a dirt block below each maze cell to flatten the ground
+            // TODO: One thing  is that only a single layer is placed underneath right now
+            // If you want thicker support, you need to loop and add more layers of dirt blocks going downward.
 
             mcpp::Coordinate ground(basePoint.x + c, basePoint.y - GROUND_OFFSET, basePoint.z + r);
             mcpp::BlockType oldGround = mc.getBlock(ground);
@@ -264,10 +264,10 @@ void buildMazeInMinecraft(
 }
 
 // Clears the built maze by restoring all changed blocks
-void clearMazeInMinecraft(std::vector<ModifiedBlock>& modifiedBlocks) {
+void clearMazeInMinecraft(ModifiedBlockArray& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
 
-    for (std::size_t i = 0; i < modifiedBlocks.size(); ++i) {
+    for (int i = 0; i < modifiedBlocks.getSize(); ++i) {
         mc.setBlock(modifiedBlocks[i].pos, modifiedBlocks[i].original);
     }
 

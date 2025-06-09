@@ -32,7 +32,7 @@ int main(int argc, char** argv) {
     mcpp::Coordinate basePoint(0, 0, 0);
     bool mazeReady = false;
     // Tracks the modified blocks
-    std::vector<ModifiedBlock> modifiedBlocks; 
+    ModifiedBlockArray modifiedBlocks;
     int mode = NORMAL_MODE;
 
     try {
