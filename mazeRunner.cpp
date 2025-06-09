@@ -160,18 +160,19 @@ int main(int argc, char** argv) {
             if (menuItem == 1 || menuItem == 2) {
                 if (mazeReady) {
                     if (menuItem == 1) {
-                        manualSolveMaze(mazeStructure, basePoint);
+                        manualSolveMaze(mazeStructure, basePoint, mode);
                         std::cout << "Manual solving mode activated." << std::endl;
                     } else if (menuItem == 2) {
-                        std::cout << "TODO: Not implemented yet." << std::endl;
-                        //std::vector<std::vector<char>> solution;
-                        /* bool solved = solveMaze(mazeStructure, solution);
+                        std::cout << "Solving maze automatically..." << std::endl;
+                        // Call the solveMaze function to find a solution
+                        std::vector<std::vector<char>> solution;
+                        bool solved = solveMaze(mazeStructure , solution);
                         if (solved) {
                             std::cout << "Maze solved successfully!" << std::endl;
                             printMaze(solution);
                         } else {
                             std::cout << "The maze is unsolvable." << std::endl;
-                        } */
+                        } 
                     }
                 } else {
                     std::cout << "You must first read or generate a maze before solving it." << std::endl;

@@ -11,7 +11,7 @@
 
 
 //Manual solving mode
-void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint);
+void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint, int mode);
 //Assuming that the player builds the maze when they're at 48 63 -40 
 //the player would go rowlength - 1( 9- 1 = 8) blocks to the right 
 // Z coordinate + 8 

@@ -24,21 +24,15 @@
 #include <algorithm> // for std::find
 #include <mcpp/mcpp.h>
 
-void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint){
-//Assuming that the player builds the maze when they're at 48 63 -40 
-//the player would go rowlength - 1( 9- 1 = 8) blocks to the right 
-// Z coordinate + 8 
+void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint, int mode){
  
-//columnlength - 1 (7 - 1 = 6) blocks down to reach the entrance of the maze  
-//X Coordinate + 6 blocks forward
-//Y coordinate remains the same
-
-//teleport the player to the entrance of the maze
-
     mcpp::MinecraftConnection mc;
-    
-    //int entranceRow = 8; // Assuming entrance is at the top-left corner
-    //int entranceCol = 6; // Adjust as needed based on maze structure
+    //param for TESTING_MODE
+    if (mode == 1) {
+     
+
+
+      
 
     //calculate the entrance position based on the maze dimensions
     int mazeHeight = maze.size();
@@ -46,7 +40,7 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
 
     // Calculate the coordinates to teleport the player to the entrance of the maze
     mcpp::Coordinate currentPos = mc.getPlayerTilePosition();
-     std::cout << "Current player position: (" 
+     std::cout << "[TESTMODE]: Current player position: (" 
               << currentPos.x << ", " 
               << currentPos.y << ", " 
               << currentPos.z << ")" << std::endl;
@@ -59,36 +53,57 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
 
    mc.setPlayerTilePosition(currentPos); // Teleport the player to the entrance
 
-    std::cout << "Teleported to maze entrance at: (" 
+    std::cout << "[TESTMODE]: Teleported to maze entrance at: (" 
               << currentPos.x << ", " 
               << currentPos.y << ", " 
               << currentPos.z << ")" << std::endl;
     
     
-    std::cout << "Manually solving successful." << std::endl;
+    std::cout << "[TESTMODE]: Manually solving successful." << std::endl;
      
     return void();
+    }
+    else{
+        
+    //calculate the entrance position based on the maze dimensions
+    int mazeHeight = maze.size();
+    int mazeWidth = maze[0].size();
+
+    // Calculate the coordinates to teleport the player to the entrance of the maze
+    mcpp::Coordinate currentPos = mc.getPlayerTilePosition();
+     std::cout << "[TESTMODE]: Current player position: (" 
+              << currentPos.x << ", " 
+              << currentPos.y << ", " 
+              << currentPos.z << ")" << std::endl;
+
+    
+
+    
+     
+    }
 }
+
+
+    
+     
  
 
-//TODO: Currently not working, needs to be implemented
-bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution){
+ //TODO: Currently , doesnt handle the maze solving logic.
+bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution) {
     // Implement a maze solving algorithm (e.g., BFS or DFS)
     // This is a placeholder implementation; you should replace it with actual logic.
     
-    int height = maze.size();
-    if (height == 0) return false;
-    int width = maze[0].size();
+    //int height = maze.size();
+    //if (height == 0) return false;
+    //int width = maze[0].size();
 
-    solution = maze; // Start with the original maze as the solution
+   
 
     // Example: Mark the entrance and exit points
-    mcpp::Coordinate entrance(0, 0, 0); // Assume entrance is at (0, 0)
-    mcpp::Coordinate exit(height - 1, width - 1, 0); // Assume exit is at bottom-right corner
+     
 
     // Placeholder for actual pathfinding logic
-    solution[entrance.x][entrance.y] = 'E'; // Mark entrance
-    solution[exit.x][exit.y] = 'X'; // Mark exit
+ 
 
     return true; // Indicate that the maze was solved
 }
