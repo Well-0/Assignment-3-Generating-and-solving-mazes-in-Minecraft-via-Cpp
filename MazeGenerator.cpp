@@ -29,76 +29,83 @@ void initializeMaze(std::vector<std::vector<char> >& maze, int width, int height
 // vertically within the area. This wall should be placed along an odd-numbered row
 // or column (assume cols/rows are numbered starting from 1)"
 bool divideArea(std::vector<std::vector<char> >& maze, MazeDivisibleRegion area, int mode, int& wallRow, int& wallCol, bool& isHorizontal) {
+    bool canDivide = false;
+    
     // Step 5: "Finalize the Maze: Continue the recursive process until the sections cannot be
     // divided any further. This is achieved when the empty space in a given area has
     // either the length or the width equal to a single cell"
-    if (!area.canBeDivided()) {
-      // TODO: assesors will cry if we have multiple return statements in a function....
-      return false; // cannot divide further
-    }
-    
-    // select division direction
-    if (mode == 0) { // normal mode - randomly select to place dividing wall either horizontally or vertically
-        isHorizontal = rand() % 2 == 0;
-    } else { // testing mode
-        if (area.isEntireMaze(maze.size(), maze[0].size())) {
-            // If current area is the entire field, as in the start of the algorithm, divide horizontally
-            isHorizontal = true;
+    if (area.canBeDivided()) {
+        // select division direction
+        if (mode == 0) {
+            // normal mode - randomly select to place dividing wall either horizontally or vertically
+            isHorizontal = rand() % 2 == 0;
         } else {
-            // If the current area was created by dividing a larger area horizontally, then choose to divide the current area vertically
-            // Conversely, if the current area was created by dividing a larger area vertically, then opt to divide the current area horizontally
-            isHorizontal = !area.dividedHorizontally;
-        }
-    }
-    
-    if (isHorizontal) {
-        // place dividing wall horizontally on odd-numbered row (cols/rows numbered starting from 1)
-        std::vector<int> validRows;
-        for (int row = area.startRow + 1; row < area.endRow; row++) {
-            // check if row is odd-numbered befoore marking valid
-            if ((row + 1) % 2 == 1) {
-                validRows.push_back(row);
+            // testing mode
+            if (area.isEntireMaze(maze.size(), maze[0].size())) {
+                // If current area is the entire field, as in the start of the algorithm, divide horizontally
+                isHorizontal = true;
+            } else {
+                // If the current area was created by dividing a larger area horizontally, then choose to divide the current area vertically
+                // Conversely, if the current area was created by dividing a larger area vertically, then opt to divide the current area horizontally
+                isHorizontal = !area.dividedHorizontally;
             }
         }
         
-        if (validRows.empty()) return false;
-        
-        if (mode == 0) { // normal mode - select odd row number randomly
-            wallRow = validRows[rand() % validRows.size()];
-        } else { // testing mode - place the dividing wall so that it splits the area into two segments of equal or nearly equal areas
-            wallRow = validRows[validRows.size() / 2];
-        }
-        
-        // place horizontal wall
-        for (int col = area.startCol + 1; col < area.endCol; col++) {
-            maze[wallRow][col] = 'x';
-        }
-        
-    } else {
-        // place dividing wall vertically on odd-numbered column (cols/rows numbered starting from 1)
-        std::vector<int> validCols;
-        for (int col = area.startCol + 1; col < area.endCol; col++) {
-            // check if column is odd-numbered before marking valid
-            if ((col + 1) % 2 == 1) {
-                validCols.push_back(col);
+        if (isHorizontal) {
+            // place dividing wall horizontally on odd-numbered row (cols/rows numbered starting from 1)
+            std::vector<int> validRows;
+            for (int row = area.startRow + 1; row < area.endRow; row++) {
+                // check if row is odd-numbered befoore marking valid
+                if ((row + 1) % 2 == 1) {
+                    validRows.push_back(row);
+                }
             }
-        }
-        
-        if (validCols.empty()) return false;
-        
-        if (mode == 0) { // normal mode - select odd column number randomly
-            wallCol = validCols[rand() % validCols.size()];
-        } else { // testing mode - place the dividing wall so that it splits the area into two segments of equal or nearly equal areas
-            wallCol = validCols[validCols.size() / 2];
-        }
-        
-        // place vertical wall
-        for (int row = area.startRow + 1; row < area.endRow; row++) {
-            maze[row][wallCol] = 'x';
+            
+            if (!validRows.empty()) {
+                if (mode == 0) {
+                    // normal mode - select odd row number randomly
+                    wallRow = validRows[rand() % validRows.size()];
+                } else {
+                    // testing mode - place the dividing wall so that it splits the area into two segments of equal or nearly equal areas
+                    wallRow = validRows[validRows.size() / 2];
+                }
+                
+                // place horizontal wall
+                for (int col = area.startCol + 1; col < area.endCol; col++) {
+                    maze[wallRow][col] = 'x';
+                }
+                canDivide = true;
+            }
+            
+        } else {
+            // place dividing wall vertically on odd-numbered column (cols/rows numbered starting from 1)
+            std::vector<int> validCols;
+            for (int col = area.startCol + 1; col < area.endCol; col++) {
+                // check if column is odd-numbered before marking valid
+                if ((col + 1) % 2 == 1) {
+                    validCols.push_back(col);
+                }
+            }
+            
+            if (!validCols.empty()) {
+                if (mode == 0) {
+                    // normal mode - select odd column number randomly
+                    wallCol = validCols[rand() % validCols.size()];
+                } else {
+                    // testing mode - place the dividing wall so that it splits the area into two segments of equal or nearly equal areas
+                    wallCol = validCols[validCols.size() / 2];
+                }
+                
+                // place vertical wall
+                for (int row = area.startRow + 1; row < area.endRow; row++) {
+                    maze[row][wallCol] = 'x';
+                }
+                canDivide = true;
+            }
         }
     }
     
-    return true;
+    return canDivide;
 }
 
 // Step 3: "Create a Passage: In the wall you’ve just placed, open up a passage by removing a
