@@ -235,11 +235,6 @@ void buildMazeInMinecraft(
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
 
-            //Saad need to add
-            // Place a dirt block below each maze cell to flatten the ground
-            // TODO: One thing  is that only a single layer is placed underneath right now
-            // If you want thicker support, you need to loop and add more layers of dirt blocks going downward.
-
             int currentY = basePoint.y - GROUND_OFFSET;
 
             // Flatten by stacking dirt upward until the base level is reached
