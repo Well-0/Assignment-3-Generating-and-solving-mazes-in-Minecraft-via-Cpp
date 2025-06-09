@@ -47,6 +47,16 @@ x.....x
 xxxxxxx   
 ```
 
+# Other Maze #3
+Dimensions: 5 5
+```
+xxx.x
+x...x
+x.xxx
+x...x
+xxxxx
+```
+
 ## Video recording
 Link: https://unknown.com
 Declaration: I have setup the links such that anyone at RMIT can acess the video.   
