@@ -224,6 +224,12 @@ void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze,
 
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
+
+        //Saad need to add
+        // Place a dirt block below each maze cell to flatten the ground
+        // TODO: One thing  is that only a single layer is placed underneath right now
+        // If you want thicker support, you need to loop and add more layers of dirt blocks going downward.
+
             mcpp::Coordinate ground(basePoint.x + c, basePoint.y - GROUND_OFFSET, basePoint.z + r);
             mcpp::BlockType oldGround = mc.getBlock(ground);
             modifiedBlocks.push_back({ground, oldGround});
