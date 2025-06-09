@@ -65,6 +65,18 @@ To test how the program handles an incorrect base point setup, such as mistyped 
 
 ---
 
+## Test Case 6: Base Point Input Uses Uppercase
+**Purpose:**
+To test how the program handles case-sensitive input when the user attempts to set the base point using uppercase characters.
+
+**Assumptions:**
+- The user is required to type "done" in lowercase to successfully register the base point.
+- Typing "DONE" (uppercase) or any other variation should be rejected by the system.
+
+The program should print an error message and return to the main menu without proceeding.
+
+---
+
 ## Notes
 - All test cases simulate realistic user interaction through standard input.
 - Test input is recorded in: `test_readMazeTerminal.input`
