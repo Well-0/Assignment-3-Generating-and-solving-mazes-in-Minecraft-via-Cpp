@@ -241,6 +241,7 @@ void buildMazeInMinecraft(
             while (mc.getBlock(mcpp::Coordinate(basePoint.x + c, currentY - 1, basePoint.z + r)) == mcpp::Blocks::AIR &&
                    currentY > 1) 
             {
+                // Fill the space with dirt blocks
                 mcpp::Coordinate fillPos(basePoint.x + c, currentY - 1, basePoint.z + r);
                 mcpp::BlockType old = mc.getBlock(fillPos);
                 modifiedBlocks.push_back({fillPos, old});
@@ -248,13 +249,14 @@ void buildMazeInMinecraft(
                 std::this_thread::sleep_for(std::chrono::milliseconds(DELAY_MS));
                 currentY--;
             }
-
+            // Set the ground block to grass
             mcpp::Coordinate ground(basePoint.x + c, currentY, basePoint.z + r);
             mcpp::BlockType oldGround = mc.getBlock(ground);
             modifiedBlocks.push_back({ground, oldGround});
             mc.setBlock(ground, mcpp::Blocks::GRASS);
             std::this_thread::sleep_for(std::chrono::milliseconds(DELAY_MS));
 
+            // Place path or wall blocks
             if (maze[r][c] == WALL_CHAR) {
                 for (int h = 0; h < WALL_HEIGHT; ++h) {
                     mcpp::Coordinate pos(basePoint.x + c, currentY + 1 + h, basePoint.z + r);
@@ -267,18 +269,34 @@ void buildMazeInMinecraft(
         }
     }
 
-    // Place exit marker
+    // Find entrance in the first row, avoiding first and last columns
+    int entranceCol = -1;
+    for (int c = 1; c < cols - 1; ++c) {
+        if (maze[0][c] == PATH_CHAR) {
+            entranceCol = c;
+            break;
+        }
+    }
+    // Place blue carpet at entrance if found
+    if (entranceCol != -1) {
+        mcpp::Coordinate entrancePos(basePoint.x + entranceCol, basePoint.y, basePoint.z);
+        mcpp::BlockType oldEntrance = mc.getBlock(entrancePos);
+        modifiedBlocks.push_back({entrancePos, oldEntrance});
+        mc.setBlock(entrancePos, mcpp::Blocks::BLUE_CARPET);
+        std::this_thread::sleep_for(std::chrono::milliseconds(DELAY_MS));
+    }
+
+    // Place exit marker with red carpet
     int exitRow = rows - 2;
     int exitCol = cols - 2;
     if (maze[exitRow][exitCol] == PATH_CHAR) {
         mcpp::Coordinate exitPos(basePoint.x + exitCol, basePoint.y, basePoint.z + exitRow);
         mcpp::BlockType oldExit = mc.getBlock(exitPos);
         modifiedBlocks.push_back({exitPos, oldExit});
-        mc.setBlock(exitPos, mcpp::Blocks::BLUE_CARPET);
+        mc.setBlock(exitPos, mcpp::Blocks::RED_CARPET);
         std::this_thread::sleep_for(std::chrono::milliseconds(DELAY_MS));
     }
 }
-
 /* Clears the entire maze from the Minecraft world by restoring all blocks
  recorded during the build process. This enables the undo functionality and
  prevents permanent modifications to the player’s world.*/
