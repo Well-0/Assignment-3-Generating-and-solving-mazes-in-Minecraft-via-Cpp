@@ -36,9 +36,13 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
 //teleport the player to the entrance of the maze
 
     mcpp::MinecraftConnection mc;
-    //TODO: Temporary maze dimesnions, adjust to find actual structure later
-    int entranceRow = 8; // Assuming entrance is at the top-left corner
-    int entranceCol = 6; // Adjust as needed based on maze structure
+    
+    //int entranceRow = 8; // Assuming entrance is at the top-left corner
+    //int entranceCol = 6; // Adjust as needed based on maze structure
+
+    //calculate the entrance position based on the maze dimensions
+    int mazeHeight = maze.size();
+    int mazeWidth = maze[0].size();
 
     // Calculate the coordinates to teleport the player to the entrance of the maze
     mcpp::Coordinate currentPos = mc.getPlayerTilePosition();
@@ -47,9 +51,11 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
               << currentPos.y << ", " 
               << currentPos.z << ")" << std::endl;
 
-   currentPos.x = currentPos.x + entranceCol; // Adjust X coordinate
+   currentPos.x = currentPos.x + (mazeWidth - 1); // Adjust X coordinate to the right based on maze width
    currentPos.y = currentPos.y; // Keep Y coordinate the same
-   currentPos.z = currentPos.z + entranceRow; // Adjust Z coordinate
+   currentPos.z = currentPos.z +  (mazeHeight - 1); // Adjust Z coordinate down based on maze height
+
+    // Teleport the player to the calculated entrance position
 
    mc.setPlayerTilePosition(currentPos); // Teleport the player to the entrance
 
@@ -57,14 +63,6 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
               << currentPos.x << ", " 
               << currentPos.y << ", " 
               << currentPos.z << ")" << std::endl;
-    
- 
-
-    
-
-
-
-    
     
     
     std::cout << "Manually solving successful." << std::endl;
