@@ -192,7 +192,7 @@ int main(int argc, char** argv) {
         }
     }
 
-    printExitMassage();
+    printExitMessage();
     return 0;
 }
 
