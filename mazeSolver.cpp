@@ -85,10 +85,7 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
              for (int j = 0; j < mazeWidth; ++j) {
                  if (modifiableMaze[i][j] == '.'){
                     freeSpaces.push_back(mcpp::Coordinate(currentPos.x + j, currentPos.y, currentPos.z + i));
-                    } else if (modifiableMaze[i][j] == 'x') {
-                        // If it's a wall, you might want to do something else, like logging or skipping
-                        continue;
-                 }
+                    } 
                 
                   
              }
