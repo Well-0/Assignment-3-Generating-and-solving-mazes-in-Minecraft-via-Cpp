@@ -59,4 +59,14 @@ done
 1
 1
 diner                      // Mistyped input instead of "done"
-5            
+5       
+
+
+// Test Case 6: Base point input fails (e.g., user types DONE in all caps instead of "done")
+
+-----
+
+1
+1
+DONE                      // Mistyped input instead of "done"
+5        
