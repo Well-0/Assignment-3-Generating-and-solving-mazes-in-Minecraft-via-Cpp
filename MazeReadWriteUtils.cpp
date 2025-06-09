@@ -215,9 +215,12 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
 }
 
 // Builds maze in Minecraft using Acacia Planks and Blue Carpet
-void buildMazeInMinecraft(const std::vector<std::vector<char>>& maze,
-                          const mcpp::Coordinate& basePoint,
-                          std::vector<ModifiedBlock>& modifiedBlocks) {
+void buildMazeInMinecraft(
+    const std::vector<std::vector<char>>& maze,
+    const mcpp::Coordinate& basePoint,
+    std::vector<ModifiedBlock>& modifiedBlocks
+) 
+    {
     mcpp::MinecraftConnection mc;
     int rows = maze.size();
     int cols = maze[0].size();
