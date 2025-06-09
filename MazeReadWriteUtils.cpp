@@ -13,7 +13,8 @@
 #define WALL_HEIGHT 3
 #define DELAY_MS 50
 
-// Reads the player's position in Minecraft and sets the base point for maze construction
+/* Gets the player's current position in Minecraft and sets it as the maze's starting point.
+   The user must move to the spot in-game and type "done" to confirm. */
 bool ReadBasePoint(mcpp::Coordinate& start) {
     std::string input;
     mcpp::MinecraftConnection mc;
@@ -35,6 +36,9 @@ bool ReadBasePoint(mcpp::Coordinate& start) {
     return success;
 }
 
+
+// Prompt user for maze dimensions.
+// Must be positive and odd numbers only, otherwise it’s invalid.
 // Asks user for maze dimensions and validates them (must be odd and > 0)
 bool readLengthWidth(int& numRows, int& numCols) {
     bool valid = false;
@@ -133,7 +137,8 @@ bool validateMaze(const std::vector<std::vector<char>>& maze) {
     return true;
 }
 
-// Fix entrance issue by inserting a valid entrance
+// Fix the maze if there’s no entrance.
+// This will insert a valid entrance manually in case it’s missing.
 void fixMaze(std::vector<std::vector<char>>& maze) {
     int rows = maze.size();
     int cols = maze[0].size();
@@ -154,6 +159,7 @@ void fixMaze(std::vector<std::vector<char>>& maze) {
 }
 
 // Function to read maze structure from user input
+// If invalid maze entered, gives the user chance to auto fix it.
 bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint) {
     int rows = 0, cols = 0;
     bool result = false;
@@ -214,7 +220,8 @@ void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**End Printing Maze**" << std::endl << std::endl;
 }
 
-// Builds maze in Minecraft using Acacia Planks and Blue Carpet
+/* Builds the maze in Minecraft by placing blocks for walls and paths.
+   Keeps track of all changes so the maze can be undone later. */
 void buildMazeInMinecraft(
     const std::vector<std::vector<char>>& maze,
     const mcpp::Coordinate& basePoint,
@@ -263,7 +270,10 @@ void buildMazeInMinecraft(
     }
 }
 
-// Clears the built maze by restoring all changed blocks
+/* Clears the entire maze from the Minecraft world by restoring all blocks
+ recorded during the build process. This enables the undo functionality and
+ prevents permanent modifications to the player’s world.*/
+
 void clearMazeInMinecraft(ModifiedBlockArray& modifiedBlocks) {
     mcpp::MinecraftConnection mc;
 

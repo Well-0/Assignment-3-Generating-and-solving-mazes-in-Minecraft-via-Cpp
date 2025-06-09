@@ -13,7 +13,8 @@
 // Limits
 #define ARG_LIMIT 2
 
-// Fixed testing teleport coordinates
+// These coordinates are used in testing mode to teleport the player
+// to a fixed location before building or solving the maze
 #define TEST_COORD_X 4848
 #define TEST_COORD_Y 71
 #define TEST_COORD_Z 4369

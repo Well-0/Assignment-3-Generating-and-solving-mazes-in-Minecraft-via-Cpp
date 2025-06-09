@@ -3,7 +3,7 @@
 
 #include "mcpp/mcpp.h"
 
-//Constant
+// Constant max blocks set
 #define MAX_BLOCKS 100000
 
 // Struct to track modified blocks in Minecraft
