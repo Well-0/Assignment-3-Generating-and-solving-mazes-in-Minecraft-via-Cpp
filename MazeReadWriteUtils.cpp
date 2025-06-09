@@ -240,7 +240,21 @@ void buildMazeInMinecraft(
             // TODO: One thing  is that only a single layer is placed underneath right now
             // If you want thicker support, you need to loop and add more layers of dirt blocks going downward.
 
-            mcpp::Coordinate ground(basePoint.x + c, basePoint.y - GROUND_OFFSET, basePoint.z + r);
+            int currentY = basePoint.y - GROUND_OFFSET;
+
+            // Flatten by stacking dirt upward until the base level is reached
+            while (mc.getBlock(mcpp::Coordinate(basePoint.x + c, currentY - 1, basePoint.z + r)) == mcpp::Blocks::AIR &&
+                   currentY > 1) 
+            {
+                mcpp::Coordinate fillPos(basePoint.x + c, currentY - 1, basePoint.z + r);
+                mcpp::BlockType old = mc.getBlock(fillPos);
+                modifiedBlocks.push_back({fillPos, old});
+                mc.setBlock(fillPos, mcpp::Blocks::DIRT);
+                std::this_thread::sleep_for(std::chrono::milliseconds(DELAY_MS));
+                currentY--;
+            }
+
+            mcpp::Coordinate ground(basePoint.x + c, currentY, basePoint.z + r);
             mcpp::BlockType oldGround = mc.getBlock(ground);
             modifiedBlocks.push_back({ground, oldGround});
             mc.setBlock(ground, mcpp::Blocks::GRASS);
@@ -248,7 +262,7 @@ void buildMazeInMinecraft(
 
             if (maze[r][c] == WALL_CHAR) {
                 for (int h = 0; h < WALL_HEIGHT; ++h) {
-                    mcpp::Coordinate pos(basePoint.x + c, basePoint.y + h, basePoint.z + r);
+                    mcpp::Coordinate pos(basePoint.x + c, currentY + 1 + h, basePoint.z + r);
                     mcpp::BlockType original = mc.getBlock(pos);
                     modifiedBlocks.push_back({pos, original});
                     mc.setBlock(pos, mcpp::Blocks::ACACIA_WOOD_PLANK);
