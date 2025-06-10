@@ -50,9 +50,23 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
               << currentPos.y << ", " 
               << currentPos.z << ")" << std::endl;
 
-   currentPos.x = currentPos.x + (mazeWidth - 1); // Adjust X coordinate to the right based on maze width
-   currentPos.y = currentPos.y; // Keep Y coordinate the same
-   currentPos.z = currentPos.z +  (mazeHeight - 1); // Adjust Z coordinate down based on maze height
+
+// search last row of the maze to find the entrance
+
+    for (int j = mazeHeight - 1; j >= 0; --j) {
+        if (maze[mazeHeight - 1][j] == '.') { // Check the last row
+            currentPos.z = mazeHeight - 1; // Set Z to the last row
+            currentPos.x = j; // Set X to the column where the entrance is found
+            std::cout << "[TESTMODE]: Found entrance at: (" 
+                      << currentPos.x << ", " 
+                      << currentPos.y << ", " 
+                      << currentPos.z << ")" << std::endl;
+           
+    }
+       
+  
+    
+}
 
     // Teleport the player to the calculated entrance position
 
