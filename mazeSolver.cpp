@@ -37,7 +37,7 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
      
     //calculate the entrance position based on the maze dimensions
     int mazeHeight = maze.size();
-    int mazeWidth = maze[0].size();
+    //int mazeWidth = maze[0].size();
 
     //srand within maze dimensions
     std::srand(static_cast<unsigned int>(std::time(nullptr))); // Seed the random number generator
