@@ -1,69 +1,81 @@
 // Test Case 1: Valid maze structure is entered
 
 -----
-1                          
-1                          
-done                       
-7 9                        
-xxxxx.x                   
-x.....x                   
-x.xxx.x                   
-x.x...x                   
-xxx.xxx                   
-x.....x                   
-x.xxxxx                   
-x.....x                   
-xxxxxxx                   
-5                         
+1
+1
+done
+5 5
+xxxxx
+x...x
+x.x.x
+x...x
+xxxxx
+2
+5
 
-// Test Case 2: Invalid maze dimensions (even numbers should fail)
+// Test Case 2: Maze with multiple entrances (invalid, triggers auto-fix)
 
 -----
 
 1
 1
 done
-6 8                        // Even dimensions (invalid)
+5 5
+x...x
+x...x
+x.x.x
+x...x
+x...x
+y
+2
 5
 
-// Test Case 3: Invalid character in maze structure (e.g., '#' instead of 'x' or '.')
+
+// Test Case 3: Maze with an isolated region (auto-fix with flood-fill)
 -----
-// Invalid character '#' in row 1
 
 1
 1
 done
-7 9
-xxxxx#x                   
-x.....x
-x.xxx.x
-x.x...x
-xxx.xxx
-x.....x
-x.xxxxx
-x.....x
-xxxxxxx
+5 5
+xxxxx
+x...x
+xxx.x
+x...x
+xxxxx
+y
 5
 
-// Test Case 4: Zero or negative dimensions, triggers input validation error
+// Test Case 4: Maze with a loop (should fix to create a perfect maze)
 -----
-// Invalid dimensions: zero values
 
+1
+1
+done1
+5 5
+xxxxx
+x...x
+x.x.x
+x...x
+xxxxx
+y
+2
+5
+
+// Test Case 5: Maze with no entrance (auto-fix  and adds one)
+
+-----
 1
 1
 done
-0 0                        
+5 5
+xxxxx
+x.x.x
+x.x.x
+x.x.x
+xxxxx
+y
 5
-
-// Test Case 5: Base point input fails (e.g., user types incorrect word instead of "done")
-
------
- // Mistyped input instead of "done"
-
-1
-1
-diner                      
-5       
 
 
 // Test Case 6: Base point input fails (e.g., user types DONE in all caps instead of "done")
