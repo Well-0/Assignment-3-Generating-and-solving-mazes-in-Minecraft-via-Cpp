@@ -30,6 +30,9 @@ public:
     LinkedList();
     void push(mcpp::Coordinate c);
     mcpp::Coordinate pop();
+    void setHeadToExit(const mcpp::Coordinate& exitCoord);
+    void setTailToExit(const mcpp::Coordinate& exitCoord);
+    void reverse();
     bool empty();
     ~LinkedList();
 };

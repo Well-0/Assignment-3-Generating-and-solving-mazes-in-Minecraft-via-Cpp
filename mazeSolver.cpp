@@ -14,6 +14,7 @@
 #include <thread>
 #include <chrono>
 
+
 /*  
 * Contract:
 ? (a) The maze contains exactly one entrance.
@@ -172,17 +173,27 @@ LinkedList::LinkedList() : head(nullptr), tail(nullptr) {
     std::cout << "[DEBUG] Initialized empty LinkedList" << std::endl;
 }
 
+// Push method to add coordinate after the head
 void LinkedList::push(mcpp::Coordinate c) {
-    Node* newNode = new Node(c);
-    if (!head) {
-        head = tail = newNode;
-    } else {
-        tail->next = newNode;
-        tail = newNode;
+  if (!head) {
+        push(c);  // If list is empty, just use push
+        return;
     }
-    std::cout << "[DEBUG] Pushed coordinate (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
+    
+    Node* newNode = new Node(c);
+    //set the new node's next to the current head's next
+    newNode->next = head->next;
+    //set the head's next to the new node
+    head->next = newNode;
+    
+
+   
+
+    
+    std::cout << "[DEBUG] Inserted after head: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
 }
 
+// Pop method to remove and return the front coordinate
 mcpp::Coordinate LinkedList::pop() {
     if (!head) {
         std::cout << "[DEBUG] Pop from empty list, returning (0, 0, 0)" << std::endl;
@@ -197,10 +208,55 @@ mcpp::Coordinate LinkedList::pop() {
     return result;
 }
 
+void LinkedList::setHeadToExit(const mcpp::Coordinate& exitCoord) {
+    if (head != nullptr) {
+        head->coord = exitCoord;
+        std::cout << "[DEBUG] Set head node coordinate to exit: (" 
+                  << exitCoord.x << ", " << exitCoord.y << ", " << exitCoord.z << ")" << std::endl;
+    } else {
+        std::cout << "[DEBUG] Cannot set head coordinate - list is empty" << std::endl;
+        // Optionally create a new node if head is null
+        push(exitCoord); 
+    }
+}
+
+void LinkedList::setTailToExit(const mcpp::Coordinate& exitCoord) {
+    if (tail != nullptr) {
+        tail->coord = exitCoord;
+        std::cout << "[DEBUG] Set tail node coordinate to exit: (" 
+                  << exitCoord.x << ", " << exitCoord.y << ", " << exitCoord.z << ")" << std::endl;
+    } else {
+        std::cout << "[DEBUG] Cannot set tail coordinate - list is empty" << std::endl;
+        // Optionally create a new node if tail is null
+        push(exitCoord); 
+    }
+}
+
 bool LinkedList::empty() {
     bool isEmpty = head == nullptr;
     std::cout << "[DEBUG] Checked if list is empty: " << (isEmpty ? "true" : "false") << std::endl;
     return isEmpty;
+}
+
+void LinkedList::reverse() {
+    Node* prev = nullptr;
+    Node* current = head;
+    Node* next = nullptr;
+    
+    // Also update tail to point to the original head
+    tail = head;
+    
+    while (current != nullptr) {
+        next = current->next;  // Store next node
+        current->next = prev;  // Reverse the link
+        prev = current;        // Move prev forward
+        current = next;        // Move current forward
+    }
+    
+    // Update head to point to the original last node
+    head = prev;
+    
+    std::cout << "[DEBUG] Reversed the linked list" << std::endl;
 }
 
 LinkedList::~LinkedList() {
@@ -212,6 +268,8 @@ LinkedList::~LinkedList() {
     std::cout << "[DEBUG] Destroyed LinkedList" << std::endl;
 }
 
+  LinkedList q;
+
 bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution, 
                mcpp::Coordinate& basePoint) {
     mcpp::MinecraftConnection mc;
@@ -222,128 +280,165 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
     std::cout << "[DEBUG] Player start position: (" << start.x << ", " << start.y << ", " << start.z << ")" << std::endl;
 
     // Find exit
-    mcpp::Coordinate exit = start;
+    mcpp::Coordinate exit;
     std::cout << "[DEBUG] Basepoint  is (" << basePoint.x  << ", " << basePoint.y << ", " << basePoint.z << ")" << std::endl;
     bool exitFound = false;
-    int searchRadius = 50;
+    
+    //search from basepoint x-axis to find blue carpet/exit
+    for (size_t i = 0; i < maze[0].size(); ++i) {
 
-    std::cout << "[DEBUG] Searching for exit within radius " << searchRadius << std::endl;
-    for (int dz = -searchRadius; dz <= searchRadius && !exitFound; ++dz) {
-        for (int dx = -searchRadius; dx <= searchRadius && !exitFound; ++dx) {
-            mcpp::Coordinate testPos(start.x + dx, start.y, start.z + dz);
+        //search only first row of the maze
+        size_t j = 0;
+        //use getBlock to check for the exit block
+        mcpp::Coordinate testPos(basePoint.x + i, basePoint.y, basePoint.z + j);
+
+           
             mcpp::BlockType block = mc.getBlock(testPos);
-            std::cout << "[DEBUG] Checking block at (" << testPos.x << ", " << testPos.y << ", " << testPos.z << "): " 
-                      << (block == mcpp::Blocks::GOLD_BLOCK ? "GOLD_BLOCK" : block == mcpp::Blocks::STONE ? "STONE" : "OTHER") 
-                      << std::endl;
-            if (block == mcpp::Blocks::GOLD_BLOCK) { // Adjust to unique exit block
+            std::cout << "[DEBUG] Checking block at (" << testPos.x << ", " << testPos.y << ", " << testPos.z << "): "  << std::endl;           
+            if (block == mcpp::Blocks::BLUE_CARPET) { // Adjust to unique exit block
                 exit = testPos;
                 exitFound = true;
                 std::cout << "[DEBUG] Exit found at (" << exit.x << ", " << exit.y << ", " << exit.z << ")" << std::endl;
+                 
             }
         }
-    }
-    if (!exitFound) {
-        std::cout << "[DEBUG] Exit not found in search radius." << std::endl;
+      if (!exitFound) {
+        std::cout << "[DEBUG] No exit found in the maze." << std::endl;
         return false;
     }
-
+  
     // BFS setup
-    LinkedList q;
-    std::vector<std::vector<bool>> visited(searchRadius * 2 + 1, std::vector<bool>(searchRadius * 2 + 1, false));
-    std::vector<std::vector<mcpp::Coordinate>> parent(searchRadius * 2 + 1, std::vector<mcpp::Coordinate>(searchRadius * 2 + 1));
-    q.push(start);
-    visited[start.z - (start.z - searchRadius)][start.x - (start.x - searchRadius)] = true;
-    std::cout << "[DEBUG] BFS setup complete, starting at (" << start.x << ", " << start.y << ", " << start.z << ")" << std::endl;
+    std::cout << "[DEBUG] Starting BFS to solve maze" << std::endl;
+    mcpp::Coordinate current = exit; // Start from the exit
+    
+    //find the player through the maze from the exit
 
-    // Directions: up, right, down, left
-    int dx[] = {0, 1, 0, -1};
-    int dz[] = {-1, 0, 1, 0};
-    bool found = false;
-    int steps = 0;
+    int searchRadius = 1;
+    std::cout << "[DEBUG] Search radius set to " << searchRadius << std::endl;
+    
+    // Create a visited grid to track visited coordinates
+     std::vector<std::vector<bool>>             visited(maze.size(), std::vector<bool>(maze[0].size(), false));
+    std::vector<std::vector<mcpp::Coordinate>>  parent(maze.size(), std::vector<mcpp::Coordinate>(maze[0].size()));
+    //visited grid structure:
+    // visited[z][x] = true if (x, z) has been visited
 
-    // BFS with linked list
-    while (!q.empty() && !found) {
-        mcpp::Coordinate current = q.pop();
+    //parent  grid structure
+    //parent[z][x] = coordinate of the parent node for (x, z)
+
+    
+    std::cout << "[DEBUG] Initialized visited and parent grids" << std::endl;
+    // Initialize the queue with the exit position
+    q.setHeadToExit(exit);
+
+    std::cout << "[DEBUG] Initialized BFS queue with exit position: (" 
+              << exit.x << ", " << exit.y << ", " << exit.z << ")" << std::endl;
+    visited[exit.z - basePoint.z][exit.x - basePoint.x] = true; // Mark exit as visited
+    parent[exit.z - basePoint.z][exit.x - basePoint.x] = exit; // Set parent of exit to itself
+
+    int visited_x = exit.x - basePoint.x; // Relative x position in the maze
+    int visited_z = exit.z - basePoint.z; // Relative z position in the maze
+
+     int dx[] = {0, 1, 0, -1};
+    int dz[] = {1, 0, -1, 0}; // Directions: up, right, down, left
+    bool playerFound = false;
+    int steps = 0; // Step counter for debugging
+    // BFS loop:
+    for (int i = 0; i < 4; ++i) {
+   
+    
+    // Bounds check for visited grid
+        if (visited_x < 0 || visited_x >= visited[0].size() || visited_z < 0 || visited_z >= visited.size()) {
+            std::cout << "[DEBUG] Neighbor out of bounds" << std::endl;
+         
+        }
+        
+        if (visited[visited_z][visited_x]) {
+            std::cout << "[DEBUG] Neighbor already visited" << std::endl;
+           
+        }
+        
+        mcpp::Coordinate next(current.x + dx[i], current.y, current.z + dz[i]); //goes right, left, up, down
+
+        // Check the block type at this position
+             mcpp::BlockType block = mc.getBlock(next);
+       
+        std::cout << "[DEBUG] Block at (" << next.x << ", " << next.y << ", " << next.z << "): " 
+                << ( block == mcpp::Blocks::ACACIA_WOOD_PLANK ? "WALL" : "PATH") << std::endl;
+        
+        // If it's not a wall block, add to queue
+        if (block != mcpp::Blocks::ACACIA_WOOD_PLANK) {
+            q.push(next);
+            visited[visited_z][visited_x] = true; // Mark as visited
+            parent[visited_z][visited_x] = current; // Set parent to current
+            std::cout << "[DEBUG] Added to queue: (" << next.x << ", " << next.y << ", " << next.z << ")" << std::endl;
+            
+            // If this is the player position, we've found a path
+            if (next.x == start.x && next.z == start.z) {
+                playerFound = true;
+
+                q.setTailToExit(next); // Set tail to player position
+
+
+                std::cout << "[DEBUG] Player found at (" << next.x << ", " << next.y << ", " << next.z << ")" << std::endl;
+                
+            }
+        }
         steps++;
-        std::cout << "[DEBUG] Step " << steps << ": Exploring (" << current.x << ", " << current.y << ", " << current.z << ")" << std::endl;
-        if (steps > 10000) {
-            std::cout << "[DEBUG] Too many steps (" << steps << "), likely infinite loop." << std::endl;
-            return false;
-        }
-        if (current.x == exit.x && current.z == exit.z) {
-            found = true;
-            std::cout << "[DEBUG] Exit reached at (" << current.x << ", " << current.y << ", " << current.z << ")" << std::endl;
-            break;
-        }
-        for (int i = 0; i < 4; ++i) {
-            mcpp::Coordinate next(current.x + dx[i], current.y, current.z + dz[i]);
-            int vz = next.z - (start.z - searchRadius);
-            int vx = next.x - (start.x - searchRadius);
-            std::cout << "[DEBUG] Checking neighbor (" << next.x << ", " << next.y << ", " << next.z << ")" << std::endl;
-            if (vx < 0 || vx >= searchRadius * 2 + 1 || vz < 0 || vz >= searchRadius * 2 + 1) {
-                std::cout << "[DEBUG] Neighbor out of bounds" << std::endl;
-                continue;
-            }
-            if (visited[vz][vx]) {
-                std::cout << "[DEBUG] Neighbor already visited" << std::endl;
-                continue;
-            }
-            mcpp::BlockType block = mc.getBlock(next);
-            std::cout << "[DEBUG] Block at (" << next.x << ", " << next.y << ", " << next.z << "): " 
-                      << (block == mcpp::Blocks::STONE ? "STONE" : "PASSABLE") << std::endl;
-            if (block != mcpp::Blocks::STONE) {
-                q.push(next);
-                visited[vz][vx] = true;
-                parent[vz][vx] = current;
-                std::cout << "[DEBUG] Added to queue: (" << next.x << ", " << next.y << ", " << next.z << ")" << std::endl;
-            }
-        }
     }
+    
 
-    if (!found) {
-        std::cout << "[DEBUG] No path to exit found." << std::endl;
-        return false;
-    }
+
+   
+ 
 
     // Build path
-    std::vector<mcpp::Coordinate> path;
-    mcpp::Coordinate current = exit;
-    while (!(current.x == start.x && current.z == start.z)) {
-        path.push_back(current);
-        int vz = current.z - (start.z - searchRadius);
-        int vx = current.x - (start.x - searchRadius);
-        std::cout << "[DEBUG] Backtracking to (" << current.x << ", " << current.y << ", " << current.z << ")" << std::endl;
-        current = parent[vz][vx];
-    }
-    path.push_back(start);
-    std::reverse(path.begin(), path.end());
-    std::cout << "[DEBUG] Path constructed, length: " << path.size() << std::endl;
+    
+    q.reverse(); // Reverse the queue to get path from start to exit
 
+ 
+  mcpp::Coordinate currentPos = q.pop(); 
+
+   
     // Display escape route
     std::cout << "------------- SOLVE MAZE -------------" << std::endl;
-    for (size_t i = 0; i < path.size(); ++i) {
-        std::cout << "Step[" << i + 1 << "]: (" << path[i].x << ", " << path[i].y << ", " << path[i].z << ")" << std::endl;
-        std::cout << "[DEBUG] Placing LIME_CARPET at (" << path[i].x << ", " << path[i].y << ", " << path[i].z << ")" << std::endl;
-        mc.setBlock(path[i], mcpp::Blocks::LIME_CARPET);
-        std::this_thread::sleep_for(std::chrono::seconds(1));
-        if (i > 0) {
-            std::cout << "[DEBUG] Removing block at (" << path[i - 1].x << ", " << path[i - 1].y << ", " << path[i - 1].z << ")" << std::endl;
-            mc.setBlock(path[i - 1], mcpp::Blocks::AIR);
+
+
+    for (size_t i = 0; i < steps; ++i) {
+
+         // get the first coordinate from the queue
+    std::cout << "[DEBUG] Starting path reconstruction from exit to start" << std::endl;
+
+        if (currentPos.x == start.x && currentPos.z == start.z) {
+            std::cout << "[DEBUG] Reached start position at (" 
+                      << currentPos.x << ", " 
+                      << currentPos.y << ", " 
+                      << currentPos.z << ")" << std::endl;
+           
         }
+
+        std::cout << "[DEBUG] Current position: (" 
+                  << currentPos.x << ", " 
+                  << currentPos.y << ", " 
+                  << currentPos.z << ")" << std::endl;
+
+        std::cout << "[DEBUG] Placing lime carpet at (" 
+                  << currentPos.x << ", " 
+                  << currentPos.y << ", " 
+                  << currentPos.z << ")" << std::endl;
+
+        mc.setBlock(currentPos, mcpp::Blocks::LIME_CARPET); // Place lime carpet at current position
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+
+        
+        // Get the next position from the queue
+        currentPos = q.pop();
+
+
+    
     }
-    std::cout << "[DEBUG] Clearing final block at (" << path.back().x << ", " << path.back().y << ", " << path.back().z << ")" << std::endl;
-    mc.setBlock(path.back(), mcpp::Blocks::AIR);
 
     // Update solution grid
-    solution = maze;
-    for (const auto& pos : path) {
-        size_t z = pos.z - start.z;
-        size_t x = pos.x - start.x;
-        std::cout << "[DEBUG] Marking solution grid at relative (" << x << ", " << z << ")" << std::endl;
-        if (z >= 0 && z < solution.size() && x >= 0 && x < solution[0].size()) {
-            solution[z][x] = 'P';
-        }
-    }
+     
 
     std::cout << "[DEBUG] Maze solving completed successfully" << std::endl;
     return true;

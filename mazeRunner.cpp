@@ -171,6 +171,7 @@ int main(int argc, char** argv) {
                         // Call the solveMaze function to find a solution
                         std::vector<std::vector<char>> solution;
                         if (solveMaze(mazeStructure, solution, basePoint)) {
+                            
                             std::cout << "Maze solved successfully!" << std::endl;
                             printMaze(solution);
                         } else {
