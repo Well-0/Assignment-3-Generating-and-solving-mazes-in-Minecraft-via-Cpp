@@ -35,7 +35,8 @@ public:
 };
 
 //BFS  algorithm to solve the maze
-bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution);
+bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution, 
+               mcpp::Coordinate& basePoint);
 
 
 

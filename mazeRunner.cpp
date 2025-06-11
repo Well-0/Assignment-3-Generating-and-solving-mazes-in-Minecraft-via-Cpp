@@ -84,7 +84,7 @@ int main(int argc, char** argv) {
                 curState = ST_GetMaze;
             } else if (menuItem == 2) {
                 if (mazeReady) {
-                    buildMazeInMinecraft(mazeStructure, basePoint, modifiedBlocks); // updated
+                    buildMazeInMinecraft(mazeStructure, basePoint, modifiedBlocks); 
                     std::cout << "Maze built successfully in Minecraft." << std::endl;
                 } else {
                     std::cout << "You must first read or generate a maze before building it." << std::endl;
@@ -95,7 +95,7 @@ int main(int argc, char** argv) {
                 curState = ST_Creators;
             } else if (menuItem == 5) {
                 if (mazeReady) {
-                    clearMazeInMinecraft(modifiedBlocks); // updated
+                    clearMazeInMinecraft(modifiedBlocks); 
                 }
                 curState = ST_Exit;
                 exitFlag = true;
@@ -106,51 +106,54 @@ int main(int argc, char** argv) {
             }
 
         } else if (curState == ST_GetMaze) {
+            bool skipMenu = false;
             printGenerateMazeMenu();
             int menuItem = 0;
-            std::cin >> menuItem;
 
-            if (menuItem == 1) {
-                bool success = readMaze(mazeStructure, basePoint);
-                if (success) {
-                    std::cout << "Maze read successfully" << std::endl;
-                    printMaze(mazeStructure);
-                    mazeReady = true;
-                    curState = ST_Main;
-                } else {
-                    std::cout << "Error Reading Maze. Try again." << std::endl;
-                }
-            } else if (menuItem == 2) {
-                // Set the base point using ReadBasePoint
-                // TODO: one thing to note is that the error handling likely
-                // won't work as expected because we need to reprint the menu and
-                // listen for input again.
-                if (!ReadBasePoint(basePoint)) {
-                    std::cout << "Failed to set base point. Try again." << std::endl;
-                } else {
-                    // Get maze dimensions from user
-                    int width = 0, height = 0;
-                    std::cout << "Enter the length and width of maze:" << std::endl;
-                    std::cin >> width >> height;
-
-                    // Validate input: Must be positive odd numbers
-                    if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
-                        std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
-                    } else {
-                        mazeStructure = createRandomMazeGrid(width, height, mode);
-                        mazeReady = true;
-                        std::cout << "Generated new maze:" << std::endl;
-                        printMaze(mazeStructure);
-                        curState = ST_Main;
-                    }
-                }
-
-            } else if (menuItem == 3) {
-                curState = ST_Main;
-            } else {
-                std::cout << "Input Error: Enter a number between 1 and 3 ...." << std::endl;
+            if (!(std::cin >> menuItem)) {
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
+                skipMenu = true;
+            }
+
+            if (!skipMenu) {
+                if (menuItem == 1) {
+                    bool success = readMaze(mazeStructure, basePoint);
+                    if (success) {
+                        std::cout << "Maze read successfully" << std::endl;
+                        printMaze(mazeStructure);
+                        mazeReady = true;
+                        curState = ST_Main;
+                    } else {
+                        std::cout << "Error Reading Maze. Try again." << std::endl;
+                        std::cin.clear();
+                        std::cin.ignore(1000, '\n');
+                    }
+                } else if (menuItem == 2) {
+                    if (!ReadBasePoint(basePoint)) {
+                        std::cout << "Failed to set base point. Try again." << std::endl;
+                    } else {
+                        int width = 0, height = 0;
+                        std::cout << "Enter the length and width of maze:" << std::endl;
+                        std::cin >> width >> height;
+
+                        if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
+                            std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
+                        } else {
+                            mazeStructure = createRandomMazeGrid(width, height, mode);
+                            mazeReady = true;
+                            std::cout << "Generated new maze:" << std::endl;
+                            printMaze(mazeStructure);
+                            curState = ST_Main;
+                        }
+                    }
+                } else if (menuItem == 3) {
+                    curState = ST_Main;
+                } else {
+                    std::cout << "Invalid menu input! Please enter a number between 1 and 3." << std::endl;
+                    std::cin.clear();
+                    std::cin.ignore(1000, '\n');
+                }
             }
 
         } else if (curState == ST_SolveMaze) {
@@ -167,13 +170,14 @@ int main(int argc, char** argv) {
                         std::cout << "Solving maze automatically..." << std::endl;
                         // Call the solveMaze function to find a solution
                         std::vector<std::vector<char>> solution;
-                        bool solved = solveMaze(mazeStructure , solution);
-                        if (solved) {
+                        if (solveMaze(mazeStructure, solution, basePoint)) {
                             std::cout << "Maze solved successfully!" << std::endl;
                             printMaze(solution);
                         } else {
-                            std::cout << "The maze is unsolvable." << std::endl;
-                        } 
+                            std::cout << "Failed to solve the maze." << std::endl;
+                        }
+                        
+                    
                     }
                 } else {
                     std::cout << "You must first read or generate a maze before solving it." << std::endl;
