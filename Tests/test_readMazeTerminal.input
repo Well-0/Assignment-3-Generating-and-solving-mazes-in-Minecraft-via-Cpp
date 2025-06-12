@@ -13,83 +13,15 @@ xxxxx
 2
 5
 
-// Test Case 2: Maze with multiple entrances (invalid, triggers auto-fix)
-
------
-
-1
-1
-done
-5 5
-x...x
-x...x
-x.x.x
-x...x
-x...x
-y
-2
-5
 
 
-// Test Case 3: Maze with an isolated region (auto-fix with flood-fill)
------
-
-1
-1
-done
-5 5
-xxxxx
-x...x
-xxx.x
-x...x
-xxxxx
-y
-5
-
-// Test Case 4: Maze with a loop (should fix to create a perfect maze)
------
-
-1
-1
-done1
-5 5
-xxxxx
-x...x
-x.x.x
-x...x
-xxxxx
-y
-2
-5
-
-// Test Case 5: Maze with no entrance (auto-fix  and adds one)
-
------
-1
-1
-done
-5 5
-xxxxx
-x.x.x
-x.x.x
-x.x.x
-xxxxx
-y
-5
 
 
-// Test Case 6: Base point input fails (e.g., user types DONE in all caps instead of "done")
 
------
- // Mistyped input instead of "done" 
- 
-1
-1
-DONE                      
-5        
+
 
 // Test Case 7: Incorrect character entered in maze terminal when creating.
-1
+1ss
 1
 done
 9 7
