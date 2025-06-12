@@ -63,10 +63,6 @@ int main(int argc, char** argv) {
             // print the coordinates for sanity.
             std::cout << "[TESTMODE]: Player teleported to coordinates (" << testPosition.x << ", " << testPosition.y << ", " << testPosition.z << ")" << std::endl;
         } catch (std::exception& e) {
-            // originally was gonna crash the program here but assignment docs seem
-            // to suggest that fatal crashes aren't allowed, and logging is
-            // better. Although I'd reasonably think that something like this
-            // failing is a critical error and should crash. -- bashir
             std::cout << "[TESTMODE]: Failed to teleport player: " << e.what() << std::endl;
         }
     }
