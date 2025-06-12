@@ -88,10 +88,10 @@ y
 DONE                      
 5        
 
-// Test Case 7: Base point input fails (e.g., user types DONE in all caps instead of "done")
+// Test Case 7: Incorrect character entered in maze terminal when creating.
 1
 1
-DONE
+done
 9 7
 xxxx$x                      
 5
