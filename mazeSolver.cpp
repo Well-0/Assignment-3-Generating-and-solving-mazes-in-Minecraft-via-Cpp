@@ -175,22 +175,17 @@ LinkedList::LinkedList() : head(nullptr), tail(nullptr) {
 
 // Push method to add coordinate after the head
 void LinkedList::push(mcpp::Coordinate c) {
-  if (!head) {
-        push(c);  // If list is empty, just use push
-        return;
-    }
-    
     Node* newNode = new Node(c);
-    //set the new node's next to the current head's next
-    newNode->next = head->next;
-    //set the head's next to the new node
-    head->next = newNode;
     
-
-   
-
-    
-    std::cout << "[DEBUG] Inserted after head: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
+    if (!head) {
+        head = newNode;
+        tail = newNode;
+        std::cout << "[DEBUG] Added first node: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
+    } else {
+        tail->next = newNode;
+        tail = newNode;
+        std::cout << "[DEBUG] Added node at end: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
+    }
 }
 
 // Pop method to remove and return the front coordinate
@@ -213,6 +208,9 @@ void LinkedList::setHeadToExit(const mcpp::Coordinate& exitCoord) {
         head->coord = exitCoord;
         std::cout << "[DEBUG] Set head node coordinate to exit: (" 
                   << exitCoord.x << ", " << exitCoord.y << ", " << exitCoord.z << ")" << std::endl;
+
+        push(exitCoord); // Optionally push the exit coordinate to the list
+        
     } else {
         std::cout << "[DEBUG] Cannot set head coordinate - list is empty" << std::endl;
         // Optionally create a new node if head is null
@@ -342,25 +340,33 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
     int dz[] = {1, 0, -1, 0}; // Directions: up, right, down, left
     bool playerFound = false;
     int steps = 0; // Step counter for debugging
+
+
+
     // BFS loop:
+    while (!playerFound){
+
+
+    
+
+
     for (int i = 0; i < 4; ++i) {
+
+
+         mcpp::Coordinate next(current.x + dx[i], current.y, current.z + dz[i]); //goes right, left, up, down
+
+        // Check the block type at this position
+             mcpp::BlockType block = mc.getBlock(next);
    
     
     // Bounds check for visited grid
-        if (visited_x < 0 || visited_x >= visited[0].size() || visited_z < 0 || visited_z >= visited.size()) {
-            std::cout << "[DEBUG] Neighbor out of bounds" << std::endl;
-         
-        }
-        
+  
         if (visited[visited_z][visited_x]) {
             std::cout << "[DEBUG] Neighbor already visited" << std::endl;
            
         }
         
-        mcpp::Coordinate next(current.x + dx[i], current.y, current.z + dz[i]); //goes right, left, up, down
-
-        // Check the block type at this position
-             mcpp::BlockType block = mc.getBlock(next);
+       
        
         std::cout << "[DEBUG] Block at (" << next.x << ", " << next.y << ", " << next.z << "): " 
                 << ( block == mcpp::Blocks::ACACIA_WOOD_PLANK ? "WALL" : "PATH") << std::endl;
@@ -371,24 +377,32 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
             visited[visited_z][visited_x] = true; // Mark as visited
             parent[visited_z][visited_x] = current; // Set parent to current
             std::cout << "[DEBUG] Added to queue: (" << next.x << ", " << next.y << ", " << next.z << ")" << std::endl;
+            steps++; // Increment step counter
             
-            // If this is the player position, we've found a path
-            if (next.x == start.x && next.z == start.z) {
+        }
+
+        // if the coordinate is a dead end, backtrack
+        if (i <= 3 && (block == mcpp::Blocks::ACACIA_WOOD_PLANK || block == mcpp::Blocks::OAK_WOOD_PLANK)) {
+            std::cout << "[DEBUG] Dead end at (" << next.x << ", " << next.y << ", " << next.z << ")" << std::endl;
+
+
+        }
+            
+         if (next.x == start.x && next.z == start.z) {
                 playerFound = true;
 
                 q.setTailToExit(next); // Set tail to player position
 
-
                 std::cout << "[DEBUG] Player found at (" << next.x << ", " << next.y << ", " << next.z << ")" << std::endl;
                 
             }
-        }
-        steps++;
+   
+        
     }
+}
     
 
-
-   
+ 
  
 
     // Build path
@@ -403,7 +417,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
     std::cout << "------------- SOLVE MAZE -------------" << std::endl;
 
 
-    for (size_t i = 0; i < steps; ++i) {
+    for (int i = 0; i < steps; ++i) {
 
          // get the first coordinate from the queue
     std::cout << "[DEBUG] Starting path reconstruction from exit to start" << std::endl;
@@ -438,21 +452,21 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
     }
 
     // Update solution grid
+    solution.resize(maze.size(), std::vector<char>(maze[0].size(), 'x')); // Initialize solution grid with walls
+    std::cout << "[DEBUG] Initialized solution grid with walls" << std::endl;
+    for (const auto& i  : maze) {
+        for (const auto& j : i) {
+            if (j == '.') {
+                solution.push_back(std::vector<char>(i.size(), '.')); // Mark path in solution grid
+            } else {
+                solution.push_back(std::vector<char>(i.size(), 'x')); // Mark walls in solution grid
+            }
+        }
+       //push back line break
+        solution.push_back(std::vector<char>(1, '\n')); // Add newline character to separate rows
+    }
      
 
     std::cout << "[DEBUG] Maze solving completed successfully" << std::endl;
     return true;
 }
-// 2. Implement a function to solve the maze automatically (e.g., using BFS or DFS).
-//    - Function signature: bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution);
-
-// 3. Implement a function to display the solution path or escape route.
-
-// 4. Integrate the solver into the menu (option 2 in "Solve Maze").
-
-// 5. (Optional) Implement manual solving mode (option 1 in "Solve Maze").
-
-
-// 6. Add error handling for unsolvable mazes.
-
-// 7. (Optional) Add visualization of the solution in Minecraft.
