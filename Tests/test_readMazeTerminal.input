@@ -1,6 +1,3 @@
-// Test Case 1: Valid maze structure is entered
-
------
 1
 1
 done
@@ -13,18 +10,4 @@ xxxxx
 2
 5
 
-
-
-
-
-
-
-
-// Test Case 7: Incorrect character entered in maze terminal when creating.
-1ss
-1
-done
-9 7
-xxxx$x                      
-5
 

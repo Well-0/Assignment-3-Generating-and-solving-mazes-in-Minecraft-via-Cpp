@@ -11,29 +11,7 @@ This test suite validates the functionality implemented by Team Member 1. It foc
 
 ---
 
-## Test Case 1: Valid Maze Input
-**Purpose:**  
-To verify that a correctly formatted maze (5x5, valid characters) is accepted and processed successfully.
-
-**Input Sequence:**  
-1
-1
-done
-5 5
-xxxxx
-x...x
-x.x.x
-x...x
-xxxxx
-2
-5
-
-**Expected Outcome:**  
-Maze is accepted, printed, and can be built in Minecraft.
-
----
-
-## Test Case 2: Maze with Multiple Entrances (Triggers Auto-Fix)
+## Test Case 1: Maze with Multiple Entrances (Triggers Auto-Fix)
 **Purpose:**  
 To verify the program detects multiple entrances and triggers auto-fix when the user agrees.
 
@@ -57,7 +35,7 @@ Maze is flagged for multiple entrances, user agrees to fix, then maze is built.
 
 ---
 
-## Test Case 3: Isolated Region in Maze
+## Test Case 2: Isolated Region in Maze
 **Purpose:**  
 To verify that isolated path regions are identified and fixed.
 
@@ -79,7 +57,7 @@ Program flags unreachable cells, user agrees to auto-fix, then program exits suc
 
 ---
 
-## Test Case 4: Mistyped "done" input and Loop Maze
+## Test Case 3: Mistyped "done" input and Loop Maze
 **Purpose:**  
 To check handling of incorrect base point input and maze with a loop.
 
@@ -102,7 +80,7 @@ Program rejects invalid base input, expects retry, then flags the maze, and succ
 
 ---
 
-## Test Case 5: No Entrance Present
+## Test Case 4: No Entrance Present
 **Purpose:**  
 To confirm the program adds a valid entrance when none exists in the maze.
 
@@ -123,7 +101,7 @@ Program identifies missing entrance, inserts one automatically after user agrees
 
 ---
 
-## Test Case 6: Base Point Input in All Caps ("DONE")
+## Test Case 5: Base Point Input in All Caps ("DONE")
 **Purpose:**  
 To confirm input is case-sensitive and only "done" is accepted.
 
@@ -138,6 +116,22 @@ Base point input fails, prints error message, and returns to main menu.
 
 ---
 
+## Test Case 6: Wrong character written during maze structure input
+**Purpose:**  
+To confirm input is case-sensitive and only "done" is accepted.
+
+**Input Sequence:**  
+1
+1
+done
+9 7
+xxxx$x                      
+5        
+
+**Expected Outcome:**  
+Base point input fails, prints error message, and returns to main menu.
+
+---
 ## Notes
 - All test cases simulate realistic user interaction through standard input.
 - Test input is recorded in: `test_readMazeTerminal.input`
