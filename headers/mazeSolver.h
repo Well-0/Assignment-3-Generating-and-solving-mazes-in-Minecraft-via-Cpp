@@ -46,8 +46,9 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 class PathFinder {
 private:
     mcpp::MinecraftConnection& mc;
+        mcpp::Coordinate start;
     mcpp::Coordinate target;
-    mcpp::Coordinate start;
+
     mcpp::Coordinate basePoint;
     LinkedList& q;  // Reference to the queue
     const std::vector<std::vector<char>>& maze;
@@ -75,7 +76,7 @@ public:
 };
     void buildPathInMinecraft(const std::vector<mcpp::Coordinate>& path);
 
-    void PathFinder::findPath() {
+    /*void PathFinder::findPath() {
         // This is a placeholder for the actual pathfinding logic
 
         q.push(start); // Start from the player's current position
@@ -124,10 +125,11 @@ public:
         //findCorners(next, corners, searchRadius);
          
       }
+        */
         
     
 
-    void PathFinder::findCorners(mcpp::Coordinate currentPos, std::vector<mcpp::Coordinate>& corners, int searchRadius) {
+    /*void PathFinder::findCorners(mcpp::Coordinate currentPos, std::vector<mcpp::Coordinate>& corners, int searchRadius) {
     
     for (int i = 0; i < 4; ++i) {
            // mcpp::Coordinate next(currentPos.x + dx[i], currentPos.y, currentPos.z + dz[i]);
@@ -160,14 +162,11 @@ bool PathFinder::isCorner(mcpp::Coordinate pos) {
         mcpp::Coordinate next(pos.x + dx[i], pos.y, pos.z + dz[i]);
         
         // Convert to maze coordinates
-        int maze_x = next.x - basePoint.x;
-        int maze_z = next.z - basePoint.z;
+        //int maze_x = next.x - basePoint.x;
+        //int maze_z = next.z - basePoint.z;
         
         // Bounds check
-        if (maze_x < 0 || maze_x >= maze[0].size() || 
-            maze_z < 0 || maze_z >= maze.size()) {
-            continue;
-        }
+    
         
         // Check if it's a valid path (not a wall)
         mcpp::BlockType block = mc.getBlock(next);
@@ -210,6 +209,6 @@ bool PathFinder::isCorner(mcpp::Coordinate pos) {
    
         
     
-
+*/
 
 #endif // MAZE_SOLVER_H

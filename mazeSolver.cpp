@@ -349,8 +349,8 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
     // BFS loop
      
 //new pathfinder object
-    PathFinder pathFinder(mc, start, exit, basePoint, q, maze);
-    pathFinder.findPath(); // Call the findPath method to start the pathfinding process
+//    PathFinder pathFinder(mc, start, exit, basePoint, q, maze);
+//    pathFinder.findPath(); // Call the findPath method to start the pathfinding process
 
     
 
