@@ -1,0 +1,10 @@
+{
+  "style": {
+    "cpp": {
+      "avoidBreak": true,
+      "avoidContinue": true,
+      "avoidGoto": true,
+      "followMisra": true
+    }
+  }
+}
