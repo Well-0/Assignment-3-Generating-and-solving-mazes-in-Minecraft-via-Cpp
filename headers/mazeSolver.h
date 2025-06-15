@@ -146,19 +146,9 @@ public:
          for (dir = 0; dir < 4 ; dir++) {
            isWall(mcpp::Coordinate(currentPos.x + dx[dir], currentPos.y, currentPos.z + dz[dir]));
             
-           
-            
 
          }
-         
-      
 
-
-    
-           
-
-        
-            
           
         // Check if its a corner , an intersection, a straight path ,or a dead end
         bool isDeadEnd = (openDirections.size() <= 1);
@@ -176,7 +166,45 @@ public:
                       << currentPos.x << ", " << currentPos.y << ", " 
                       << currentPos.z << ")" << std::endl;
 
-            return {}; // No valid path from a dead end
+            //return the only open direction if it exists
+            if ( openDirections.size() == 1) {
+                std::cout << "[DEBUG] Returning only open direction: " 
+                          << openDirections[0] << std::endl;
+                return { openDirections[0] }; // Return the only open direction
+            } 
+            if (visited[currentPos.z - basePoint.z][currentPos.x - basePoint.x]) {
+                std::cout << "[DEBUG] Current position already visited, backtracking." << std::endl;
+            }
+            
+                //use visited and parent to backtrack previous position
+             
+
+                //until the position is an intersection
+                 
+                while(true) {
+
+            mcpp::Coordinate previousPos = parent[currentPos.z - basePoint.z][currentPos.x - basePoint.x];
+
+                
+
+
+
+                std::cout << "[DEBUG] Backtracking to previous position: (" 
+                          << previousPos.x << ", " << previousPos.y << ", " 
+                          << previousPos.z << ")" << std::endl;
+
+                int openPathCount = 0;
+                 for (int i = 0; i < 4; i++) {
+            mcpp::Coordinate nextPos(previousPos.x + dx[i], previousPos.y, previousPos.z + dz[i]);
+                 mcpp::BlockType block = mc.getBlock(nextPos);
+                   if (block == mcpp::Blocks::AIR || block == mcpp::Blocks::BLUE_CARPET) {
+                openPathCount++;
+            }
+                 currentPos = previousPos;
+                
+            }
+            }
+            
         } else if (isIntersection) {
 
             setPathType(PathType::INTERSECTION);
@@ -235,7 +263,7 @@ public:
 
             if (visited[nextPos1.z - basePoint.z][nextPos1.x - basePoint.x] || 
                 visited[nextPos2.z - basePoint.z][nextPos2.x - basePoint.x]) {
-                std::cout << "[DEBUG] One of the next positions is already visited." << std::endl;
+          //      std::cout << "[DEBUG] One of the next positions is already visited." << std::endl;
                 // If one of the next positions is visited, return the other direction
                 if (visited[nextPos1.z - basePoint.z][nextPos1.x - basePoint.x]) {
                     return { openDirections[1] }; // Return second direction
@@ -256,12 +284,12 @@ public:
             mcpp ::Coordinate nextPos1(currentPos.x + dx[openDirections[0]], currentPos.y, currentPos.z + dz[openDirections[0]]);
             mcpp ::Coordinate nextPos2(currentPos.x + dx[openDirections[1]], currentPos.y, currentPos.z + dz[openDirections[1]]);
           
-            //TODO: Check if either position is visited
+            // Check if either position is visited
             //use the other position
 
             if (visited[nextPos1.z - basePoint.z][nextPos1.x - basePoint.x] || 
                 visited[nextPos2.z - basePoint.z][nextPos2.x - basePoint.x]) {
-                std::cout << "[DEBUG] One of the next positions is already visited." << std::endl;
+              //  std::cout << "[DEBUG] One of the next positions is already visited." << std::endl;
                 // If one of the next positions is visited, return the other direction
                 if (visited[nextPos1.z - basePoint.z][nextPos1.x - basePoint.x]) {
                     return   { openDirections[1] }; // Return second direction
@@ -273,10 +301,10 @@ public:
 
             
             //compare with  target position
-            std::cout << "[DEBUG] Comparing distances to target from next positions: "
-                      << "NextPos1 (" << nextPos1.x << ", " << nextPos1.y << ", " << nextPos1.z << ") "
-                      << "and NextPos2 (" << nextPos2.x << ", " << nextPos2.y << ", " << nextPos2.z << ")" 
-                      << std::endl;
+     //       std::cout << "[DEBUG] Comparing distances to target from next positions: "
+     //                << "NextPos1 (" << nextPos1.x << ", " << nextPos1.y << ", " << nextPos1.z << ") "
+      //                << "and NextPos2 (" << nextPos2.x << ", " << nextPos2.y << ", " << nextPos2.z << ")" 
+     //                << std::endl;
              
             auto distance = [](const mcpp::Coordinate& a, const mcpp::Coordinate& b) {
                 int dx = a.x - b.x;
@@ -288,7 +316,7 @@ public:
               double dist1 = distance(nextPos1, start);
               double dist2 = distance(nextPos2, start);
               
-            std::cout << "[DEBUG] Distance to target: NextPos1=" << dist1 << ", NextPos2=" << dist2 << std::endl;
+      //      std::cout << "[DEBUG] Distance to target: NextPos1=" << dist1 << ", NextPos2=" << dist2 << std::endl;
              
             if  (dist1 > dist2) {
                return  { openDirections[0] }; // Keep first direction
@@ -309,9 +337,9 @@ inline bool PathFinder::isWall( mcpp::Coordinate Currentpos) {
     
     if (mcpp::BlockType block = mc.getBlock(Currentpos); 
         block == mcpp::Blocks::ACACIA_WOOD_PLANK ) {
-        std::cout << "[DEBUG] Found ACACIA_WOOD_PLANK at (" 
-                  << Currentpos.x << ", " << Currentpos.y << ", " 
-                  << Currentpos.z << ")" << std::endl;
+    //    std::cout << "[DEBUG] Found ACACIA_WOOD_PLANK at (" 
+     //             << Currentpos.x << ", " << Currentpos.y << ", " 
+     //             << Currentpos.z << ")" << std::endl;
             // Store the direction of the open path
             
             
@@ -325,9 +353,9 @@ inline bool PathFinder::isWall( mcpp::Coordinate Currentpos) {
     
     return true;
     }
-    std::cout << "[DEBUG] Found open path at ("
-              << Currentpos.x << ", " << Currentpos.y << ", " 
-              << Currentpos.z << ")" << std::endl;
+   // std::cout << "[DEBUG] Found open path at ("
+    //          << Currentpos.x << ", " << Currentpos.y << ", " 
+    //          << Currentpos.z << ")" << std::endl;
   
     openDirections.push_back(dir); // Store the direction of the open path
     return false; // Not a wall
@@ -360,13 +388,11 @@ inline bool PathFinder::isWall( mcpp::Coordinate Currentpos) {
         // Check if the next position is the exit
         
         
-        std::cout << "[DEBUG] Finding path at (" 
-                  << nextPos.x << ", " << nextPos.y << ", " 
-                  << nextPos.z << ")" << std::endl;
+        //std::cout << "[DEBUG] Finding path at (" << nextPos.x << ", " << nextPos.y << ", " << nextPos.z << ")" << std::endl;
         
-                  //TODO: change later to have lime carpet only when building the path
-        mc.setBlock(nextPos, mcpp::Blocks::LIME_CARPET); // Place lime carpet at next position
-        std::this_thread::sleep_for(std::chrono::milliseconds(500)); // Add a small delay for visibility
+                 
+        //mc.setBlock(nextPos, mcpp::Blocks::PURPLE_CARPET); // Place lime carpet at next position
+        //std::this_thread::sleep_for(std::chrono::milliseconds(500)); // Add a small delay for visibility
 
 
         // Mark the next position as visited

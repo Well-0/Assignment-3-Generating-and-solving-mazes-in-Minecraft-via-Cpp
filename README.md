@@ -51,7 +51,7 @@ In other cases, a single test hitting a segfault, would stop the subsequent test
 > Note: We seldom used feature branches or akin, and instead committed directly to main. In retrospect, being able to review individual feature pull requests may have been better instead of referencing commit IDs on Discord and irl. Hence, this section is somewhat irrelevant -- BR.
 - Bashir Rahmah, latest individual code in branch `bashir-task2`
 - Saad Mohammed, latest individual code in branch `saad-task1`
-- Alex Kim, latest individual code in branch `backup-branch``
+- Darian Albuquerque, latest individual code in branch `backup-branch`
 - Integrated code in branch `main`
 
 # Example Mazes (for manual)
