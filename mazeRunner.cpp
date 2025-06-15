@@ -136,6 +136,7 @@ int main(int argc, char** argv) {
                 } else if (menuItem == 2) {
                     if (!ReadBasePoint(basePoint)) {
                         std::cout << "Failed to set base point. Try again." << std::endl;
+                        curState = ST_Main;
                     } else {
                         int width = 0, height = 0;
                         std::cout << "Enter the length and width of maze:" << std::endl;
@@ -145,8 +146,10 @@ int main(int argc, char** argv) {
                             std::cin.clear();
                             std::cin.ignore(1000, '\n');
                             std::cout << "Invalid input. Try again." << std::endl;
+                            curState = ST_Main;
                         } else if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
                             std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
+                            curState = ST_Main;
                         } else {
                             mazeStructure = createRandomMazeGrid(width, height, mode);
                             mazeReady = true;
