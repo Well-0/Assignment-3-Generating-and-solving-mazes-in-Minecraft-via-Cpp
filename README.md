@@ -16,6 +16,15 @@ This is because we need to set the correct java version in the env for it to wor
 - Team member 2: <Bashir Rahmah, s4094267>
 - Team member 3: <Alex Kim, s123456>
 
+## Contribution Notes
+> One group member had difficulty using git, causing several issues, including entire-project whitespace commits, overwriting the remote repository, resets, and more. This occoured after a large chunk of contributions. He has apparantly liaised with the in class instructors to remedy some of the issues, but a more thourough audit of contributions is requested to ensure the veracity of the git blame data the markers may be using to evaluate contributions is representitive of the messy reality, given a lot of code is now wrongly attributed. As such, find below high-level overview of contributions: 
+- <Bashir Rahmah, s4094267>
+    - Implemented his tasks, including contributing in full his test cases, MazeGenerator.h, MazeGenerator.cpp and MazeDivisibleRegion.cpp.
+    - Updated the Makefile to build in a seperate build directory, resolve initial build issues with headers, and including team mates files to suport them in compiling their code.
+    - Played a key role in working with all team members to ensure project integration at an early stage, including extensive time spent teaching git, helping them configure their environments, assisting with compile issues, resolving git issues, outlining flaws in test cases.
+    - Implemented things like the -testmode command line arg, testmode teleportation, and other minor functionality in the mazeRunner to be used by the team, with a focus on integration before complete implementations were written.
+    - Provided extensive feedback on the majority of team members commits, usually via Discord by outlining failure points, compliance issues with code style guidelines, project spec misalignment, inefficient data management, advocating for defensive proograming practices, and more.
+
 ## Branchers
 - Bashir Rahmah, latest individual code in branch `bashir-task2`
 - Saad Mohammed, latest individual code in branch `saad-task1`
