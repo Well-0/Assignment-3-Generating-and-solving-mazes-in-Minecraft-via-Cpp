@@ -14,30 +14,32 @@ This is because we need to set the correct java version in the env for it to wor
 ## Task Allocation
 - Team member 1: <Saad Ahmed Mohammed, s4096321>
 - Team member 2: <Bashir Rahmah, s4094267>
-- Team member 3: <Alex Kim, s123456>
+- Team member 3: <Darian Albuquerque, s4087853>
 
 ## Contribution Notes
-> One group member had difficulty using git, causing several issues, including entire-project whitespace commits, overwriting the remote repository, resets, and more. This occoured after a large chunk of contributions. He has apparantly liaised with the in class instructors to remedy some of the issues, but a more thourough audit of contributions is requested to ensure the veracity of the git blame data the markers may be using to evaluate contributions is representitive of the messy reality, given a lot of code is now wrongly attributed. As such, find below high-level overview of contributions -- BR: 
+> One group member had difficulty using git, causing several issues, including entire-project whitespace commits, overwriting the remote repository, resets, and more. This occurred after a large chunk of contributions. He had apparently liaised with the in-class instructors to remedy some of the issues, but a more thorough audit of contributions is requested to ensure the veracity of the git blame data that the markers may be using to evaluate contributions is representative of the messy reality, given that a lot of code is now wrongly attributed. As such, find below a high-level overview of contributions -- BR: 
 - <Bashir Rahmah, s4094267>
-    - Implemented his tasks, including contributing in full his test cases, MazeGenerator.h, MazeGenerator.cpp and MazeDivisibleRegion.cpp.
-    - Updated the Makefile to build in a seperate build directory, resolve initial build issues with headers, and including team mates files to suport them in compiling their code.
+    - Implemented his tasks, including contributing in-full his test cases, MazeGenerator.h, MazeGenerator.cpp and MazeDivisibleRegion.cpp.
+    - Updated the Makefile to build in a separate build directory, resolve initial build issues with headers, and include teammates' files to support them in compiling their code.
     - Played a key role in working with all team members to ensure project integration at an early stage, including extensive time spent teaching git, helping them configure their environments, assisting with compile issues, resolving git issues, outlining flaws in test cases.
     - Implemented things like the -testmode command line arg, testmode teleportation, and other minor functionality in the mazeRunner to be used by the team, with a focus on integration before complete implementations were written.
-    - Provided extensive feedback on the majority of team members commits, usually via Discord by outlining failure points, compliance issues with code style guidelines, project spec misalignment, inefficient data management, advocating for defensive proograming practices, and more.
+    - Provided extensive feedback on the majority of team members' commits, usually via Discord by outlining failure points, compliance issues with code style guidelines, project spec misalignment, inefficient data management, advocating for defensive programming practices, and more.
 
 - <Saad Ahmed Mohammed, s4096321>
     - Created mazeRunner.cpp, the main driver of the program, including the menu system, state machine handling, and integration with maze generation, solving, and rendering features. 
     - Implemented the core functionality for reading maze structures from terminal input, including validation for maze dimensions (odd and positive), character correctness (x and . only), and structural integrity (single entrance and full path reachability).
     - Developed MazeReadWriteUtils.cpp and MazeReadWriteUtils.h, which includes user prompts, error handling, and a BFS-based validation system to ensure the maze is solvable.
-    - Created the Minecraft maze rendering logic that builds both walls and paths using Minecraft blocks with visual feedback. The color coded entrance (blue carpet) and exit (red carpet) markers were implemented by Darian however Saad Ahmed Mohammed helped out. The rendering logic was adjusted to support mazes of any valid odd size.
+    - Created the Minecraft maze rendering logic that builds both walls and paths using Minecraft blocks with visual feedback. The colour-coded entrance (blue carpet) and exit (red carpet) markers were implemented by Darian; however, Saad Ahmed Mohammed helped out. The rendering logic was adjusted to support mazes of any valid odd size.
     - Wrote test cases to simulate edge cases such as mazes with multiple entrances or unreachable regions, verifying the robustness of input validation and the fix mechanism.
+ 
+- <Darian Albuquerque, s4087853>
 
 ## Branchers
-> Note: We seldom used feature branches or akin, and instead commited directly to main. In retrospect, being able to review individual feature pull requests may have been better instead of referencing commit id's on Discord and irl. Hence, this section is somewhat irrelevant -- BR.
+> Note: We seldom used feature branches or akin, and instead committed directly to main. In retrospect, being able to review individual feature pull requests may have been better instead of referencing commit IDs on Discord and irl. Hence, this section is somewhat irrelevant -- BR.
 - Bashir Rahmah, latest individual code in branch `bashir-task2`
 - Saad Mohammed, latest individual code in branch `saad-task1`
-- Alex Kim, latest individual code in branch `abb123`
-- Intergrated code in branch `main`
+- Alex Kim, latest individual code in branch `origin/main`
+- Integrated code in branch `main`
 
 # Example Mazes (for manual)
 ### Maze #1
