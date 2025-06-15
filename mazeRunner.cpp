@@ -172,12 +172,7 @@ int main(int argc, char** argv) {
                             }
                         } else if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
                             std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
-                            if (mode == TESTING_MODE) {
-                                curState = ST_Exit;
-                                exitFlag = true;
-                            } else {
-                                curState = ST_Main;
-                            }
+                            curState = ST_Main;
                         } else {
                             mazeStructure = createRandomMazeGrid(width, height, mode);
                             mazeReady = true;

@@ -2,6 +2,7 @@
 #include "MazeDivisibleRegion.cpp" // we should prob split into a header and impl.
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
 
 // Maze character constants
 const char WALL = 'x';
@@ -257,6 +258,16 @@ void addEntranceExit(std::vector<std::vector<char> >& maze, int width, int heigh
         // fallback: ensure entrance exists
         maze[1][0] = PASSAGE;
     }
+}
+
+// Validates if the maze dimensions are suitable for the Recursive Division algorithm
+bool validateMazeDimensions(int width, int height) {
+    if (width < 3 || height < 3) {
+        std::cout << "Error: Maze dimensions too small for recursive division algorithm. Minimum size is 3x3." << std::endl;
+        std::cout << "Requested: " << width << "x" << height << ", but algorithm requires at least 3x3." << std::endl;
+        return false;
+    }
+    return true;
 }
 
 std::vector<std::vector<char> > createRandomMazeGrid(int width, int height, int mode) {
