@@ -12,7 +12,7 @@ for input in testcase_*.input; do
     ../build/mazeRunner -testmode < "$input" > "$testname.out" &
     pid=$!
     
-    sleep 10
+    sleep 5
     
     kill $pid 2>/dev/null
     wait $pid 2>/dev/null
