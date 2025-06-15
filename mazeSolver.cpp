@@ -404,6 +404,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
             q.setHeadToExit(currentPos); // Set head to the exit position
 
              exitFound = true;
+        }
               // Exit the loop if exit is found     
 
           //check if its a corner or a path
@@ -495,6 +496,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
 
       }
+      
       
     // Build path
     
