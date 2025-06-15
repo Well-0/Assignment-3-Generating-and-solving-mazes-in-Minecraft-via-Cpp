@@ -209,7 +209,7 @@ void LinkedList::setHeadToExit(const mcpp::Coordinate& exitCoord) {
         std::cout << "[DEBUG] Set head node coordinate to exit: (" 
                   << exitCoord.x << ", " << exitCoord.y << ", " << exitCoord.z << ")" << std::endl;
 
-        push(exitCoord); // Optionally push the exit coordinate to the list
+      
         
     } else {
         std::cout << "[DEBUG] Cannot set head coordinate - list is empty" << std::endl;
@@ -227,8 +227,10 @@ void LinkedList::setTailToExit(const mcpp::Coordinate& exitCoord) {
         std::cout << "[DEBUG] Cannot set tail coordinate - list is empty" << std::endl;
         // Optionally create a new node if tail is null
         push(exitCoord); 
+        // Set the new tail to the exit coordinate
     }
 }
+
 
 bool LinkedList::empty() {
     bool isEmpty = head == nullptr;
@@ -273,7 +275,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
     LinkedList q;
 
     // Get player position (start)
-    mcpp::Coordinate start = mc.getPlayerTilePosition();
+    mcpp::Coordinate start = mc.getPlayerPosition();
     std::cout << "[DEBUG] Player start position: (" << start.x << ", " << start.y << ", " << start.z << ")" << std::endl;
 
     // Find exit
@@ -296,6 +298,9 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
                 exit = testPos;
                 exitFound = true;
                 std::cout << "[DEBUG] Exit found at (" << exit.x << ", " << exit.y << ", " << exit.z << ")" << std::endl;
+                q.setTailToExit(exit); // Set exit position in the queue
+                // Set exit position in the queue
+                
                  
             }
         }
@@ -333,7 +338,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
     std::cout << "[DEBUG] Initialized visited and parent grids" << std::endl;
     // Initialize the queue with the exit position
-    q.setHeadToExit(exit);
+    
 
     std::cout << "[DEBUG] Initialized BFS queue with exit position: (" 
               << exit.x << ", " << exit.y << ", " << exit.z << ")" << std::endl;
@@ -346,22 +351,157 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
     std::cout << "[DEBUG] Starting BFS to solve maze" << std::endl;
 
-    // BFS loop
+    
      
 //new pathfinder object
-//    PathFinder pathFinder(mc, start, exit, basePoint, q, maze);
-//    pathFinder.findPath(); // Call the findPath method to start the pathfinding process
+    PathFinder pathFinder(mc, start, exit, basePoint, q, maze, visited, parent);
+   
 
+        mcpp::Coordinate currentPos =  start;
+
+         int searchRadius = 4;
+    std::cout << "[DEBUG] Search radius set to " << searchRadius << std::endl;
+
+    visited[currentPos.z - basePoint.z][currentPos.x - basePoint.x] = true; // Mark currentPos as visited
+    parent[currentPos.z - basePoint.z][currentPos.x - basePoint.x] = currentPos; // Set parent of currentPos to itself
+
+    int visited_x = currentPos.x - basePoint.x; // Relative x position in the maze
+    int visited_z = currentPos.z - basePoint.z; // Relative z position in the maze
+
+    // Debug output for visited and parent grids
+    std::cout << "[DEBUG] Visited_x = " << visited_x 
+              << ", Visited_z = " << visited_z << std::endl;
+   
+    int dx[] = {0, 1, 0, -1};
+    int dz[] = {1, 0, -1, 0}; // Directions: up, right, down, left
+    std::string directions[] =  {"North", "East", "South", "West"};
+    std::vector<mcpp::Coordinate> corners;
+    //bool pathFound = false;
+    int steps = 0; // Step counter for debugging
+    exitFound = false; // Flag to indicate if exit is found
+
+    // Add the starting position to the queue
+     
     
 
+   //BFS loop
+   mcpp::Coordinate nextPos = currentPos; // Initialize nextPos to currentPos
+      
+      while (!exitFound) {
+        steps++;
 
+         std::cout << "[DEBUG] Processing position (" << currentPos.x << ", " << currentPos.y 
+                      << ", " << currentPos.z << ") - Step " << steps << std::endl;
+
+
+        // Check if the current position is the exit    
+        if (currentPos.x == exit.x && currentPos.z == exit.z) {
+            std::cout << "[DEBUG] Exit found at (" 
+                      << currentPos.x << ", " 
+                      << currentPos.y << ", " 
+                      << currentPos.z << ")" << std::endl;
+            // Set exitFound to true
+            q.setHeadToExit(currentPos); // Set head to the exit position
+
+             exitFound = true;
+              // Exit the loop if exit is found     
+
+          //check if its a corner or a path
+          std::vector<int> openPaths =  pathFinder.findPath(currentPos, corners);
+        
+
+      //print out from openPaths , output num and dir
+      std::cout << "[DEBUG] Open paths from current position: ";
+        for (const auto& i : openPaths) {
+                std::cout << i << " (" << directions[i] << ") ";
+            }
+           std::cout << std::endl;
+          
+        
+        //for intersections, we compare which is closest to the exit
+         //populate direction
+         if (openPaths.size() == 2) {
+            //print out the two open paths
+            std::cout << "[DEBUG] Found two open paths : " << std::endl;
+            for (const auto& i : openPaths) {
+                std::cout << i << " (" << directions[i] << ") ";
+            }
+             
+
+        mcpp::Coordinate nextPos1(currentPos.x + dx[openPaths[0]], currentPos.y, currentPos.z + dz[openPaths[0]]);
+        mcpp::Coordinate nextPos2(currentPos.x + dx[openPaths[1]], currentPos.y, currentPos.z + dz[openPaths[1]]);
+
+
+         auto distance = [](const mcpp::Coordinate& a, const mcpp::Coordinate& b) {
+                int dx = a.x - b.x;
+                int dy = a.y - b.y;
+                int dz = a.z - b.z;
+                return dx * dx + dy * dy + dz * dz; // squared distance
+            };
+
+         double dist1 = distance(nextPos1, exit);
+         double dist2 = distance(nextPos2,  exit);
+        
+        std::cout << "[DEBUG] Distance to target: NextPos1=" << dist1 << ", NextPos2=" << dist2 << std::endl;
+             
+        if (dist1 < dist2) {
+            openPaths = { openPaths[0] }; // Keep first direction
+
+        } else {
+            openPaths = { openPaths[1] }; // Keep second direction
+        
+           //pathFinder.buildPathInMinecraft(currentPos, openPaths); // Build path in Minecraft
+
+        }
+
+        //mark the next position as visited
+        
+        
+
+         
+
+    }
+       visited[(currentPos.z + dz[openPaths[0]]) - basePoint.z][(currentPos.x + dx[openPaths[0]]) - basePoint.x] = true;
+        
+        parent[(currentPos.z + dz[openPaths[0]]) - basePoint.z][(currentPos.x + dx[openPaths[0]]) - basePoint.x] = currentPos; // Set parent of next position
+        
+        pathFinder.findShortestPath(currentPos, openPaths); // Find shortest path from current position
+
+      
+
+   nextPos = mcpp::Coordinate(
+    currentPos.x + dx[openPaths[0]],
+    currentPos.y,
+    currentPos.z + dz[openPaths[0]]
+);
+          
+    
+    
+     
+
+     currentPos = nextPos; // Update current position to next position
+      
+        //make GridX and GridZ relative to basePoint
+        int gridX = currentPos.x - basePoint.x; // Relative x position in the maze
+        int gridZ = currentPos.z - basePoint.z; // Relative z position in the maze
+        std::cout << "[DEBUG] Updated current position to (" 
+                  << currentPos.x << ", " 
+                  << currentPos.y << ", " 
+                  << currentPos.z << ") - GridX: " 
+                  << gridX << ", GridZ: " 
+                  << gridZ << std::endl;
+              
+            
+
+
+      }
       
     // Build path
     
     q.reverse(); // Reverse the queue to start from the exit
 
  
-  mcpp::Coordinate currentPos = q.pop(); 
+  //mcpp::Coordinate currentPos = q.pop(); 
 
    
     // Display escape route
@@ -370,8 +510,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
     for (int i = 0; i < 6; ++i) {
 
-         // get the first coordinate from the queue
-    std::cout << "[DEBUG] Starting path reconstruction from exit to start" << std::endl;
+ 
 
         if (currentPos.x == start.x && currentPos.z == start.z) {
             std::cout << "[DEBUG] Reached start position at (" 
