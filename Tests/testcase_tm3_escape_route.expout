@@ -1,0 +1,118 @@
+Welcome to MineCraft MazeRunner!
+--------------------------------
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+Enter Menu item to continue: 
+1
+
+------------- CREATE A MAZE -------------
+1) Read Maze from terminal
+2) Generate Random Maze
+3) Back
+
+Enter Menu item to continue: 
+1
+In Minecraft, navigate to where you need the maze
+to be built and type - done: 
+done
+Enter the length and width of the maze (both odd and greater than 0): 
+9 7
+Enter the maze structure (9 rows of 7 characters):
+xxxxx.x
+x.....x 
+x.xxx.x
+x.x...x 
+xxx.xxx   
+x.....x    
+x.xxxxx  
+x.....x        
+xxxxxxx  
+Maze read successfully
+**Printing Maze Structure**
+xxxxx.x
+x.....x
+x.xxx.x
+x.x...x
+xxx.xxx
+x.....x
+x.xxxxx
+x.....x
+xxxxxxx
+**End Printing Maze**
+
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+Enter Menu item to continue: 
+2
+Maze built successfully in Minecraft.
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+Enter Menu item to continue: 
+3
+
+------------- SOLVE MAZE -------------
+1) Solve Manually
+2) Show Escape Route
+3) Back
+
+Enter Menu item to continue: 
+2
+Base point found at: (4853, -60, 4372)
+Starting maze scan from basepoint: (4853, -60, 4372)
+ Detected maze width: 7
+ Detected maze height: 9
+ Scanned maze structure:
+Row 0: xxxxxox
+Row 1: x.....x
+Row 2: x.xxx.x
+Row 3: x.x...x
+Row 4: xxx.xxx
+Row 5: x.....x
+Row 6: x.xxxxx
+Row 7: x.....x
+Row 8: xxxxxxx
+ Maze scanning completed. Dimensions: 7 x 9
+Solving maze automatically...
+Initialized Minecraft connection
+[DEBUG] Initialized empty LinkedList
+Player start position: (4852, -60, 4373)
+[DEBUG] Exit found at (4852, -60, 4370)
+[DEBUG] Cannot set tail coordinate - list is empty
+[DEBUG] Initialized visited and parent grids
+[DEBUG] Initialized BFS queue with exit position: (4852, -60, 4370)
+[DEBUG] Starting BFS to solve maze
+[DEBUG] Set head node coordinate to exit: (4852, -60, 4370)
+[DEBUG] Set head node coordinate to exit: (4852, -60, 4373)
+ Reversed the linked list
+Step: [1]: (4852, -60, 4373)
+Step: [2]: (4851, -60, 4373)
+Step: [3]: (4850, -60, 4373)
+Step: [4]: (4850, -60, 4372)
+Step: [5]: (4850, -60, 4371)
+Step: [6]: (4851, -60, 4371)
+Step: [7]: (4852, -60, 4371)
+Step: [8]: (4852, -60, 4373)
+[DEBUG] Maze solving completed successfully
+ Destroyed LinkedList
+Maze solved successfully!
+**Printing Maze Structure**
+TTTTT
+**End Printing Maze**
