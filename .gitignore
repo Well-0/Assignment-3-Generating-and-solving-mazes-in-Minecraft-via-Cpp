@@ -9,3 +9,4 @@
 mazeRunner
 mazeRunner.o
 /Tests/failed_outputs
+*.out
