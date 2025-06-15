@@ -35,7 +35,7 @@ mcpp::Coordinate FindBasePoint() {
     // Basepoint is always diagonally up right of the player
     mcpp::Coordinate basePoint(currentPos.x + 1, currentPos.y, currentPos.z + 1);
 
-    std::cout << "[DEBUG] Base point found at: (" 
+    std::cout << "Base point found at: (" 
               << basePoint.x << ", " << basePoint.y << ", " << basePoint.z << ")" << std::endl;
 
 
@@ -53,7 +53,7 @@ mcpp::Coordinate FindBasePoint() {
     
 
      //Scan area until walls end
-      std::cout << "[DEBUG] Starting maze scan from basepoint: (" 
+      std::cout << "Starting maze scan from basepoint: (" 
               << basePoint.x << ", " << basePoint.y << ", " << basePoint.z << ")" << std::endl;
 
      int width = 0;
@@ -80,7 +80,7 @@ mcpp::Coordinate FindBasePoint() {
         }
     }
 
-     std::cout << "[DEBUG] Detected maze width: " << width << std::endl;
+     std::cout << " Detected maze width: " << width << std::endl;
 
       int height = 0;
     scanPos = basePoint;
@@ -106,7 +106,7 @@ mcpp::Coordinate FindBasePoint() {
         }
     }
 
-    std::cout << "[DEBUG] Detected maze height: " << height << std::endl;
+    std::cout << " Detected maze height: " << height << std::endl;
 
      scannedMaze.resize(height);
 
@@ -127,7 +127,7 @@ mcpp::Coordinate FindBasePoint() {
         }
     }
 
-        std::cout << "[DEBUG] Scanned maze structure:" << std::endl;
+        std::cout << " Scanned maze structure:" << std::endl;
         for (int z = 0; z < height; z++) {
             std::cout << "Row " << z << ": ";
             for (int x = 0; x < width; x++) {
@@ -136,7 +136,7 @@ mcpp::Coordinate FindBasePoint() {
             std::cout << std::endl;
         }
 
-         std::cout << "[DEBUG] Maze scanning completed. Dimensions: " 
+         std::cout << " Maze scanning completed. Dimensions: " 
               << width << " x " << height << std::endl;
 
     return scannedMaze; // Return the scanned maze structure
@@ -256,7 +256,8 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
          }
     // Teleport the player to a random free space within the maze
     if (!freeSpaces.empty()) {
-        int randomIndex = std::rand() % freeSpaces.size(); // Get a random index
+        std::srand(static_cast<unsigned int>(std::time(nullptr))); // Seed the random number generator
+        int randomIndex = std::rand() % freeSpaces.size(); // Get a random index from the free spaces vector
         mcpp::Coordinate randomFreeSpace = freeSpaces[randomIndex]; // Get the random free space coordinate
         mc.setPlayerTilePosition(randomFreeSpace); // Teleport the player to the random free space
 
