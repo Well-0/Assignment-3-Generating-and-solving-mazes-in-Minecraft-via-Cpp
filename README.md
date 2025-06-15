@@ -9,7 +9,7 @@ This will clean the old build artifacts to ensure we don't have an accidental ca
 # Starting the Minecraft server
 `export JAVA_HOME=$(/usr/libexec/java_home -v 17)`
 `./start.command`
-This is because we need to set the correct java version in the env for it to work.
+This is because we need to set the correct java version in the env for it to work. Likely only on macOS?
 
 ## Task Allocation
 - Team member 1: <Saad Ahmed Mohammed, s4096321>
