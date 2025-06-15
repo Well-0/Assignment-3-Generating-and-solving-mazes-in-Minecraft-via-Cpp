@@ -150,6 +150,9 @@ int main(int argc, char** argv) {
                         } else if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
                             std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
                             curState = ST_Main;
+                        } else if (!validateMazeDimensions(width, height)) {
+                            std::cout << "Maze dimensions are too small for the recursive division algorithm. Minimum size is 3x3." << std::endl;
+                            curState = ST_Main;
                         } else {
                             mazeStructure = createRandomMazeGrid(width, height, mode);
                             mazeReady = true;
