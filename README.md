@@ -39,7 +39,8 @@ This is because we need to set the correct java version in the env for it to wor
 - Alex Kim, latest individual code in branch `abb123`
 - Intergrated code in branch `main`
 
-# Example Maze #1
+# Example Mazes (for manual)
+### Maze #1
 Dimensions: 3 5
 
 ```
@@ -50,7 +51,7 @@ x.x
 xxx
 ```
 
-# Other Maze #2
+### Maze #2
 Dimensions: 9 7
 ```
 xxxxx.x
@@ -64,7 +65,7 @@ x.....x
 xxxxxxx   
 ```
 
-# Other Maze #3
+### Maze #3
 Dimensions: 5 5
 ```
 xxx.x
