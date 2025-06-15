@@ -125,9 +125,8 @@ bool validateMaze(const std::vector<std::vector<char>>& maze) {
         }
     }
 
-    // Check if any path was unreachable
-    for (std::size_t r = 0; r < maze.size(); ++r) {
-        for (std::size_t c = 0; c < maze[r].size(); ++c) {
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
             if (maze[r][c] == PATH_CHAR && !visited[r][c]) {
                 return false;
             }
@@ -171,9 +170,9 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
 
         std::cout << "Enter the maze structure (" << rows << " rows of " << cols << " characters):" << std::endl;
 
-        for (std::size_t i = 0; i < maze.size(); ++i) {
+        for (int i = 0; i < rows; ++i) {
             maze[i].resize(cols);
-            for (std::size_t j = 0; j < maze[i].size(); ++j) {
+            for (int j = 0; j < cols; ++j) {
                 std::cin >> ch;
                 if (ch != WALL_CHAR && ch != PATH_CHAR) {
                     std::cout << "Invalid character found in maze input." << std::endl;
@@ -211,9 +210,9 @@ bool readMaze(std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint)
 // Prints the maze to terminal
 void printMaze(const std::vector<std::vector<char>>& maze) {
     std::cout << "**Printing Maze Structure**" << std::endl;
-    for (std::size_t i = 0; i < maze.size(); ++i) {
-        for (std::size_t j = 0; j < maze[i].size(); ++j) {
-            std::cout << maze[i][j];
+    for (const auto& row : maze) {
+        for (char cell : row) {
+            std::cout << cell;
         }
         std::cout << std::endl;
     }
@@ -226,8 +225,7 @@ void buildMazeInMinecraft(
     const std::vector<std::vector<char>>& maze,
     const mcpp::Coordinate& basePoint,
     ModifiedBlockArray& modifiedBlocks
-) 
-{
+) {
     mcpp::MinecraftConnection mc;
     int rows = maze.size();
     int cols = maze[0].size();
@@ -239,9 +237,7 @@ void buildMazeInMinecraft(
 
             // Flatten by stacking dirt upward until the base level is reached
             while (mc.getBlock(mcpp::Coordinate(basePoint.x + c, currentY - 1, basePoint.z + r)) == mcpp::Blocks::AIR &&
-                   currentY > 1) 
-            {
-                // Fill the space with dirt blocks
+                   currentY > 1) {
                 mcpp::Coordinate fillPos(basePoint.x + c, currentY - 1, basePoint.z + r);
                 mcpp::BlockType old = mc.getBlock(fillPos);
                 modifiedBlocks.push_back({fillPos, old});
@@ -249,7 +245,7 @@ void buildMazeInMinecraft(
                 std::this_thread::sleep_for(std::chrono::milliseconds(DELAY_MS));
                 currentY--;
             }
-            // Set the ground block to grass
+
             mcpp::Coordinate ground(basePoint.x + c, currentY, basePoint.z + r);
             mcpp::BlockType oldGround = mc.getBlock(ground);
             modifiedBlocks.push_back({ground, oldGround});
@@ -269,27 +265,48 @@ void buildMazeInMinecraft(
         }
     }
 
-    // Find entrance in the first row, avoiding first and last columns
-    int entranceCol = -1;
-    for (int c = 1; c < cols - 1; ++c) {
-        if (maze[0][c] == PATH_CHAR) {
-            entranceCol = c;
-            break;
+    // Find entrance and exit on maze border
+    int entranceRow = -1, entranceCol = -1;
+    int exitRow = -1, exitCol = -1;
+
+    for (int i = 0; i < rows; ++i) {
+        if (maze[i][0] == PATH_CHAR && entranceRow == -1) {
+            entranceRow = i; entranceCol = 0;
+        } else if (maze[i][cols - 1] == PATH_CHAR) {
+            exitRow = i; exitCol = cols - 1;
         }
     }
-    // Place blue carpet at entrance if found
-    if (entranceCol != -1) {
-        mcpp::Coordinate entrancePos(basePoint.x + entranceCol, basePoint.y, basePoint.z);
+    for (int j = 0; j < cols; ++j) {
+        if (maze[0][j] == PATH_CHAR && entranceRow == -1) {
+            entranceRow = 0; entranceCol = j;
+        } else if (maze[rows - 1][j] == PATH_CHAR) {
+            exitRow = rows - 1; exitCol = j;
+        }
+    }
+
+    if (entranceRow == exitRow && entranceCol == exitCol) {
+        for (int r = rows - 1; r >= 0; --r) {
+            for (int c = cols - 1; c >= 0; --c) {
+                if ((r == 0 || r == rows - 1 || c == 0 || c == cols - 1) &&
+                    maze[r][c] == PATH_CHAR &&
+                    !(r == entranceRow && c == entranceCol)) {
+                    exitRow = r; exitCol = c;
+                    break;
+                }
+            }
+            if (exitRow != -1) break;
+        }
+    }
+
+    if (entranceRow != -1 && entranceCol != -1) {
+        mcpp::Coordinate entrancePos(basePoint.x + entranceCol, basePoint.y, basePoint.z + entranceRow);
         mcpp::BlockType oldEntrance = mc.getBlock(entrancePos);
         modifiedBlocks.push_back({entrancePos, oldEntrance});
         mc.setBlock(entrancePos, mcpp::Blocks::BLUE_CARPET);
         std::this_thread::sleep_for(std::chrono::milliseconds(DELAY_MS));
     }
 
-    // Place exit marker with red carpet
-    int exitRow = rows - 2;
-    int exitCol = cols - 2;
-    if (maze[exitRow][exitCol] == PATH_CHAR) {
+    if (exitRow != -1 && exitCol != -1) {
         mcpp::Coordinate exitPos(basePoint.x + exitCol, basePoint.y, basePoint.z + exitRow);
         mcpp::BlockType oldExit = mc.getBlock(exitPos);
         modifiedBlocks.push_back({exitPos, oldExit});
