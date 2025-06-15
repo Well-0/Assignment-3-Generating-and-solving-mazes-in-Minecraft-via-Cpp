@@ -17,12 +17,12 @@ for input in testcase_*.input; do
     kill $pid 2>/dev/null
     wait $pid 2>/dev/null
     
-    if diff -w "$testname.expout" "$testname.out" >/dev/null; then
+    if diff -u "$testname.expout" "$testname.out" >/dev/null; then
         echo "$testname: PASS"
         rm "$testname.out"
     else
         echo "$testname: FAIL"
-        diff -w "$testname.expout" "$testname.out" > "failed_outputs/$testname.diff"
+        diff -u "$testname.expout" "$testname.out" > "failed_outputs/$testname.diff"
         rm "$testname.out"
     fi
 done
