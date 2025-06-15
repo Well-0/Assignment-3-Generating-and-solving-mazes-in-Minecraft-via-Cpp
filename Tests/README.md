@@ -146,4 +146,4 @@ Base point input fails, prints error message, and returns to main menu.
 - All test cases simulate realistic user interaction through standard input.
 - Test input is recorded in: `test_readMazeTerminal.input`
 - Expected outputs are demonstrated in: `Saad_TeamMember1_TestOutput.txt`
-- The segmentation fault case (1x1) should be prioritized for bug fixes -- BR
+- Critical segmentation fault bug in minimal maze generation has been FIXED -- BR
