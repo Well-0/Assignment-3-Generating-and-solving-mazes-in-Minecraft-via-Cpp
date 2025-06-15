@@ -29,7 +29,7 @@ This is because we need to set the correct java version in the env for it to wor
     - Created mazeRunner.cpp, the main driver of the program, including the menu system, state machine handling, and integration with maze generation, solving, and rendering features. 
     - Implemented the core functionality for reading maze structures from terminal input, including validation for maze dimensions (odd and positive), character correctness (x and . only), and structural integrity (single entrance and full path reachability).
     - Developed MazeReadWriteUtils.cpp and MazeReadWriteUtils.h, which includes user prompts, error handling, and a BFS-based validation system to ensure the maze is solvable.
-    - Created the Minecraft maze rendering logic that builds both walls and paths using Minecraft blocks with visual feedback. The color coded entrance (blue carpet) and exit (red carpet) markers were implemented by Darian. The rendering logic was adjusted to support mazes of any valid odd size.
+    - Created the Minecraft maze rendering logic that builds both walls and paths using Minecraft blocks with visual feedback. The color coded entrance (blue carpet) and exit (red carpet) markers were implemented by Darian however Saad Ahmed Mohammed helped out. The rendering logic was adjusted to support mazes of any valid odd size.
     - Wrote test cases to simulate edge cases such as mazes with multiple entrances or unreachable regions, verifying the robustness of input validation and the fix mechanism.
 
 ## Branchers
