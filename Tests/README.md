@@ -142,6 +142,92 @@ xxxx$x
 Base point input fails, prints error message, and returns to main menu.
 
 ---
+
+# Team Member 2 - Test Case Documentation
+
+---
+
+## Test Case 1: Even Dimensions Input
+**Purpose:**  
+To verify the program correctly rejects even-numbered dimensions as per maze generation requirements.
+
+**Input Sequence:**  
+1
+2
+done
+6 8
+5
+
+**Expected Outcome:**  
+Program rejects even dimensions with "Maze dimensions must be positive odd numbers" error and returns to main menu.
+
+---
+
+## Test Case 2: Negative Dimensions Input
+**Purpose:**  
+To ensure the program handles negative dimension inputs gracefully without crashing.
+
+**Input Sequence:**  
+1
+2
+done
+-5 -3
+5
+
+**Expected Outcome:**  
+Program rejects negative dimensions with appropriate error message and returns to main menu safely.
+
+---
+
+## Test Case 3: Zero Dimensions Input
+**Purpose:**  
+To test boundary condition handling when zero dimensions are provided.
+
+**Input Sequence:**  
+1
+2
+done
+0 0
+5
+
+**Expected Outcome:**  
+Program correctly identifies zero as invalid dimension and provides error feedback.
+
+---
+
+## Test Case 4: Minimal 1x1 Maze (Segfault crash detected & fixed)
+**Purpose:**  
+To test the smallest theoretically valid maze size and ensure proper error handling for dimensions too small for the recursive division algorithm.
+
+**Input Sequence:**  
+1
+2
+done
+1 1
+5
+
+**Expected Outcome:**  
+**FIXED:** Previously caused segmentation fault. Now properly validates maze dimensions and gracefully handles cases where dimensions are too small (< 3x3) for the recursive division algorithm. Program displays clear error message explaining minimum requirements and returns to main menu safely.
+
+---
+
+## Test Case 5: Deterministic Test Mode Generation (5x5)
+**Purpose:**  
+To verify that test mode produces consistent, deterministic maze generation using fixed seed.
+
+**Input Sequence:**  
+1
+2
+done
+5 5
+2
+5
+
+**Expected Outcome:**  
+Program successfully generates a 5x5 maze in test mode with deterministic output. The maze structure should be consistent across multiple runs due to the fixed seed (42) used in test mode, demonstrating the difference between normal mode (random) and test mode (deterministic).
+
+---
+
 ## Notes
 - All test cases simulate realistic user interaction through standard input.
 - Test input is recorded in: `test_readMazeTerminal.input`
