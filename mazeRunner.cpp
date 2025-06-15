@@ -43,7 +43,7 @@ int main(int argc, char** argv) {
             }
             std::string input(argv[1]);
             if (input != "-testmode") {
-                throw std::invalid_argument("Enter argument -testmode if you need to operate in testing mode");
+                throw std::invalid_argument("Enter argument `-testmode` if you need to operate in testing mode");
             }
             // we default to normal mode unless the testmode arg has been passed, and is def valid.
             mode = TESTING_MODE;
@@ -125,36 +125,18 @@ int main(int argc, char** argv) {
                     bool success = readMaze(mazeStructure, basePoint);
                     if (success) {
                         std::cout << "Maze read successfully" << std::endl;
-                        if (!validateMaze(mazeStructure)) {
-                            std::cout << "Invalid maze structure." << std::endl;
-                            if (mode == TESTING_MODE) {
-                                curState = ST_Exit;
-                                exitFlag = true;
-                            }
-                        } else {
-                            printMaze(mazeStructure);
-                            mazeReady = true;
-                            curState = ST_Main;
-                        }
+                        printMaze(mazeStructure);
+                        mazeReady = true;
+                        curState = ST_Main;
                     } else {
                         std::cout << "Error Reading Maze. Try again." << std::endl;
-                        if (mode == TESTING_MODE) {
-                            curState = ST_Exit;
-                            exitFlag = true;
-                        } else {
-                            std::cin.clear();
-                            std::cin.ignore(1000, '\n');
-                        }
+                        std::cin.clear();
+                        std::cin.ignore(1000, '\n');
                     }
                 } else if (menuItem == 2) {
                     if (!ReadBasePoint(basePoint)) {
                         std::cout << "Failed to set base point. Try again." << std::endl;
-                        if (mode == TESTING_MODE) {
-                            curState = ST_Exit;
-                            exitFlag = true;
-                        } else {
-                            curState = ST_Main;
-                        }
+                        curState = ST_Main;
                     } else {
                         int width = 0, height = 0;
                         std::cout << "Enter the length and width of maze:" << std::endl;
@@ -164,12 +146,7 @@ int main(int argc, char** argv) {
                             std::cin.clear();
                             std::cin.ignore(1000, '\n');
                             std::cout << "Invalid input. Try again." << std::endl;
-                            if (mode == TESTING_MODE) {
-                                curState = ST_Exit;
-                                exitFlag = true;
-                            } else {
-                                curState = ST_Main;
-                            }
+                            curState = ST_Main;
                         } else if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
                             std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
                             curState = ST_Main;
