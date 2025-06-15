@@ -193,12 +193,12 @@ public:
         //                  << previousPos.x << ", " << previousPos.y << ", " 
         //                  << previousPos.z << ")" << std::endl;
 
-                int openPathCount = 0;
+                // int openPathCount = 0;
                  for (int i = 0; i < 4; i++) {
             mcpp::Coordinate nextPos(previousPos.x + dx[i], previousPos.y, previousPos.z + dz[i]);
                  mcpp::BlockType block = mc.getBlock(nextPos);
                    if (block == mcpp::Blocks::AIR || block == mcpp::Blocks::BLUE_CARPET) {
-                openPathCount++;
+                // openPathCount++;
             }
                  currentPos = previousPos;
                 
