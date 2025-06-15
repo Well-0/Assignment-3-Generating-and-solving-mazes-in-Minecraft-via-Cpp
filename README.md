@@ -9,7 +9,7 @@ This will clean the old build artifacts to ensure we don't have an accidental ca
 # Starting the Minecraft server
 `export JAVA_HOME=$(/usr/libexec/java_home -v 17)`
 `./start.command`
-This is because we need to set the correct java version in the env for it to work.
+This is because we need to set the correct java version in the env for it to work. Likely only on macOS?
 
 ## Task Allocation
 - Team member 1: <Saad Ahmed Mohammed, s4096321>
@@ -17,7 +17,7 @@ This is because we need to set the correct java version in the env for it to wor
 - Team member 3: <Alex Kim, s123456>
 
 ## Contribution Notes
-> One group member had difficulty using git, causing several issues, including entire-project whitespace commits, overwriting the remote repository, resets, and more. This occoured after a large chunk of contributions. He has apparantly liaised with the in class instructors to remedy some of the issues, but a more thourough audit of contributions is requested to ensure the veracity of the git blame data the markers may be using to evaluate contributions is representitive of the messy reality, given a lot of code is now wrongly attributed. As such, find below high-level overview of contributions: 
+> One group member had difficulty using git, causing several issues, including entire-project whitespace commits, overwriting the remote repository, resets, and more. This occoured after a large chunk of contributions. He has apparantly liaised with the in class instructors to remedy some of the issues, but a more thourough audit of contributions is requested to ensure the veracity of the git blame data the markers may be using to evaluate contributions is representitive of the messy reality, given a lot of code is now wrongly attributed. As such, find below high-level overview of contributions -- BR: 
 - <Bashir Rahmah, s4094267>
     - Implemented his tasks, including contributing in full his test cases, MazeGenerator.h, MazeGenerator.cpp and MazeDivisibleRegion.cpp.
     - Updated the Makefile to build in a seperate build directory, resolve initial build issues with headers, and including team mates files to suport them in compiling their code.
@@ -33,6 +33,7 @@ This is because we need to set the correct java version in the env for it to wor
 - Wrote test cases to simulate edge cases such as mazes with multiple entrances or unreachable regions, verifying the robustness of input validation and the fix mechanism.
 
 ## Branchers
+> Note: We seldom used feature branches or akin, and instead commited directly to main. In retrospect, being able to review individual feature pull requests may have been better instead of referencing commit id's on Discord and irl. Hence, this section is somewhat irrelevant -- BR.
 - Bashir Rahmah, latest individual code in branch `bashir-task2`
 - Saad Mohammed, latest individual code in branch `saad-task1`
 - Alex Kim, latest individual code in branch `abb123`
