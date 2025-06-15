@@ -25,6 +25,13 @@ This is because we need to set the correct java version in the env for it to wor
     - Implemented things like the -testmode command line arg, testmode teleportation, and other minor functionality in the mazeRunner to be used by the team, with a focus on integration before complete implementations were written.
     - Provided extensive feedback on the majority of team members commits, usually via Discord by outlining failure points, compliance issues with code style guidelines, project spec misalignment, inefficient data management, advocating for defensive proograming practices, and more.
 
+- <Saad Ahmed Mohammed, s4096321>
+- Created mazeRunner.cpp, the main driver of the program, including the menu system, state machine handling, and integration with maze generation, solving, and rendering features. Implemented support for -testmode command-line arguments, teleportation to test coordinates, and overall coordination of user input, maze state, and Minecraft output.
+- Implemented the core functionality for reading maze structures from terminal input, including validation for maze dimensions (odd and positive), character correctness (x and . only), and structural integrity (single entrance and full path reachability).
+- Developed MazeReadWriteUtils.cpp and MazeReadWriteUtils.h, which includes user prompts, error handling, and a BFS-based validation system to ensure the maze is solvable.
+- Created the Minecraft maze rendering logic that builds both walls and paths using Minecraft blocks with visual feedback. The color coded entrance (blue carpet) and exit (red carpet) markers were implemented by Darian. The rendering logic was adjusted to support mazes of any valid odd size.
+- Wrote test cases to simulate edge cases such as mazes with multiple entrances or unreachable regions, verifying the robustness of input validation and the fix mechanism.
+
 ## Branchers
 - Bashir Rahmah, latest individual code in branch `bashir-task2`
 - Saad Mohammed, latest individual code in branch `saad-task1`
