@@ -79,8 +79,11 @@ int main(int argc, char** argv) {
             printMainMenu();
             int menuItem = 0;
             std::cin >> menuItem;
-
-            if (menuItem == 1) {
+            if (std::cin.fail()) {
+                std::cin.clear();
+                std::cin.ignore(1000, '\n');
+                std::cout << "Input Error: Enter a number between 1 and 5 ...." << std::endl;
+            } else if (menuItem == 1) {
                 curState = ST_GetMaze;
             } else if (menuItem == 2) {
                 if (mazeReady) {
@@ -110,7 +113,8 @@ int main(int argc, char** argv) {
             printGenerateMazeMenu();
             int menuItem = 0;
 
-            if (!(std::cin >> menuItem)) {
+            std::cin >> menuItem;
+            if (std::cin.fail()) {
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
                 skipMenu = true;
@@ -137,7 +141,11 @@ int main(int argc, char** argv) {
                         std::cout << "Enter the length and width of maze:" << std::endl;
                         std::cin >> width >> height;
 
-                        if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
+                        if (std::cin.fail()) {
+                            std::cin.clear();
+                            std::cin.ignore(1000, '\n');
+                            std::cout << "Invalid input. Try again." << std::endl;
+                        } else if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
                             std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
                         } else {
                             mazeStructure = createRandomMazeGrid(width, height, mode);
@@ -161,7 +169,11 @@ int main(int argc, char** argv) {
             int menuItem = 0;
             std::cin >> menuItem;
 
-            if (menuItem == 1 || menuItem == 2) {
+            if (std::cin.fail()) {
+                std::cin.clear();
+                std::cin.ignore(1000, '\n');
+                std::cout << "Error: input a valid number between 1 and 3...." << std::endl;
+            } else if (menuItem == 1 || menuItem == 2) {
                 if (mazeReady) {
                     if (menuItem == 1) {
                         manualSolveMaze(mazeStructure, basePoint, mode);
