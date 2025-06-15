@@ -37,6 +37,15 @@ This is because we need to set the correct java version in the env for it to wor
     - Implemented the Minecraft rendering logic for the entrance and exit markers (blue and red carpets).
     - Fixed the problem with whitespace commits, solved the problem of diverging branches, and ensured that the code was correctly pushed , and that all the team's work was unaffected.
 
+# Automating running tests - Bashir
+`sh Tests/run_tests.sh` will do the following:
+- Compile all the code
+- Enumerate through all test file pairs, where an identical filename exists coresponding to a test name, with different extensions for inpit and expected output.
+- For each file pair, run the test, then compare the diffs of the output to the expected output; if none, print PASS, else FAIL and log diff to failed_outputs subdir. 
+
+In some cases, I found bugs where a test would run infinitely because of a faulty infinite loop, so I added a timeout of ~10 seconds.
+
+In other cases, a single test hitting a segfault, would stop the subsequent tests from running, this was also fixed.
 
 ## Branchers
 > Note: We seldom used feature branches or akin, and instead committed directly to main. In retrospect, being able to review individual feature pull requests may have been better instead of referencing commit IDs on Discord and irl. Hence, this section is somewhat irrelevant -- BR.
