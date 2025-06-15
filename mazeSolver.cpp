@@ -20,10 +20,128 @@
 ? (a) The maze contains exactly one entrance.
 ? (b) The maze is perfect—i.e., it contains no loops or isolated sections.
 ? (c) The maze structure adheres to the specified height and width, and uses only valid characters.
-* (d) The maze is solvable, meaning there is a path from the entrance to the exit.
-* (e) The maze is represented as a 2D grid of characters, where 'x' represents walls and '.' represents paths.
+? (d) The basePoint is always diagonally up right of the player.
+* (e) The maze is solvable, meaning there is a path from the entrance to the exit.
+* (f) The maze isof an appropriate size, and is represented as a 2D grid of characters, where 'x' represents walls and '.' represents paths.
 */
 
+
+/*     */ 
+mcpp::Coordinate FindBasePoint() {
+
+    mcpp::MinecraftConnection mc;
+    mcpp::Coordinate currentPos = mc.getPlayerPosition();
+
+    // Basepoint is always diagonally up right of the player
+    mcpp::Coordinate basePoint(currentPos.x + 1, currentPos.y, currentPos.z + 1);
+
+    std::cout << "[DEBUG] Base point found at: (" 
+              << basePoint.x << ", " << basePoint.y << ", " << basePoint.z << ")" << std::endl;
+
+
+    return basePoint; // Return the base point coordinate
+}
+
+ std::vector<std::vector<char>> FindMazeDimensions( mcpp::Coordinate& basePoint) {
+
+    mcpp::MinecraftConnection mc;
+   
+
+    std::vector<std::vector<char>> scannedMaze;
+
+    //Basepoint will always be diagonally up right of the player
+    
+
+     //Scan area until walls end
+      std::cout << "[DEBUG] Starting maze scan from basepoint: (" 
+              << basePoint.x << ", " << basePoint.y << ", " << basePoint.z << ")" << std::endl;
+
+     int width = 0;
+    mcpp::Coordinate scanPos = basePoint;
+
+    bool widthFound = false;
+
+    while (!widthFound) {
+        mcpp::BlockType block = mc.getBlock(scanPos);
+
+         if (
+            block == mcpp::Blocks::ACACIA_WOOD_PLANK ||
+            block == mcpp::Blocks::BLUE_CARPET) {
+            width++;
+            scanPos.x++;
+        } else {
+            // Hit boundary - stop scanning width
+            widthFound = true;
+        }
+        
+        if (width > 100) {
+            std::cerr << "[ERROR] Maze width exceeded safety limit of 100 blocks" << std::endl;
+            return {}; // Return empty maze if width exceeds limit
+        }
+    }
+
+     std::cout << "[DEBUG] Detected maze width: " << width << std::endl;
+
+      int height = 0;
+    scanPos = basePoint;
+    bool heightFound = false;
+    
+    while (!heightFound) {
+        mcpp::BlockType block = mc.getBlock(scanPos);
+        
+        // Check if this is a wall or path block
+        if (block == mcpp::Blocks::ACACIA_WOOD_PLANK)
+             {
+            height++;
+            scanPos.z++;
+        } else {
+            // Hit boundary - stop scanning height
+            break;
+        }
+        
+        // Safety check to prevent infinite loops
+        if (height > 100) {
+            std::cerr << "[ERROR] Maze height exceeded safety limit of 100 blocks" << std::endl;
+            return {}; // Return empty maze if height exceeds limit
+        }
+    }
+
+    std::cout << "[DEBUG] Detected maze height: " << height << std::endl;
+
+     scannedMaze.resize(height);
+
+     for (int z = 0; z < height; z++) {
+        scannedMaze[z].resize(width);
+        for (int x = 0; x < width; x++) {
+            mcpp::Coordinate checkPos(basePoint.x + x, basePoint.y, basePoint.z + z);
+            mcpp::BlockType block = mc.getBlock(checkPos);
+            
+            // Convert block types to maze characters
+            if (block == mcpp::Blocks::AIR ) {
+                scannedMaze[z][x] = '.';  // Path
+            } else if (block == mcpp::Blocks::BLUE_CARPET) {
+                scannedMaze[z][x] = 'o';  // exit
+            } else {
+                scannedMaze[z][x] = 'x';  // Wall
+            }
+        }
+    }
+
+        std::cout << "[DEBUG] Scanned maze structure:" << std::endl;
+        for (int z = 0; z < height; z++) {
+            std::cout << "Row " << z << ": ";
+            for (int x = 0; x < width; x++) {
+                std::cout << scannedMaze[z][x];
+            }
+            std::cout << std::endl;
+        }
+
+         std::cout << "[DEBUG] Maze scanning completed. Dimensions: " 
+              << width << " x " << height << std::endl;
+
+    return scannedMaze; // Return the scanned maze structure
+
+}
 
 void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint, int mode){
 
@@ -270,6 +388,13 @@ LinkedList::~LinkedList() {
 
 bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution, 
                mcpp::Coordinate& basePoint) {
+    
+    //const std::vector<std::vector<char>>& maze;
+
+   // mcpp::Coordinate& basePoint;
+
+
+
     mcpp::MinecraftConnection mc;
     std::cout << "[DEBUG] Initialized Minecraft connection" << std::endl;
     LinkedList q;

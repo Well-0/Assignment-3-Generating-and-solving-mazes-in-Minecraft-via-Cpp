@@ -176,10 +176,17 @@ int main(int argc, char** argv) {
             } else if (menuItem == 1 || menuItem == 2) {
                 if (mazeReady) {
                     if (menuItem == 1) {
+                        
+                        mcpp::Coordinate basePoint = FindBasePoint(); // Find the base point
+                        std::vector<std::vector<char>> mazeStructure = FindMazeDimensions(basePoint); // Find the maze dimensions
                         manualSolveMaze(mazeStructure, basePoint, mode);
                         std::cout << "Manual solving mode activated." << std::endl;
                     } else if (menuItem == 2) {
                         std::cout << "Solving maze automatically..." << std::endl;
+
+              
+                        mcpp::Coordinate basePoint = FindBasePoint(); // Find the base point
+                        std::vector<std::vector<char>> mazeStructure = FindMazeDimensions(basePoint); // Find the maze dimensions
                         // Call the solveMaze function to find a solution
                         std::vector<std::vector<char>> solution;
                         if (solveMaze(mazeStructure, solution, basePoint)) {
