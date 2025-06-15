@@ -3,6 +3,14 @@
 #include <cstdlib>
 #include <ctime>
 
+// Maze character constants
+const char WALL = 'x';
+const char PASSAGE = '.';
+
+// Mode constants. 
+const int NORMAL_MODE = 0;
+// const int TEST_MODE = 1; -- we're not using this for now
+
 // Note that the steps are taken from the algo guide in the assignment specs.
 // Ik it seems like spam but it helps me to implement it with the comments as
 // you've seen with basicaly every other one of my submissions...
@@ -17,9 +25,9 @@ void initializeMaze(std::vector<std::vector<char> >& maze, int width, int height
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
             if (i == 0 || i == height - 1 || j == 0 || j == width - 1) {
-                maze[i][j] = 'x'; // outer boundary walls
+                maze[i][j] = WALL; // outer boundary walls
             } else {
-                maze[i][j] = '.'; // interior completely open, no dividing walls
+                maze[i][j] = PASSAGE; // interior completely open, no dividing walls
             }
         }
     }
@@ -36,7 +44,7 @@ bool divideArea(std::vector<std::vector<char> >& maze, MazeDivisibleRegion area,
     // either the length or the width equal to a single cell"
     if (area.canBeDivided()) {
         // select division direction
-        if (mode == 0) {
+        if (mode == NORMAL_MODE) {
             // normal mode - randomly select to place dividing wall either horizontally or vertically
             isHorizontal = rand() % 2 == 0;
         } else {
@@ -62,7 +70,7 @@ bool divideArea(std::vector<std::vector<char> >& maze, MazeDivisibleRegion area,
             }
             
             if (!validRows.empty()) {
-                if (mode == 0) {
+                if (mode == NORMAL_MODE) {
                     // normal mode - select odd row number randomly
                     wallRow = validRows[rand() % validRows.size()];
                 } else {
@@ -72,7 +80,7 @@ bool divideArea(std::vector<std::vector<char> >& maze, MazeDivisibleRegion area,
                 
                 // place horizontal wall
                 for (int col = area.startCol + 1; col < area.endCol; col++) {
-                    maze[wallRow][col] = 'x';
+                    maze[wallRow][col] = WALL;
                 }
                 canDivide = true;
             }
@@ -88,7 +96,7 @@ bool divideArea(std::vector<std::vector<char> >& maze, MazeDivisibleRegion area,
             }
             
             if (!validCols.empty()) {
-                if (mode == 0) {
+                if (mode == NORMAL_MODE) {
                     // normal mode - select odd column number randomly
                     wallCol = validCols[rand() % validCols.size()];
                 } else {
@@ -98,7 +106,7 @@ bool divideArea(std::vector<std::vector<char> >& maze, MazeDivisibleRegion area,
                 
                 // place vertical wall
                 for (int row = area.startRow + 1; row < area.endRow; row++) {
-                    maze[row][wallCol] = 'x';
+                    maze[row][wallCol] = WALL;
                 }
                 canDivide = true;
             }
@@ -123,7 +131,7 @@ void createPassage(std::vector<std::vector<char> >& maze, MazeDivisibleRegion ar
         }
         
         int passageCol;
-        if (mode == 0) { // normal mode - select even-numbered column randomly
+        if (mode == NORMAL_MODE) { // normal mode - select even-numbered column randomly
             passageCol = validCols[rand() % validCols.size()];
         } else { // testing mode - place the passage at the block closest to the centre of the current wall
             int centerCol = (area.startCol + area.endCol) / 2;
@@ -140,7 +148,7 @@ void createPassage(std::vector<std::vector<char> >& maze, MazeDivisibleRegion ar
         // open up passage. Should this be an enum for passage and wall? I'm
         // getting confused by the dots and x's and was trying to diagnose this
         // only to find that it was the wrong char.....
-        maze[wallRow][passageCol] = '.';
+        maze[wallRow][passageCol] = PASSAGE;
         
     } else {
         // create passage in vertical wall, remove single section along even-numbered row
@@ -153,7 +161,7 @@ void createPassage(std::vector<std::vector<char> >& maze, MazeDivisibleRegion ar
         }
         
         int passageRow;
-        if (mode == 0) { // normal mode - select even-numbered row randomly
+        if (mode == NORMAL_MODE) { // normal mode - select even-numbered row randomly
             passageRow = validRows[rand() % validRows.size()];
         } else { // testing mode - place the passage at the block closest to the centre of the current wall
             int centerRow = (area.startRow + area.endRow) / 2;
@@ -167,7 +175,7 @@ void createPassage(std::vector<std::vector<char> >& maze, MazeDivisibleRegion ar
         }
         
         // open up passage by removing single section of wall
-        maze[passageRow][wallCol] = '.';
+        maze[passageRow][wallCol] = PASSAGE;
     }
 }
 
@@ -225,18 +233,18 @@ void addEntranceExit(std::vector<std::vector<char> >& maze, int width, int heigh
     
     // find outer wall blocks that are connected to internal passages
     for (int i = 1; i < height - 1; i++) {
-        if (maze[i][1] == '.') possibleEntrances.push_back(std::make_pair(i, 0)); // left wall
-        if (maze[i][width - 2] == '.') possibleEntrances.push_back(std::make_pair(i, width - 1)); // right wall
+        if (maze[i][1] == PASSAGE) possibleEntrances.push_back(std::make_pair(i, 0)); // left wall
+        if (maze[i][width - 2] == PASSAGE) possibleEntrances.push_back(std::make_pair(i, width - 1)); // right wall
     }
     for (int j = 1; j < width - 1; j++) {
-        if (maze[1][j] == '.') possibleEntrances.push_back(std::make_pair(0, j)); // top wall
-        if (maze[height - 2][j] == '.') possibleEntrances.push_back(std::make_pair(height - 1, j)); // bottom wall
+        if (maze[1][j] == PASSAGE) possibleEntrances.push_back(std::make_pair(0, j)); // top wall
+        if (maze[height - 2][j] == PASSAGE) possibleEntrances.push_back(std::make_pair(height - 1, j)); // bottom wall
     }
     
     // add entrance/exit by removing random wall block from outer walls
     if (!possibleEntrances.empty()) {
         int entranceIdx;
-        if (mode == 0) { // normal mode - remove random wall block
+        if (mode == NORMAL_MODE) { // normal mode - remove random wall block
             entranceIdx = rand() % possibleEntrances.size();
         } else { // testing mode - deterministic selection
             entranceIdx = 0;
@@ -244,20 +252,20 @@ void addEntranceExit(std::vector<std::vector<char> >& maze, int width, int heigh
         
         int entranceRow = possibleEntrances[entranceIdx].first;
         int entranceCol = possibleEntrances[entranceIdx].second;
-        maze[entranceRow][entranceCol] = '.'; // clear path into and out of maze
+        maze[entranceRow][entranceCol] = PASSAGE; // clear path into and out of maze
     } else {
         // fallback: ensure entrance exists
-        maze[1][0] = '.';
+        maze[1][0] = PASSAGE;
     }
 }
 
 std::vector<std::vector<char> > createRandomMazeGrid(int width, int height, int mode) {
-    std::vector<std::vector<char>> maze(height, std::vector<char>(width, '.'));
+    std::vector<std::vector<char>> maze(height, std::vector<char>(width, PASSAGE));
     // I'm not super fond of how we are doing everything by mutating the maze
     // object, but alas, I don't always get my way...
 
     // setup random number generator  
-    if (mode == 0) { // normal mode - random
+    if (mode == NORMAL_MODE) { // normal mode - random
         srand(std::time(0)); // use time as seed. I told the person doing the checkpoints that we'd use time so sticking to it
     } else { // testing mode - deterministic value, does it need to be 1??
         srand(42);
