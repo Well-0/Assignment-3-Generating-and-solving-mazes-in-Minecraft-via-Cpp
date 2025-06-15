@@ -29,16 +29,20 @@ This is because we need to set the correct java version in the env for it to wor
     - Created mazeRunner.cpp, the main driver of the program, including the menu system, state machine handling, and integration with maze generation, solving, and rendering features. 
     - Implemented the core functionality for reading maze structures from terminal input, including validation for maze dimensions (odd and positive), character correctness (x and . only), and structural integrity (single entrance and full path reachability).
     - Developed MazeReadWriteUtils.cpp and MazeReadWriteUtils.h, which includes user prompts, error handling, and a BFS-based validation system to ensure the maze is solvable.
-    - Created the Minecraft maze rendering logic that builds both walls and paths using Minecraft blocks with visual feedback. The colour-coded entrance (blue carpet) and exit (red carpet) markers were implemented by Darian; however, Saad Ahmed Mohammed helped out. The rendering logic was adjusted to support mazes of any valid odd size.
+    - Created the Minecraft maze rendering logic that builds both walls and paths using Minecraft blocks with visual feedback. The colour-coded entrance (blue carpet) and exit (red carpet) markers were implemented by Darian; however, Saad Ahmed Mohammed helped out with the foundation of the generator. Saad later adjusted the logic to support mazes of any valid odd size.
     - Wrote test cases to simulate edge cases such as mazes with multiple entrances or unreachable regions, verifying the robustness of input validation and the fix mechanism.
  
 - <Darian Albuquerque, s4087853>
+    - Developed the MazeSolver.h and MazeSolver.cpp files, implementing the manual solving mode, and maze solving algorithm using a Breadth-first search (BFS) approach which creates a path from the entrance to the exit.
+    - Implemented the Minecraft rendering logic for the entrance and exit markers (blue and red carpets).
+    - Fixed the problem with whitespace commits, solved the problem of diverging branches, and ensured that the code was correctly pushed , and that all the team's work was unaffected.
+
 
 ## Branchers
 > Note: We seldom used feature branches or akin, and instead committed directly to main. In retrospect, being able to review individual feature pull requests may have been better instead of referencing commit IDs on Discord and irl. Hence, this section is somewhat irrelevant -- BR.
 - Bashir Rahmah, latest individual code in branch `bashir-task2`
 - Saad Mohammed, latest individual code in branch `saad-task1`
-- Alex Kim, latest individual code in branch `origin/main`
+- Alex Kim, latest individual code in branch `backup-branch``
 - Integrated code in branch `main`
 
 # Example Mazes (for manual)
