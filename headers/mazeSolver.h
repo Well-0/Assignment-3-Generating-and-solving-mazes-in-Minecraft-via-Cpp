@@ -133,9 +133,9 @@ public:
 
        
    
-        std::cout << "[DEBUG] Player start position: (" 
-                  << start.x << ", " << start.y << ", " 
-                  << start.z << ")" << std::endl; 
+    //    std::cout << "[DEBUG] Player start position: (" 
+     //             << start.x << ", " << start.y << ", " 
+    //              << start.z << ")" << std::endl; 
        
         
         // Recursive call with reduced search radius
@@ -162,18 +162,18 @@ public:
 
         if (isDeadEnd) {
              setPathType(PathType::DEAD_END);
-            std::cout << "[DEBUG] Dead end at (" 
-                      << currentPos.x << ", " << currentPos.y << ", " 
-                      << currentPos.z << ")" << std::endl;
+     //       std::cout << "[DEBUG] Dead end at (" 
+     //                 << currentPos.x << ", " << currentPos.y << ", " 
+     //                 << currentPos.z << ")" << std::endl;
 
             //return the only open direction if it exists
             if ( openDirections.size() == 1) {
-                std::cout << "[DEBUG] Returning only open direction: " 
-                          << openDirections[0] << std::endl;
+     //           std::cout << "[DEBUG] Returning only open direction: " 
+      //                    << openDirections[0] << std::endl;
                 return { openDirections[0] }; // Return the only open direction
             } 
             if (visited[currentPos.z - basePoint.z][currentPos.x - basePoint.x]) {
-                std::cout << "[DEBUG] Current position already visited, backtracking." << std::endl;
+        //        std::cout << "[DEBUG] Current position already visited, backtracking." << std::endl;
             }
             
                 //use visited and parent to backtrack previous position
@@ -189,9 +189,9 @@ public:
 
 
 
-                std::cout << "[DEBUG] Backtracking to previous position: (" 
-                          << previousPos.x << ", " << previousPos.y << ", " 
-                          << previousPos.z << ")" << std::endl;
+       //         std::cout << "[DEBUG] Backtracking to previous position: (" 
+        //                  << previousPos.x << ", " << previousPos.y << ", " 
+        //                  << previousPos.z << ")" << std::endl;
 
                 int openPathCount = 0;
                  for (int i = 0; i < 4; i++) {
@@ -208,9 +208,9 @@ public:
         } else if (isIntersection) {
 
             setPathType(PathType::INTERSECTION);
-            std::cout << "[DEBUG] Intersection at (" 
-                    << currentPos.x << ", " << currentPos.y << ", " 
-                    << currentPos.z << ")" << std::endl;
+     //       std::cout << "[DEBUG] Intersection at (" 
+     //               << currentPos.x << ", " << currentPos.y << ", " 
+      //              << currentPos.z << ")" << std::endl;
             
             // Check visited positions and remove those directions
             std::vector<int> validDirections = openDirections;
@@ -244,7 +244,7 @@ public:
             }
     
     if (validDirections.empty()) {
-        std::cout << "[DEBUG] All directions at intersection are visited!" << std::endl;
+     //   std::cout << "[DEBUG] All directions at intersection are visited!" << std::endl;
         setPathType(PathType::DEAD_END);
         return {};
     }
@@ -254,9 +254,9 @@ public:
         } else if  (isCorner) {
 
                     setPathType(PathType::CORNER);
-            std::cout << "[DEBUG] Corner at (" 
-                      << currentPos.x << ", " << currentPos.y << ", " 
-                      << currentPos.z << ")" << std::endl;
+      //      std::cout << "[DEBUG] Corner at (" 
+       //               << currentPos.x << ", " << currentPos.y << ", " 
+       //               << currentPos.z << ")" << std::endl;
 
             mcpp::Coordinate nextPos1(currentPos.x + dx[openDirections[0]], currentPos.y, currentPos.z + dz[openDirections[0]]);
             mcpp::Coordinate nextPos2(currentPos.x + dx[openDirections[1]], currentPos.y, currentPos.z + dz[openDirections[1]]);

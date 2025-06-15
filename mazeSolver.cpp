@@ -143,6 +143,13 @@ mcpp::Coordinate FindBasePoint() {
 
 }
 
+/**
+ * 
+ * @param mazeStructure, maze & 
+ * @param basePoint have nothing to do with the maze structure created and used in the program
+ * * They have been dynamcially created and are used to find the exit of the maze.
+ */
+
 void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinate& basePoint, int mode){
 
     //vector for spaces within the maze the player can teleport to
@@ -282,7 +289,7 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
 // Node constructor
  
 Node::Node(mcpp::Coordinate c) : coord(c), next(nullptr) {
-    std::cout << "[DEBUG] Created node at (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
+ //   std::cout << "[DEBUG] Created node at (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
 }
 
 // LinkedList methods
@@ -297,18 +304,18 @@ void LinkedList::push(mcpp::Coordinate c) {
     if (!head) {
         head = newNode;
         tail = newNode;
-        std::cout << "[DEBUG] Added first node: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
+ //       std::cout << "[DEBUG] Added first node: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
     } else {
         tail->next = newNode;
         tail = newNode;
-        std::cout << "[DEBUG] Added node at end: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
+   //     std::cout << "[DEBUG] Added node at end: (" << c.x << ", " << c.y << ", " << c.z << ")" << std::endl;
     }
 }
 
 // Pop method to remove and return the front coordinate
 mcpp::Coordinate LinkedList::pop() {
     if (!head) {
-        std::cout << "[DEBUG] Pop from empty list, returning (0, 0, 0)" << std::endl;
+  //      std::cout << "[DEBUG] Pop from empty list, returning (0, 0, 0)" << std::endl;
         return mcpp::Coordinate(0, 0, 0);
     }
     Node* temp = head;
@@ -316,7 +323,7 @@ mcpp::Coordinate LinkedList::pop() {
     head = head->next;
     if (!head) tail = nullptr;
     delete temp;
-    std::cout << "[DEBUG] Popped coordinate (" << result.x << ", " << result.y << ", " << result.z << ")" << std::endl;
+ //   std::cout << "[DEBUG] Popped coordinate (" << result.x << ", " << result.y << ", " << result.z << ")" << std::endl;
     return result;
 }
 
@@ -354,7 +361,7 @@ void LinkedList::setTailToExit(const mcpp::Coordinate& exitCoord) {
 
 bool LinkedList::empty() {
     bool isEmpty = head == nullptr;
-    std::cout << "[DEBUG] Checked if list is empty: " << (isEmpty ? "true" : "false") << std::endl;
+  //  std::cout << "[DEBUG] Checked if list is empty: " << (isEmpty ? "true" : "false") << std::endl;
     return isEmpty;
 }
 
@@ -376,7 +383,7 @@ void LinkedList::reverse() {
     // Update head to point to the original last node
     head = prev;
     
-    std::cout << "[DEBUG] Reversed the linked list" << std::endl;
+    std::cout << " Reversed the linked list" << std::endl;
 }
 
 LinkedList::~LinkedList() {
@@ -385,16 +392,11 @@ LinkedList::~LinkedList() {
         head = head->next;
         delete temp;
     }
-    std::cout << "[DEBUG] Destroyed LinkedList" << std::endl;
+    std::cout << " Destroyed LinkedList" << std::endl;
 }
 
 
-/**
- * 
- * @param mazeStructure, maze & 
- * @param basePoint have nothing to do with the maze structure created and used in the program
- * * They have been dynamcially created and are used to find the exit of the maze.
- */
+
 
 bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vector<char>>& solution, 
                mcpp::Coordinate& basePoint) {
@@ -406,16 +408,16 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
 
     mcpp::MinecraftConnection mc;
-    std::cout << "[DEBUG] Initialized Minecraft connection" << std::endl;
+    std::cout << "Initialized Minecraft connection" << std::endl;
     LinkedList q;
 
     // Get player position (start)
     mcpp::Coordinate start = mc.getPlayerPosition();
-    std::cout << "[DEBUG] Player start position: (" << start.x << ", " << start.y << ", " << start.z << ")" << std::endl;
+    std::cout << "Player start position: (" << start.x << ", " << start.y << ", " << start.z << ")" << std::endl;
 
     // Find exit
     mcpp::Coordinate exit;
-    std::cout << "[DEBUG] Basepoint  is (" << basePoint.x  << ", " << basePoint.y << ", " << basePoint.z << ")" << std::endl;
+  //  std::cout << "[DEBUG] Basepoint  is (" << basePoint.x  << ", " << basePoint.y << ", " << basePoint.z << ")" << std::endl;
     bool exitFound = false;
     
     //search from basepoint x-axis to find blue carpet/exit
@@ -428,7 +430,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
            
             mcpp::BlockType block = mc.getBlock(testPos);
-            std::cout << "[DEBUG] Checking block at (" << testPos.x << ", " << testPos.y << ", " << testPos.z << "): "  << std::endl;           
+     //       std::cout << "[DEBUG] Checking block at (" << testPos.x << ", " << testPos.y << ", " << testPos.z << "): "  << std::endl;           
             if (block == mcpp::Blocks::BLUE_CARPET) { // Adjust to unique exit block
                 exit = testPos;
                 exitFound = true;
@@ -440,7 +442,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
             }
         }
       if (!exitFound) {
-        std::cout << "[DEBUG] No exit found in the maze." << std::endl;
+   //     std::cout << "[DEBUG] No exit found in the maze." << std::endl;
         return false;
     }
   
@@ -462,7 +464,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
     //print parent grid structure
   
-      for (size_t z = 0; z < parent.size(); ++z) {
+   /*  for (size_t z = 0; z < parent.size(); ++z) {
         for (size_t x = 0; x < parent[z].size(); ++x) {
             std::cout << "Parent[" << z << "][" << x << "] = (" 
                       << parent[z][x].x << ", " 
@@ -470,6 +472,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
                       << parent[z][x].z << ")" << std::endl;
         }
     }
+        */
 
     std::cout << "[DEBUG] Initialized visited and parent grids" << std::endl;
     // Initialize the queue with the exit position
@@ -494,18 +497,18 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
         mcpp::Coordinate currentPos =  start;
 
-         int searchRadius = 4;
-    std::cout << "[DEBUG] Search radius set to " << searchRadius << std::endl;
+   //      int searchRadius = 4;
+   //std::cout << "[DEBUG] Search radius set to " << searchRadius << std::endl;
 
     visited[currentPos.z - basePoint.z][currentPos.x - basePoint.x] = true; // Mark currentPos as visited
     parent[currentPos.z - basePoint.z][currentPos.x - basePoint.x] = currentPos; // Set parent of currentPos to itself
 
-    int visited_x = currentPos.x - basePoint.x; // Relative x position in the maze
-    int visited_z = currentPos.z - basePoint.z; // Relative z position in the maze
+   // int visited_x = currentPos.x - basePoint.x; // Relative x position in the maze
+   // int visited_z = currentPos.z - basePoint.z; // Relative z position in the maze
 
     // Debug output for visited and parent grids
-    std::cout << "[DEBUG] Visited_x = " << visited_x 
-              << ", Visited_z = " << visited_z << std::endl;
+   // std::cout << "[DEBUG] Visited_x = " << visited_x 
+   //           << ", Visited_z = " << visited_z << std::endl;
    
     int dx[] = {0, 1, 0, -1};
     int dz[] = {1, 0, -1, 0}; // Directions: up, right, down, left
@@ -525,16 +528,16 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
       while (!exitFound) {
         steps++;
 
-         std::cout << "[DEBUG] Processing position (" << currentPos.x << ", " << currentPos.y 
-                      << ", " << currentPos.z << ") - Step " << steps << std::endl;
+      //   std::cout << "[DEBUG] Processing position (" << currentPos.x << ", " << currentPos.y 
+      //                << ", " << currentPos.z << ") - Step " << steps << std::endl;
 
 
         // Check if the current position is the exit    
         if (currentPos.x == exit.x && currentPos.z == exit.z) {
-            std::cout << "[DEBUG] Exit found at (" 
-                      << currentPos.x << ", " 
-                      << currentPos.y << ", " 
-                      << currentPos.z << ")" << std::endl;
+     //      std::cout << "[DEBUG] Exit found at (" 
+      //                << currentPos.x << ", " 
+       //               << currentPos.y << ", " 
+       //               << currentPos.z << ")" << std::endl;
             // Set exitFound to true
             q.setHeadToExit(currentPos); // Set head to the exit position
 
@@ -543,7 +546,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
         }
 
         else if (steps> 300){
-            std::cout << "Sorry, no path, you are trapped!" << std::endl;
+      //      std::cout << "Sorry, no path, you are trapped!" << std::endl;
             return false;
         }
         else {
@@ -554,11 +557,11 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
         
 
       //print out from openPaths , output num and dir
-      std::cout << "[DEBUG] Open paths from current position: ";
-        for (const auto& i : openPaths) {
-                std::cout << i << " (" << directions[i] << ") ";
-            }
-           std::cout << std::endl;
+   //   std::cout << "[DEBUG] Open paths from current position: ";
+    //    for (const auto& i : openPaths) {
+    //            std::cout << i << " (" << directions[i] << ") ";
+     //       }
+   //        std::cout << std::endl;
 
            //return 
           
@@ -567,7 +570,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
          //populate direction
          if (openPaths.size() == 2) {
             //print out the two open paths
-            std::cout << "[DEBUG] Found two open paths : " << std::endl;
+     //       std::cout << "[DEBUG] Found two open paths : " << std::endl;
             for (const auto& i : openPaths) {
                 std::cout << i << " (" << directions[i] << ") ";
             }
@@ -587,7 +590,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
          double dist1 = distance(nextPos1, exit);
          double dist2 = distance(nextPos2,  exit);
         
-        std::cout << "[DEBUG] Distance to target: NextPos1=" << dist1 << ", NextPos2=" << dist2 << std::endl;
+    //    std::cout << "[DEBUG] Distance to target: NextPos1=" << dist1 << ", NextPos2=" << dist2 << std::endl;
              
         if (dist1 < dist2) {
             openPaths = { openPaths[0] }; // Keep first direction
@@ -602,10 +605,10 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
 
         if (openPaths.size() == 1) {
             openPaths = { openPaths[0] }; // Keep the only open path
-            std::cout << "[DEBUG] Only one open path found: " << openPaths[0] << " (" << directions[openPaths[0]] << ")" << std::endl;
+    //        std::cout << "[DEBUG] Only one open path found: " << openPaths[0] << " (" << directions[openPaths[0]] << ")" << std::endl;
           
         } else if (visited[(currentPos.z + dz[openPaths[0]]) - basePoint.z][(currentPos.x + dx[openPaths[0]]) - basePoint.x]) {
-            std::cout << "[DEBUG] No open paths found, backtracking..." << std::endl;
+    //        std::cout << "[DEBUG] No open paths found, backtracking..." << std::endl;
             // Backtrack logic can be added here if needed
 
         }
@@ -630,16 +633,16 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
      currentPos = nextPos; // Update current position to next position
       
         //make GridX and GridZ relative to basePoint
-        int gridX = currentPos.x - basePoint.x; // Relative x position in the maze
-        int gridZ = currentPos.z - basePoint.z; // Relative z position in the maze
-        std::cout << "[DEBUG] Updated current position to (" 
+  //      int gridX = currentPos.x - basePoint.x; // Relative x position in the maze
+   //     int gridZ = currentPos.z - basePoint.z; // Relative z position in the maze
+  /*     std::cout << "[DEBUG] Updated current position to (" 
                   << currentPos.x << ", " 
                   << currentPos.y << ", " 
                   << currentPos.z << ") - GridX: " 
                   << gridX << ", GridZ: " 
                   << gridZ << std::endl;
               
-            
+      */      
 
 
       }
@@ -647,7 +650,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
       
     // Build path
     // Display escape route
-    std::cout << "------------- SOLVE MAZE -------------" << std::endl;
+   // std::cout << "------------- SOLVE MAZE -------------" << std::endl;
 
     bool pathFound = false;
     mcpp::Coordinate previousPos = exit;
@@ -688,12 +691,20 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
     }
 
     // Place lime carpet along the path
-    std::cout << "------------- PLACING LIME CARPET -------------" << std::endl;
+   // std::cout << "------------- PLACING LIME CARPET -------------" << std::endl;
     q.reverse(); // Reverse the queue to start from the exit
+
+    int stepCount = 1; // Step counter 
     
     while (!q.empty()) {
         currentPos = q.pop();
 
+        // Increment step count for each position processed
+
+        std::cout << "Step: [" << stepCount <<"]: ("
+                  << currentPos.x << ", " 
+                  << currentPos.y << ", " 
+                  << currentPos.z << ")" << std::endl;
 
    //     std::cout << "[DEBUG] Placing lime carpet at (" 
     //              << currentPos.x << ", " 
@@ -707,7 +718,7 @@ bool solveMaze(const std::vector<std::vector<char>>& maze, std::vector<std::vect
         mc.setBlock(currentPos, mcpp::Blocks::AIR); // Remove lime carpet from current position
 
 
-        
+         stepCount++;
         // Get the next position from the queue
     
 
