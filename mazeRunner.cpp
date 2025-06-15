@@ -174,8 +174,6 @@ int main(int argc, char** argv) {
         } else if (curState == ST_SolveMaze) {
             
             
-            mcpp::Coordinate basePoint = FindBasePoint(); // Find the base point
-            std::vector<std::vector<char>> mazeStructure = FindMazeDimensions(basePoint); // Find the maze dimensions
             printSolveMazeMenu();
             int menuItem = 0;
             std::cin >> menuItem;
@@ -188,6 +186,11 @@ int main(int argc, char** argv) {
                 if (mazeReady) {
 
 
+                    mcpp::Coordinate basePoint = FindBasePoint(); // Find the base point
+                    std::vector<std::vector<char>> mazeStructure = FindMazeDimensions(basePoint); // Find the maze dimensions
+                    } else {
+                    std::cout << "You must first read or generate a maze before solving it." << std::endl;
+                }
                     if (menuItem == 1) {
                         
 
@@ -210,9 +213,7 @@ int main(int argc, char** argv) {
                         
                     
                     }
-                } else {
-                    std::cout << "You must first read or generate a maze before solving it." << std::endl;
-                }
+                
             } else if (menuItem == 3) {
                 curState = ST_Main;
             } else {

@@ -1,0 +1,93 @@
+Welcome to MineCraft MazeRunner!
+--------------------------------
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+Enter Menu item to continue: 
+------------- CREATE A MAZE -------------
+1) Read Maze from terminal
+2) Generate Random Maze
+3) Back
+
+Enter Menu item to continue: 
+In Minecraft, navigate to where you need the maze
+to be built and type - done: 
+Enter the length and width of the maze (both odd and greater than 0): 
+Enter the maze structure (5 rows of 5 characters):
+Maze read successfully
+**Printing Maze Structure**
+xxx.x
+x...x
+x.xxx
+x...x
+xxxxx
+**End Printing Maze**
+
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+Enter Menu item to continue: 
+
+Maze built successfully in Minecraft.
+
+------------- MAIN MENU -------------
+1) Create a Maze
+2) Build Maze in MineCraft
+3) Solve Maze
+4) Show Team Information
+5) Exit
+
+Enter Menu item to continue: 
+
+------------- SOLVE MAZE -------------
+1) Solve Manually
+2) Show Escape Route
+3) Back
+
+Enter Menu item to continue: 
+
+Current player position: (4848, -60, 4369)
+Teleported to random free space at: (4851, -60, 4372)
+Manual solving mode activated.
+
+------------- SOLVE MAZE -------------
+1) Solve Manually
+2) Show Escape Route
+3) Back
+
+Solving maze automatically...
+Initialized Minecraft connection
+[DEBUG] Initialized empty LinkedList
+Player start position: (4852, -60, 4373)
+[DEBUG] Exit found at (4852, -60, 4370)
+[DEBUG] Cannot set tail coordinate - list is empty
+[DEBUG] Initialized visited and parent grids
+[DEBUG] Initialized BFS queue with exit position: (4852, -60, 4370)
+[DEBUG] Starting BFS to solve maze
+[DEBUG] Set head node coordinate to exit: (4852, -60, 4370)
+[DEBUG] Set head node coordinate to exit: (4852, -60, 4373)
+ Reversed the linked list
+Step: [1]: (4852, -60, 4373)
+Step: [2]: (4851, -60, 4373)
+Step: [3]: (4850, -60, 4373)
+Step: [4]: (4850, -60, 4372)
+Step: [5]: (4850, -60, 4371)
+Step: [6]: (4851, -60, 4371)
+Step: [7]: (4852, -60, 4371)
+Step: [8]: (4852, -60, 4373)
+[DEBUG] Maze solving completed successfully
+ Destroyed LinkedList
+Maze solved successfully!
+**Printing Maze Structure**
+TTTTT
+**End Printing Maze**

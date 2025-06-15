@@ -243,8 +243,9 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
     int mazeHeight = maze.size();
     int mazeWidth = maze[0].size();
 
+
     // Calculate the coordinates to teleport the player to the entrance of the maze
-    mcpp::Coordinate currentPos = mc.getPlayerTilePosition();
+    mcpp::Coordinate currentPos = mc.getPlayerPosition();
      std::cout << "Current player position: (" 
               << currentPos.x << ", " 
               << currentPos.y << ", " 
@@ -263,7 +264,7 @@ void manualSolveMaze(const std::vector<std::vector<char>>& maze, mcpp::Coordinat
          }
     // Teleport the player to a random free space within the maze
     if (!freeSpaces.empty()) {
-        std::srand(static_cast<unsigned int>(std::time(nullptr))); // Seed the random number generator
+          
         int randomIndex = std::rand() % freeSpaces.size(); // Get a random index from the free spaces vector
         mcpp::Coordinate randomFreeSpace = freeSpaces[randomIndex]; // Get the random free space coordinate
         mc.setPlayerTilePosition(randomFreeSpace); // Teleport the player to the random free space

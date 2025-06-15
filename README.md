@@ -91,5 +91,5 @@ xxxxx
 ```
 
 ## Video recording
-Link: https://unknown.com
+Link: https://vimeo.com/1093490540?share=copy#t=0
 Declaration: I have setup the links such that anyone at RMIT can acess the video.   
