@@ -1,3 +1,13 @@
+# Automating running tests - Bashir
+`sh run_tests.sh` will do the following:
+- Compile all the code
+- Enumerate through all test file pairs, where an identical filename exists coresponding to a test name, with different extensions for inpit and expected output.
+- For each file pair, run the test, then compare the diffs of the output to the expected output; if none, print PASS, else FAIL and log diff to failed_outputs subdir. 
+
+In some cases, I found bugs where a test would run infinitely because of a faulty infinite loop, so I added a timeout of ~10 seconds.
+
+In other cases, a single test hitting a segfault, would stop the subsequent tests from running, this was also fixed.
+
 # Descriptions of test cases
 
 - `test_readMazeTerminal`: Testing reading maze from terminal, normal case. Read a 7 by 5 maze from terminal.
@@ -136,4 +146,4 @@ Base point input fails, prints error message, and returns to main menu.
 - All test cases simulate realistic user interaction through standard input.
 - Test input is recorded in: `test_readMazeTerminal.input`
 - Expected outputs are demonstrated in: `Saad_TeamMember1_TestOutput.txt`
-
+- The segmentation fault case (1x1) should be prioritized for bug fixes -- BR

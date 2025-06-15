@@ -79,8 +79,11 @@ int main(int argc, char** argv) {
             printMainMenu();
             int menuItem = 0;
             std::cin >> menuItem;
-
-            if (menuItem == 1) {
+            if (std::cin.fail()) {
+                std::cin.clear();
+                std::cin.ignore(1000, '\n');
+                std::cout << "Input Error: Enter a number between 1 and 5 ...." << std::endl;
+            } else if (menuItem == 1) {
                 curState = ST_GetMaze;
             } else if (menuItem == 2) {
                 if (mazeReady) {
@@ -110,7 +113,8 @@ int main(int argc, char** argv) {
             printGenerateMazeMenu();
             int menuItem = 0;
 
-            if (!(std::cin >> menuItem)) {
+            std::cin >> menuItem;
+            if (std::cin.fail()) {
                 std::cin.clear();
                 std::cin.ignore(1000, '\n');
                 skipMenu = true;
@@ -132,13 +136,20 @@ int main(int argc, char** argv) {
                 } else if (menuItem == 2) {
                     if (!ReadBasePoint(basePoint)) {
                         std::cout << "Failed to set base point. Try again." << std::endl;
+                        curState = ST_Main;
                     } else {
                         int width = 0, height = 0;
                         std::cout << "Enter the length and width of maze:" << std::endl;
                         std::cin >> width >> height;
 
-                        if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
+                        if (std::cin.fail()) {
+                            std::cin.clear();
+                            std::cin.ignore(1000, '\n');
+                            std::cout << "Invalid input. Try again." << std::endl;
+                            curState = ST_Main;
+                        } else if (width <= 0 || height <= 0 || width % 2 == 0 || height % 2 == 0) {
                             std::cout << "Maze dimensions must be positive odd numbers. Try again." << std::endl;
+                            curState = ST_Main;
                         } else {
                             mazeStructure = createRandomMazeGrid(width, height, mode);
                             mazeReady = true;
@@ -147,6 +158,7 @@ int main(int argc, char** argv) {
                             curState = ST_Main;
                         }
                     }
+
                 } else if (menuItem == 3) {
                     curState = ST_Main;
                 } else {
@@ -157,17 +169,32 @@ int main(int argc, char** argv) {
             }
 
         } else if (curState == ST_SolveMaze) {
+            
+            
+            mcpp::Coordinate basePoint = FindBasePoint(); // Find the base point
+            std::vector<std::vector<char>> mazeStructure = FindMazeDimensions(basePoint); // Find the maze dimensions
             printSolveMazeMenu();
             int menuItem = 0;
             std::cin >> menuItem;
 
-            if (menuItem == 1 || menuItem == 2) {
+            if (std::cin.fail()) {
+                std::cin.clear();
+                std::cin.ignore(1000, '\n');
+                std::cout << "Error: input a valid number between 1 and 3...." << std::endl;
+            } else if (menuItem == 1 || menuItem == 2) {
                 if (mazeReady) {
+
+
                     if (menuItem == 1) {
+                        
+
                         manualSolveMaze(mazeStructure, basePoint, mode);
                         std::cout << "Manual solving mode activated." << std::endl;
                     } else if (menuItem == 2) {
                         std::cout << "Solving maze automatically..." << std::endl;
+
+              
+                    
                         // Call the solveMaze function to find a solution
                         std::vector<std::vector<char>> solution;
                         if (solveMaze(mazeStructure, solution, basePoint)) {
