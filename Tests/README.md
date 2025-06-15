@@ -228,6 +228,23 @@ Program successfully generates a 5x5 maze in test mode with deterministic output
 
 ---
 
+## Test Case 6: Large Maze Generation (7x13)
+**Purpose:**  
+To test successful maze generation with larger dimensions and verify the algorithm handles non-square mazes correctly.
+
+**Input Sequence:**  
+1
+2
+done
+7 13
+2
+5
+
+**Expected Outcome:**  
+Program successfully generates a 7x13 maze using the recursive division algorithm. This tests a larger, non-square maze to ensure the algorithm scales properly and handles rectangular mazes with different width/height ratios. The maze should be displayed with proper structure, then the program attempts to build it in Minecraft before exiting gracefully.
+
+---
+
 ## Notes
 - All test cases simulate realistic user interaction through standard input.
 - Test input is recorded in: `test_readMazeTerminal.input`
