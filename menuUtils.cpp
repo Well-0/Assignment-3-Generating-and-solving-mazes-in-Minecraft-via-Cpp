@@ -3,7 +3,7 @@
 
 void printStartText(void){
     std::cout << std::endl;
-    std::cout << "Welcome to Minecraft MazeRunner!" << std::endl;
+    std::cout << "Welcome to MineCraft MazeRunner!" << std::endl;
     std::cout << "--------------------------------" << std::endl;
 }
 
@@ -11,7 +11,7 @@ void printMainMenu(void){
     std::cout << std::endl;
     std::cout << "------------- MAIN MENU -------------" << std::endl;
     std::cout << "1) Create a Maze" << std::endl;
-    std::cout << "2) Build Maze in Minecraft" << std::endl;
+    std::cout << "2) Build Maze in MineCraft" << std::endl;
     std::cout << "3) Solve Maze" << std::endl;
     std::cout << "4) Show Team Information" << std::endl;
     std::cout << "5) Exit" << std::endl;
