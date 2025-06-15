@@ -19,7 +19,7 @@ for input in testcase_*.input; do
         rm "$testname.out"
     else
         echo "$testname: FAIL"
-        mv "$testname.out" failed_outputs/
-        diff -w "$testname.expout" failed_outputs/"$testname.out" > failed_outputs/"$testname.diff"
+        diff -w "$testname.expout" "$testname.out" > "failed_outputs/$testname.diff"
+        rm "$testname.out"
     fi
 done
