@@ -57,14 +57,14 @@ private:
     mcpp::Coordinate target;
     
     mcpp::Coordinate basePoint;
-     LinkedList& q;  // Reference to the queue
-     const std::vector<std::vector<char>>& maze;
+    //  LinkedList& q;  // Reference to the queue
+    //  const std::vector<std::vector<char>>& maze;
     std::vector<std::vector<bool>> visited;
     std::vector<std::vector<mcpp::Coordinate>> parent;
 
 
-     bool exitFound = false;
-      int openPaths = 0;
+    //  bool exitFound = false;
+    //   int openPaths = 0;
     std::vector<int> openDirections;
     int dir = 0;
 enum class PathType {
@@ -87,7 +87,7 @@ public:
                const std::vector<std::vector<char>>& mazeData,std::vector<std::vector<bool>> visitedData = std::vector<std::vector<bool>>(),
                std::vector<std::vector<mcpp::Coordinate>> parentData = std::vector<std::vector<mcpp::Coordinate>>())
         : mc(connection), start(startPos), target(targetPos), 
-          basePoint(base), q(queue), maze(mazeData) , visited(mazeData.size(), std::vector<bool>(mazeData[0].size(), false)),
+          basePoint(base),  visited(mazeData.size(), std::vector<bool>(mazeData[0].size(), false)),
             parent(mazeData.size(), std::vector<mcpp::Coordinate>(mazeData[0].size()))
         
    {};
