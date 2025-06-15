@@ -3,6 +3,11 @@
 
 #include <vector>
 
+// Validates if the maze dimensions are suitable for the Recursive Division algorithm
+// Returns true if dimensions are valid, false otherwise
+// Prints error message if invalid
+bool validateMazeDimensions(int width, int height);
+
 // Creates a 2D vector representation of the maze using Recursive Division algorithm
 // It returns a maze where 'x' represents walls and '.' represents paths
 // width -- width of the maze
