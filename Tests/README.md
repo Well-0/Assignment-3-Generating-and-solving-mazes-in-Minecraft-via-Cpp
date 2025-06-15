@@ -136,4 +136,4 @@ Base point input fails, prints error message, and returns to main menu.
 - All test cases simulate realistic user interaction through standard input.
 - Test input is recorded in: `test_readMazeTerminal.input`
 - Expected outputs are demonstrated in: `Saad_TeamMember1_TestOutput.txt`
-
+- Bashir tried to develop a simple script to enumerate through all the tests, and run them, but alas gave up because it was out of scope and required more effort than originally anticipated.
